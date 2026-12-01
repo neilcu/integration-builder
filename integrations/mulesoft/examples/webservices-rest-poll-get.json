@@ -1,0 +1,10 @@
+{
+  "Type": "Job:Web Services REST",
+  "Name": "MULE_POLL_STATUS_EXAMPLE",
+  "ConnectionProfile": "MULE_ANYPOINT_REST",
+  "Endpoint URL": "https://{{mule_host}}",
+  "URL Request Path": "/{{status_path}}/%%mule_correlation_id",
+  "Method": "GET",
+  "OutputHandling": [{"HttpCode": "200", "Parameter": "$.status", "Variable": "mule_run_status"}],
+  "Append Response": "checked"
+}
