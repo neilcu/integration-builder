@@ -11,7 +11,10 @@ Reusable patterns for building **REST Application Integrator** job types (`.ctma
 | `docs/` | Cross-integration architecture (this file) |
 | `references/` | Pointers to external IFA zips and non-vendored baselines |
 
-**First integration:** [`integrations/sapiens/`](../integrations/sapiens/README.md) — Sapiens ACE batch (placeholder OpenAPI + mock CLI).
+**Integrations:**
+
+- [`integrations/sapiens/`](../integrations/sapiens/README.md) — Sapiens ACE (Application Integrator + mock CLI)
+- [`integrations/mulesoft/`](../integrations/mulesoft/README.md) — MuleSoft (**Web Services REST/SOAP** first)
 
 ## IFA reference matrix (patterns only)
 
@@ -24,41 +27,25 @@ Reusable patterns for building **REST Application Integrator** job types (`.ctma
 
 **Mechanism:** `executionTypes[].ops[]` phases (`pre-execute`, `execute`, `post-execute`) with REST `cmds[]`, `extractInfo` / JSONPath → runtime output variables, `handleRc`, retries.
 
-## Agent shell vs Application Integrator
+## Agent shell vs Application Integrator vs Web Services
 
-| Concern | Agent command job | Application Integrator |
-|---------|-------------------|-------------------------|
-| Submit | Shell / script | REST op in `.ctmai` |
-| Status | Log grep / script exit | Poll REST + output vars |
-| Auth | OS / local secrets | Connection profile + OAuth pre-op |
-| Rerun | Launcher step map | Same map + AI `RerunStepPairs` / job vars |
-| Production | Dev / fallback | Target for EM deployment |
+| Concern | Agent command job | Application Integrator | Web Services REST/SOAP |
+|---------|-------------------|------------------------|------------------------|
+| Submit | Shell / script | REST op in `.ctmai` | One HTTP/SOAP call per job |
+| Status | Script exit | Poll in `.ctmai` | Second job + OutputHandling |
+| Auth | Local secrets | Profile + OAuth pre-op | Web Services connection profile |
+| Best for | MF CLI dev | Sapiens-style APIs | **MuleSoft, generic HTTP** |
 
-Agent scripts under `integrations/*/scripts/` remain for **mock smoke** and parity with legacy CLI tests.
+## Build pipeline (Application Integrator products)
 
-## Build pipeline (per integration)
+1. Template from IFA JSON (`toolkit/ifa_decode.py`)
+2. Encode (`toolkit/build_ctmai.sh`)
+3. Bundle dist/
+4. Smoke scripts
 
-1. **Template** — Python clones cmd skeletons from decoded IFA JSON (`toolkit/ifa_decode.py` + integration `build_*_template_from_ifa.py`).
-2. **Encode** — `toolkit/build_ctmai.sh template.json out.ctmai`.
-3. **Bundle** — Copy `.ctmai`, `descriptor_*.json`, `*_plugin.*.json` into `dist/` (integration script or `toolkit/build_dist.sh`).
-4. **Smoke** — Integration CLI + scenario shell driver (exit codes 0/1/2/3 aligned with Control-M agent conventions).
-
-IFA media path default: `/cursor/stores/self/media/` (Project store).
-
-## Auth, idempotency, polling
-
-- **Auth:** Prefer OAuth2 client-credentials pre-execute (IFADF/IFDBX). Basic (IFAHD) or API key only when customer requires it.
-- **Idempotency:** Job property `Control-M-Idem_%%ORDERID` → HTTP header on submit (IFDBX ReadMeFirst pattern).
-- **Status:** Default poll loop in execute ops; webhooks optional per customer.
-
-## Adding a new integration
-
-1. Copy `integrations/sapiens/` layout as a template (rename app id, REST paths, descriptors).
-2. Implement `build_<APP>_template_from_ifa.py` choosing IFA clones for submit/poll/auth.
-3. Add `BUILD.md`, `control-m/examples/`, and dist bundle name.
-4. Document product-specific OpenAPI under `integrations/<product>/openapi/`.
+MuleSoft v1 uses JSON job examples only (no `.ctmai`).
 
 ## Related
 
-- Sapiens operator guide: [integrations/sapiens/README.md](../integrations/sapiens/README.md)
-- Micro Focus CLI baseline (separate repo): `neil-cullum/microfocus-configure` — JCL rerun simulation only
+- MuleSoft discovery: [integrations/mulesoft/docs/USE-CASE-DISCOVERY.md](../integrations/mulesoft/docs/USE-CASE-DISCOVERY.md)
+- Sapiens: [integrations/sapiens/README.md](../integrations/sapiens/README.md)
