@@ -8,6 +8,7 @@ import copy
 import json
 import pathlib
 import sys
+import uuid
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
@@ -48,6 +49,16 @@ def _json_extract_block(aaf_block: dict, param_name: str, element_path: str) -> 
     return block
 
 
+def _aaf_connection(cmd: dict, endpoint: str = "{{mule_base_url}}") -> None:
+    """Match IFAAF: no named connection profile; override per step."""
+    cmd["restName"] = ""
+    cmd["restEndpoint"] = endpoint if endpoint.startswith("{{") else endpoint
+    if not cmd["restEndpoint"].startswith("{{"):
+        cmd["restEndpoint"] = f"https://{endpoint}" if not endpoint.startswith("http") else endpoint
+    cmd["restURL"] = cmd.get("restURL") or cmd["restEndpoint"]
+    cmd["overrideConnection"] = True
+
+
 def _scrub_rest_url_entry(ru: dict) -> None:
     auth = ru.setdefault("restAuthentication", {})
     if auth.get("restEndpoint") in ("{{databricks_url}}", ""):
@@ -67,25 +78,9 @@ def build_template(adf: dict, aaf: dict, dbx: dict) -> dict:
     aaf_kill = aaf_execute["cmds"][1]
     aaf_poll = aaf_execute["cmds"][2]
 
-    rest_urls = copy.deepcopy(dbx["app"]["restURLs"][:2])
-    for ru in rest_urls:
-        ru["restName"] = (
-            "MuleAuth" if ru.get("restAuthentication", {}).get("authenticationTypeName") == "oauth2" else "MuleRuntime"
-        )
-        ru["restURL"] = "https://{{mule_base_url}}"
-        ru["restEndpoint"] = "https://{{mule_base_url}}"
-        _scrub_rest_url_entry(ru)
-        oauth = ru.get("restAuthentication", {}).get("oauthAuthentication")
-        if oauth:
-            oauth["oauth2APIAuthorizationEndpoint"] = "{{oauth_token_url}}"
-            oauth["oauth2ClientId"] = "{{oauth_client_id}}"
-            oauth["oauth2ClientSecret"] = "{{oauth_client_secret}}"
-            oauth["oauth2tokenParamName"] = "MULE_ACCESS_TOKEN"
-
     pre_cmd = copy.deepcopy(adf_pre)
-    pre_cmd["restName"] = "MuleAuth"
     pre_cmd["restURLPath"] = "{{oauth_token_path}}"
-    pre_cmd["restEndpoint"] = "{{oauth_token_url}}"
+    _aaf_connection(pre_cmd, "{{oauth_token_url}}")
     pre_cmd["desc"] = "Optional Anypoint OAuth (enable pre-execute only if using client credentials)"
     pre_cmd["stepConditional"] = False
     pre_cmd["ConditionSteps"] = []
@@ -98,13 +93,11 @@ def build_template(adf: dict, aaf: dict, dbx: dict) -> dict:
 
     submit_cmd = copy.deepcopy(aaf_submit)
     submit_cmd["httpMethod"] = "POST"
-    submit_cmd["restName"] = "MuleRuntime"
     submit_cmd["restURLPath"] = "{{mule_trigger_path}}"
-    submit_cmd["restEndpoint"] = "https://{{mule_base_url}}"
+    _aaf_connection(submit_cmd)
     submit_cmd["name"] = "Trigger Mule flow (Pattern A)"
     submit_cmd["body"] = '{"payload":{"source":"control-m","orderDate":"{{$ODATE}}"}}'
     submit_cmd.pop("bodyBase64", None)
-    submit_cmd["restURL"] = "https://{{mule_base_url}}"
     submit_cmd["ConditionSteps"] = []
     submit_cmd["stepConditional"] = False
     submit_cmd["headersPairs"] = list(submit_cmd.get("headersPairs") or [])
@@ -122,8 +115,8 @@ def build_template(adf: dict, aaf: dict, dbx: dict) -> dict:
 
     poll_cmd = copy.deepcopy(aaf_poll)
     poll_cmd["httpMethod"] = "GET"
-    poll_cmd["restName"] = "MuleRuntime"
     poll_cmd["restURLPath"] = "{{mule_status_path}}/{{MULE_CORRELATION_ID}}"
+    _aaf_connection(poll_cmd)
     poll_cmd["name"] = "Poll Mule run status (Pattern B)"
     poll_cmd["desc"] = "Poll until terminal status; tune JsonPath to customer API"
     poll_ref = aaf_poll["extractInfo"][0]
@@ -134,29 +127,32 @@ def build_template(adf: dict, aaf: dict, dbx: dict) -> dict:
     poll_cmd["rerunInterval"] = "{{poll_interval_sec}}"
     poll_cmd["http_codes"] = "{{http_codes}}"
     poll_cmd["RerunStepPairs"] = [{"type": "httpCode", "operator": "eq", "value": "200"}]
-    poll_cmd["restURL"] = "https://{{mule_base_url}}"
-    poll_cmd["restEndpoint"] = "https://{{mule_base_url}}"
     _normalize_headers_pairs(poll_cmd)
 
     kill_cmd = copy.deepcopy(aaf_kill)
-    kill_cmd["restName"] = "MuleRuntime"
-    kill_cmd["restURL"] = "https://{{mule_base_url}}"
-    kill_cmd["restEndpoint"] = "https://{{mule_base_url}}"
     kill_cmd["restURLPath"] = "{{mule_status_path}}/{{MULE_CORRELATION_ID}}"
+    _aaf_connection(kill_cmd)
     kill_cmd["name"] = "Manual abort operation"
     kill_cmd["desc"] = "Optional abort; tune path to customer cancel API"
+
+    post_op = copy.deepcopy(aaf["app"]["executionTypes"][0]["ops"][-1])
+    post_op["isEnabled"] = True
 
     aaf_app = aaf["app"]
     app = copy.deepcopy(aaf_app)
     app.update(
         {
-            "name": "MULE12012026",
+            "name": "MULE02122026",
             "displayName": "MuleSoft Anypoint Flow",
             "desc": "Single job type: REST POST trigger + GET poll (IFAAF op layout). Tune paths when OpenAPI is known.",
             "lastModified": "December 2, 2026",
             "deploymentVersion": 1,
-            "restURLs": rest_urls,
+            "restURLs": [],
             "appGrpName": "MuleSoft",
+            "uuid": str(uuid.uuid4()),
+            "dependencyConditions": [],
+            "runtimeParameterDic": [],
+            "cpDependencyConditions": [],
             "executionTypes": [
                 {
                     "executionTypeName": "default",
@@ -167,6 +163,7 @@ def build_template(adf: dict, aaf: dict, dbx: dict) -> dict:
                             "isEnabled": True,
                             "cmds": [submit_cmd, kill_cmd, poll_cmd],
                         },
+                        post_op,
                     ],
                 }
             ],
