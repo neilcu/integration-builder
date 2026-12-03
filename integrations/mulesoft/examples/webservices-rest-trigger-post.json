@@ -1,0 +1,12 @@
+{
+  "Type": "Job:Web Services REST",
+  "Name": "MULE_TRIGGER_EXAMPLE",
+  "ConnectionProfile": "MULE_ANYPOINT_REST",
+  "Endpoint URL": "https://{{mule_host}}",
+  "URL Request Path": "/{{api_path}}",
+  "Method": "POST",
+  "HTTP Headers": [{"Key": "Content-Type", "Value": "application/json"}],
+  "WsRestBody": {"RequestDefinition": "text", "BodyRequest": "{\"source\":\"control-m\"}"},
+  "OutputHandling": [{"HttpCode": "*", "Parameter": "$.correlationId", "Variable": "mule_correlation_id"}],
+  "Append Response": "checked"
+}
