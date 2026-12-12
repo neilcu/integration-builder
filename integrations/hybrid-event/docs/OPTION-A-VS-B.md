@@ -1,26 +1,21 @@
-# Option A vs Option B — hybrid event publisher
+# Option A build style (decision)
 
-| | **Option A** (this POC) | **Option B** (stub in repo) |
-|---|------------------------|----------------------------|
-| **Job type** | `Job:Dummy` or any job + `eventsToAdd` | Application Integrator `CTMEVENT` REST job |
-| **Agent** | None (dummy) | AI runtime on agent / connection profile |
-| **Cross-server** | EM **global event prefix** replicates out-condition | Same — API add still creates a condition EM must replicate if global name used |
-| **Dynamic names** | Variables in Planning; literal in JSON until deploy descriptor | Job params → REST body `{{global_prefix}}/{{event_suffix}}` |
-| **Delete on failure** | On-Do / `eventsToDelete` on other jobs | Optional API `delete` op in plugin (not implemented in stub) |
-| **GitOps** | Folder JSON in `control-m/examples/` | `.ctmai` + descriptors + optional dist zip |
+**Neil (Dec 2026): Option A only** for hybrid condition publishing.
 
-## Recommendation
+| | **Option A — deliverable** | **Option B — future only** |
+|---|---------------------------|----------------------------|
+| **Status** | **Ship this** | Archived under `optional/option-b-application-integrator/` |
+| **Job type** | `Job:Dummy` (marker) + `eventsToAdd` / `eventsToWaitFor` | Application Integrator `CTMEVENT` REST stub |
+| **Agent / EM plugin** | None | `.ctmai` + descriptors (not imported for POC) |
+| **Cross-server** | EM global event prefix replicates `PREFIX/Suffix` | Same; API add would not remove prefix requirement |
+| **GitOps** | `control-m/examples/*.json` | Not part of Neil's path |
 
-1. **POC with Option A** after Neil confirms global prefix `HYBRID` (or chosen name) in EM.
-2. Adopt **Option B** only if planners need Automation API add/delete, connection-profile auth, or a packaged job type without hand-editing `eventsToAdd`.
-3. **Option C** (call `event-handler-admin`) if naming policy and audit should centralize outside EM.
+## When Option B might return
 
-## Option B stub scope
+Only if planners later need Automation API **add/delete** at runtime, connection-profile auth to EM, or a packaged AI job type instead of editing `eventsToAdd` in JSON/Planning.
 
-The template posts a **placeholder** Automation API payload. Neil must align:
+Until then: use **IMPORT.md**, **GLOBAL-EVENT-PREFIX-CHECKLIST.md**, and **hybrid-wave1-chain.json**.
 
-- API base URL (SaaS gateway vs on-prem EM)
-- Path (`/automation-api/.../session/event` or version-specific)
-- Auth (API token header vs OAuth)
+## Option C (out of repo)
 
-Do not import the stub `.ctmai` until paths are validated in Neil's environment.
+Centralized naming/audit via `event-handler-admin` — not scaffolded here; revisit if Neil wants a service boundary instead of raw conditions.

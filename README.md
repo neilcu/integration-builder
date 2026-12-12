@@ -12,7 +12,7 @@ Origin (`neil-cullum/integration-builder`) is an optional mirror, not required f
 
 ```
 integrations/sapiens/       # Sapiens ACE batch (scaffold + mock client)
-integrations/hybrid-event/  # Hybrid SaaS ↔ on-prem condition publisher (Option A POC)
+integrations/hybrid-event/  # Hybrid SaaS ↔ on-prem events (Option A: Dummy + out-conditions)
 toolkit/                # IFA decode, ctmai encode, dist helpers
 docs/                   # Reusable integration patterns
 references/             # External IFA / baseline pointers (no vendored JCL)

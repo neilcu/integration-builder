@@ -1,30 +1,12 @@
 {
   "HYBRID_Wave1_SaaS": {
     "Type": "Folder",
-    "Description": "SaaS publisher — adds global out-condition on OK (Option A). Replace ControlmServer.",
+    "Description": "SaaS side — publishes global out-condition when PUBLISH_SAAS_DONE ends OK (Option A).",
     "ControlmServer": "@@SAAS_CTM_SERVER@@",
     "PUBLISH_SAAS_DONE": {
       "Type": "Job:Dummy",
-      "Description": "Marker: publish HYBRID/SaaS_Wave1_Complete when job ends OK (global prefix required in EM)",
+      "Description": "Marker job: adds HYBRID/SaaS_Wave1_Complete on OK. Requires global prefix HYBRID From this server.",
       "RunAs": "DUMMYUSR",
-      "Variables": [
-        { "GLOBAL_PREFIX": "HYBRID" },
-        { "EVENT_SUFFIX": "SaaS_Wave1_Complete" }
-      ],
-      "eventsToAdd": {
-        "Type": "AddEvents",
-        "Events": [
-          {
-            "Event": "HYBRID/SaaS_Wave1_Complete"
-          }
-        ]
-      }
-    },
-    "OPTIONAL_PREWORK": {
-      "Type": "Job:Command",
-      "Description": "Example real work before publish; chain in Planning or add eventsToWaitFor on PUBLISH_SAAS_DONE",
-      "RunAs": "ctmagent",
-      "Command": "echo replace with SaaS workload step",
       "eventsToAdd": {
         "Type": "AddEvents",
         "Events": [
@@ -37,13 +19,13 @@
   },
   "HYBRID_Wave1_OnPrem": {
     "Type": "Folder",
-    "Description": "Self-hosted waiter — in-condition must match publisher out-condition (same global name).",
+    "Description": "Self-hosted side — waits for replicated global condition from SaaS publisher.",
     "ControlmServer": "@@ONPREM_CTM_SERVER@@",
     "DOWNSTREAM_WORK": {
       "Type": "Job:Command",
-      "Description": "Runs after HYBRID/SaaS_Wave1_Complete is replicated to this server",
+      "Description": "Runs after HYBRID/SaaS_Wave1_Complete is present on this server",
       "RunAs": "ctmagent",
-      "Command": "echo downstream on-prem step",
+      "Command": "echo replace with on-prem workload",
       "eventsToWaitFor": {
         "Type": "WaitForEvents",
         "Events": [

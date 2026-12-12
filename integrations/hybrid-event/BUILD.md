@@ -1,63 +1,50 @@
-# Build: hybrid event publisher
+# Build: hybrid event publisher (Option A)
 
-No compile step for **Option A**. Optional **Option B** encodes an Application Integrator plugin.
+There is **no build step**. Deliverables are JSON folder definitions under `control-m/examples/`.
 
-## Option A — folder / job JSON (POC)
+**Neil's decision:** Option A only. Application Integrator artifacts live under `optional/option-b-application-integrator/` for a possible future phase — **do not import** for this POC.
 
-Artifacts live in `control-m/examples/`. They are **Automation API–style** definitions (nested folder objects, `eventsToAdd` / `eventsToWaitFor`).
+## Placeholders (edit before deploy)
 
-### Before deploy
+| Token | Set to |
+|-------|--------|
+| `@@SAAS_CTM_SERVER@@` | Control-M/Server that **publishes** the global out-condition |
+| `@@ONPREM_CTM_SERVER@@` | Control-M/Server that **waits** on the condition |
+| `HYBRID` | Your EM **global event prefix** (wire name = `HYBRID/<suffix>`) |
+| `SaaS_Wave1_Complete` | Condition suffix (example) |
 
-1. Replace placeholders:
-   - `@@SAAS_CTM_SERVER@@` — Control-M/Server that publishes the global out-condition
-   - `@@ONPREM_CTM_SERVER@@` — server that waits on the condition
-   - `HYBRID` — your **global event prefix** (must match EM prefix configuration)
-   - `SaaS_Wave1_Complete` — condition suffix (wire name = `HYBRID/SaaS_Wave1_Complete`)
-2. Confirm global prefix **From → To** in EM for that event name.
-3. Deploy (example):
+## Primary chain (SaaS → self-hosted)
 
-```bash
-# Illustrative — use your CI token, host, and descriptor pipeline
-# ctm build hybrid-wave1-chain.json > build.json
-# ctm deploy build.json
-```
+File: `control-m/examples/hybrid-wave1-chain.json`
 
-### Validate (conceptual)
+| Object | Job | Event |
+|--------|-----|-------|
+| `HYBRID_Wave1_SaaS.PUBLISH_SAAS_DONE` | Dummy publisher | Adds `HYBRID/SaaS_Wave1_Complete` |
+| `HYBRID_Wave1_OnPrem.DOWNSTREAM_WORK` | Command waiter | Waits on same event; deletes after OK |
 
-1. Run publisher dummy on source server → job ends OK.
-2. Confirm condition `HYBRID/SaaS_Wave1_Complete` exists on target server (Monitoring / events).
-3. Downstream job runs when in-condition is satisfied.
+## Deploy (Automation API)
 
-### Single-job template
-
-`control-m/examples/dummy-publish-global-event.json` — copy into any folder as a reusable publisher stub.
-
-## Option B — Application Integrator stub
+Use your standard pipeline (host, token, environment). Illustrative:
 
 ```bash
-cd integrations/hybrid-event/application-integrator
-./build-ctmai.sh
+# After editing placeholders in hybrid-wave1-chain.json
+ctm build hybrid-wave1-chain.json -o hybrid-wave1-built.json
+ctm deploy hybrid-wave1-built.json
 ```
 
-Produces `CTMEVENT.ctmai` from `CTMEVENT.ctmai.template.json` (uses repo-root `toolkit/build_ctmai.sh`).
+Or import through Planning / GitOps tooling that accepts the same JSON shape.
 
-Import on EM: descriptor `descriptor_CTMEVENT.Linux.json` + `CTMEVENT.ctmai` (MinAI **DRAIT.9.0.20.101**).
+## Validate
 
-**When Option B is needed (not Option A):**
+1. Prefix checklist complete (`docs/GLOBAL-EVENT-PREFIX-CHECKLIST.md`).
+2. Order/run publisher on SaaS server → job ends OK.
+3. In Monitoring, confirm condition exists on self-hosted server (may show as `HYBRID/SaaS_Wave1_Complete`).
+4. Downstream job runs when in-condition is satisfied.
 
-- Add/delete events via API at runtime (not only job out-conditions on OK).
-- Enforce parameters in a dedicated job type form (`event_suffix`, `global_prefix`, `operation`).
-- Integrate with OAuth/token connection profile to EM Automation API gateway.
+## Copy-paste template
 
-**When Option A is enough:**
+`control-m/examples/dummy-publish-global-event.json` — one Dummy job with `eventsToAdd`; drop into any folder definition.
 
-- Static or variable-driven **out-conditions** on a Dummy/marker job are sufficient and hybrid prefix is configured.
+## Optional future path
 
-## Dist bundle (Option B only)
-
-```bash
-cd integrations/hybrid-event
-./scripts/build-dist.sh
-```
-
-Optional; copies `CTMEVENT.ctmai` + descriptors into `dist/IFCTMEVENT.0.1.00_stub/`.
+See `optional/README.md` (Option B Application Integrator stub — not part of Neil's deliverable).

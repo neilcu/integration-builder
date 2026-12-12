@@ -1,49 +1,40 @@
 # Hybrid event publisher (SaaS ↔ self-hosted)
 
-Planners use these definitions to **publish a Control-M condition (event)** when a step completes, so a workflow can continue on another **Control-M/Server** under Unified View.
+**Build style (Neil): Option A** — planning/marker jobs (`Job:Dummy`) with **out-conditions** (`eventsToAdd`) and **in-conditions** (`eventsToWaitFor`). No Application Integrator, no agent code.
 
-**This integration does not replace EM configuration.** Cross-server signaling requires a **Global Event Prefix** (Tools → Global Events Prefixes) that lists which **From** servers may publish and which **To** servers receive `PREFIX/condition-name`. The job definitions only name the event; replication is platform behavior.
+Cross-server signaling uses Control-M **global events**: EM replicates `PREFIX/Suffix` when a **Global Event Prefix** is configured (Tools → Global Events Prefixes). This integration only names the event in folder JSON; it does not configure the prefix.
 
-Architecture background: Project store [`docs/hybrid-condition-jobtype.md`](https://github.com/neilcu/integration-builder/blob/main/docs/hybrid-condition-jobtype.md) (or coordinator copy under `/cursor/stores/.../docs/hybrid-condition-jobtype.md`).
+Architecture: Project store [`docs/hybrid-condition-jobtype.md`](https://github.com/neilcu/integration-builder/blob/cursor/hybrid-event-publisher-fab4/docs/hybrid-condition-jobtype.md) (canonical copy under `/cursor/stores/bc-4e35f957-01ad-47f5-84e7-6dd3d2e2e9d1/docs/hybrid-condition-jobtype.md`).
 
-## Prerequisites (EM / hybrid)
+## What Neil should import first
 
-1. **Unified View** with SaaS and self-hosted servers connected.
-2. **Global event prefix** (example `HYBRID`) configured **From** publisher server **To** waiter server(s), both directions if needed.
-3. Jobs scheduled on the correct **ControlmServer** (see folder examples — replace `@@SAAS_CTM_SERVER@@` / `@@ONPREM_CTM_SERVER@@` before deploy).
-4. Event names in jobs use the wire form `PREFIX/Suffix` (slash after prefix).
+1. Read [`docs/GLOBAL-EVENT-PREFIX-CHECKLIST.md`](docs/GLOBAL-EVENT-PREFIX-CHECKLIST.md) and complete EM setup.
+2. Follow [`IMPORT.md`](IMPORT.md).
+3. Deploy **`control-m/examples/hybrid-wave1-chain.json`** — primary **SaaS → self-hosted** POC (publisher + waiter folders).
 
-## Option A — Dummy marker + out-conditions (POC, default)
+Other examples: `dummy-publish-global-event.json` (single marker job), `reverse-onprem-publish.json` (on-prem → SaaS).
 
-| When | Use |
-|------|-----|
-| You only need “add this named condition on OK” | **Option A** — no agent, no `.ctmai` |
-| GitOps-friendly folder JSON | Import `control-m/examples/*.json` |
+## Layout
 
-Publisher job: `Job:Dummy` (or any job) with `eventsToAdd` → `AddEvents` on successful end. Consumer job: `eventsToWaitFor` → `WaitForEvents` (optional `eventsToDelete` after run).
+| Path | Purpose |
+|------|---------|
+| `control-m/examples/` | Folder/job JSON (Automation API deploy format) |
+| `docs/` | Checklist, Option A vs future Option B |
+| `IMPORT.md` | Step-by-step deploy |
+| `BUILD.md` | Placeholders and validation |
+| `optional/` | **Not required** — archived Option B `.ctmai` stub for future use |
 
-See [BUILD.md](BUILD.md) and `control-m/examples/`.
+## Mechanism (Option A)
 
-## Option B — Application Integrator (later)
+| Role | Job pattern |
+|------|-------------|
+| **Publisher** | `Job:Dummy` + `eventsToAdd` → `AddEvents` on OK → e.g. `HYBRID/SaaS_Wave1_Complete` |
+| **Waiter** | Any job + `eventsToWaitFor` → `WaitForEvents`; optional `eventsToDelete` after run |
 
-| When | Use |
-|------|-----|
-| Dynamic event name from job vars, API **add/delete**, validation UX | **Option B** — `CTMEVENT.ctmai` stub under `application-integrator/` |
-| Same EM token pattern as other AI integrations | Connection profile → Automation API |
+Replace `@@SAAS_CTM_SERVER@@` and `@@ONPREM_CTM_SERVER@@` with your Control-M/Server names before deploy.
 
-Option B is a **stub** (template + build script); exact Automation API paths differ by SaaS vs on-prem EM version — confirm before production.
+## Still open (not blocking Option A)
 
-## Quick import
-
-1. Edit server names and event suffixes in the example folders.
-2. Deploy with **Control-M Automation API** `build` + `deploy` (or Planning import per your pipeline).
-3. Order publisher folder on SaaS (or on-prem); verify waiter job runs after global replication.
-
-## Open decisions (Neil)
-
-| Topic | Options |
-|-------|---------|
-| Publish mechanism | **A** out-conditions only vs **B** API-driven add/delete |
-| Naming | Catalog of suffixes vs free-text `%%EVENT_SUFFIX%%` variable |
-| Option C | Call **event-handler-admin** service instead of raw EM API |
-| Topology | One prefix per pair vs many From/To server pairs |
+- Event suffix naming catalog vs free text in Planning variables
+- One global prefix row per server pair vs many
+- Whether reverse chains need a second prefix direction (see checklist)

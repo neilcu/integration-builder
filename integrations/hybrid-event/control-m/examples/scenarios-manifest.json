@@ -1,24 +1,27 @@
 {
-  "description": "Hybrid event publisher example artifacts (Option A). Not executable tests — import/deploy after EM prefix setup.",
+  "decision": "Option A only (Neil, Dec 2026) — Dummy/marker + eventsToAdd/eventsToWaitFor",
+  "import_first": "hybrid-wave1-chain.json",
   "scenarios": [
     {
       "id": "saas-to-onprem",
       "file": "hybrid-wave1-chain.json",
       "publisher": "HYBRID_Wave1_SaaS.PUBLISH_SAAS_DONE",
       "event": "HYBRID/SaaS_Wave1_Complete",
-      "waiter": "HYBRID_Wave1_OnPrem.DOWNSTREAM_WORK"
+      "waiter": "HYBRID_Wave1_OnPrem.DOWNSTREAM_WORK",
+      "notes": "Primary POC — configure global prefix SaaS From → on-prem To"
     },
     {
       "id": "onprem-to-saas",
       "file": "reverse-onprem-publish.json",
       "publisher": "HYBRID_Wave1_OnPrem_Publish.PUBLISH_ONPREM_DONE",
       "event": "HYBRID/OnPrem_Wave1_Complete",
-      "waiter": "HYBRID_Wave1_SaaS_Wait.SAAS_CONTINUE"
+      "waiter": "HYBRID_Wave1_SaaS_Wait.SAAS_CONTINUE",
+      "notes": "Requires reverse prefix direction in EM"
     },
     {
       "id": "single-job-template",
       "file": "dummy-publish-global-event.json",
-      "notes": "Copy into folders; parameterize event name before deploy"
+      "notes": "Copy into any folder as a publisher stub"
     }
   ]
 }
