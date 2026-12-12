@@ -1,50 +1,70 @@
-# Build: hybrid event publisher (Option A)
+# Build: hybrid event publisher
 
-There is **no build step**. Deliverables are JSON folder definitions under `control-m/examples/`.
+## Option A (planning JSON)
 
-**Neil's decision:** Option A only. Application Integrator artifacts live under `optional/option-b-application-integrator/` for a possible future phase — **do not import** for this POC.
+No build step. Edit and deploy JSON under `control-m/examples/` and `jobtype/publish-global-event/`.
 
-## Placeholders (edit before deploy)
+## Option B (Application Integrator)
+
+Production package under `application-integrator/` (IFAAF REST shell + EM Automation API `run/event`).
+
+### Prerequisites
+
+- Python 3.9+
+- IFAAF reference zip for regeneration (default: Project store `media/IFAAF.1.0.06_c196.zip`, or pass `--media`)
+
+### Regenerate `.ctmai`
+
+```bash
+cd integrations/hybrid-event/application-integrator
+python3 build_ctmevent_template_from_ifa.py    # optional: --media /path/to/media
+./build-ctmai.sh
+# or
+python3 regenerate-template-from-ifa.py
+```
+
+### Distribution zip
+
+```bash
+cd integrations/hybrid-event
+./scripts/build-dist.sh
+```
+
+Outputs:
+
+- `application-integrator/CTMEVENT.ctmai` (base64+gzip JSON, ~3 KB encoded)
+- `dist/IFCTMEVENT.0.1.00/` and `dist/IFCTMEVENT.0.1.00.zip`
+
+### Sanity check (decode once)
+
+```bash
+python3 - <<'PY'
+import base64, gzip, json, pathlib
+p = pathlib.Path("application-integrator/CTMEVENT.ctmai")
+d = json.loads(gzip.decompress(base64.b64decode(p.read_bytes())))
+ops = d["app"]["executionTypes"][0]["ops"]
+print([(o["type"], len(o["cmds"])) for o in ops])
+PY
+```
+
+Expected: `pre-execute` (1 cmd), `execute` (2 cmds: add + delete), `post-execute` (1 cmd).
+
+## Placeholders (both options)
 
 | Token | Set to |
 |-------|--------|
-| `@@SAAS_CTM_SERVER@@` | Control-M/Server that **publishes** the global out-condition |
-| `@@ONPREM_CTM_SERVER@@` | Control-M/Server that **waits** on the condition |
-| `HYBRID` | Your EM **global event prefix** (wire name = `HYBRID/<suffix>`) |
-| `SaaS_Wave1_Complete` | Condition suffix (example) |
-
-## Primary chain (SaaS → self-hosted)
-
-File: `control-m/examples/hybrid-wave1-chain.json`
-
-| Object | Job | Event |
-|--------|-----|-------|
-| `HYBRID_Wave1_SaaS.PUBLISH_SAAS_DONE` | Dummy publisher | Adds `HYBRID/SaaS_Wave1_Complete` |
-| `HYBRID_Wave1_OnPrem.DOWNSTREAM_WORK` | Command waiter | Waits on same event; deletes after OK |
-
-## Deploy (Automation API)
-
-Use your standard pipeline (host, token, environment). Illustrative:
-
-```bash
-# After editing placeholders in hybrid-wave1-chain.json
-ctm build hybrid-wave1-chain.json -o hybrid-wave1-built.json
-ctm deploy hybrid-wave1-built.json
-```
-
-Or import through Planning / GitOps tooling that accepts the same JSON shape.
+| `@@SAAS_CTM_SERVER@@` | Publisher Control-M/Server |
+| `@@ONPREM_CTM_SERVER@@` | Waiter Control-M/Server |
+| `@@EM_API_HOST@@` | EM hostname for Automation API (Option B) |
+| `HYBRID` | EM global event prefix |
+| `SaaS_Wave1_Complete` | Example event suffix |
 
 ## Validate
 
-1. Prefix checklist complete (`docs/GLOBAL-EVENT-PREFIX-CHECKLIST.md`).
-2. Order/run publisher on SaaS server → job ends OK.
-3. In Monitoring, confirm condition exists on self-hosted server (may show as `HYBRID/SaaS_Wave1_Complete`).
-4. Downstream job runs when in-condition is satisfied.
+1. Prefix checklist (`docs/GLOBAL-EVENT-PREFIX-CHECKLIST.md`).
+2. **Option A:** Run Dummy publisher → waiter chain (`hybrid-wave1-chain.json`).
+3. **Option B:** Import `dist/IFCTMEVENT.0.1.00.zip`, create connection profile, run `application-integrator-publish-global-event.json`.
 
-## Copy-paste template
+## Archived stub
 
-`control-m/examples/dummy-publish-global-event.json` — one Dummy job with `eventsToAdd`; drop into any folder definition.
-
-## Optional future path
-
-See `optional/README.md` (Option B Application Integrator stub — not part of Neil's deliverable).
+`optional/option-b-application-integrator/` — superseded by `application-integrator/`; kept for history only.

@@ -1,0 +1,38 @@
+{
+  "Folder": "HYBRID_Wave1_SaaS",
+  "ControlmServer": "@@SAAS_CTM_SERVER@@",
+  "Jobs": [
+    {
+      "Name": "PUBLISH_SAAS_DONE_AI",
+      "Description": "Option B — Automation API add + optional job out-condition (see IMPORT.md). Prefer Option A Dummy when no API is required.",
+      "Type": "Job:ApplicationIntegrator:CTMEVENT12122026",
+      "Application": "Control-M Publish Global Event",
+      "ConnectionProfile": "EM_AUTOMATION_API",
+      "Variables": [
+        { "ctm_em_api_base": "https://@@EM_API_HOST@@:8443" },
+        { "auth_mode": "apikey" },
+        { "api_token": "@@VAULT_API_TOKEN@@" },
+        { "api_user": "@@API_USER@@" },
+        { "api_password": "@@API_PASSWORD@@" },
+        { "ctm_server": "@@SAAS_CTM_SERVER@@" },
+        { "global_prefix": "HYBRID" },
+        { "event_name": "SaaS_Wave1_Complete" },
+        { "event_date": "ODAT" },
+        { "operation": "add" }
+      ],
+      "eventsToAdd": {
+        "Type": "AddEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/SaaS_Wave1_Complete",
+            "Date": "OrderDate"
+          }
+        ]
+      },
+      "eventsToWaitFor": {
+        "Type": "WaitForEvents",
+        "Events": []
+      }
+    }
+  ]
+}

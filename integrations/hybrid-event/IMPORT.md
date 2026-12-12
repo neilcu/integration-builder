@@ -1,55 +1,70 @@
-# Import instructions (Option A)
+# Import instructions
 
-## 1. EM prerequisites
+## Option A (recommended default)
 
-Complete [`docs/GLOBAL-EVENT-PREFIX-CHECKLIST.md`](docs/GLOBAL-EVENT-PREFIX-CHECKLIST.md) before deploying jobs.
+Neil's primary path: **Dummy/marker jobs** with `eventsToAdd` / `eventsToWaitFor`. No Application Integrator.
 
-## 2. Prepare JSON
+1. Complete [`docs/GLOBAL-EVENT-PREFIX-CHECKLIST.md`](docs/GLOBAL-EVENT-PREFIX-CHECKLIST.md).
+2. Edit `control-m/examples/hybrid-wave1-chain.json` (replace `@@SAAS_CTM_SERVER@@`, `@@ONPREM_CTM_SERVER@@`).
+3. `ctm build` + `ctm deploy` (or Planning import).
 
-Open `control-m/examples/hybrid-wave1-chain.json` and replace:
+See **§4** below for migrator bridge chains.
 
-- `@@SAAS_CTM_SERVER@@` → your SaaS Control-M/Server name (publisher folder)
-- `@@ONPREM_CTM_SERVER@@` → your self-hosted Control-M/Server name (waiter folder)
+## Option B (Application Integrator)
 
-Confirm event names match your prefix (default example: `HYBRID/SaaS_Wave1_Complete`). Optional lab copy: `control-m/examples/lab-resolved/hybrid-wave1-chain.json` (`IN01` / `ctm-onprem-1` — verify in EM).
+Use when planners need **Automation API** `run/event` add/delete with a connection profile (alongside Option A JSON).
 
-## 3. Deploy
+### 1. EM prerequisites
 
-**Automation API (typical):**
+Same global prefix checklist as Option A.
 
-1. `ctm build` the JSON file to produce a deployable payload.
-2. `ctm deploy` to your target Control-M environment.
+### 2. Install AI plugin
 
-**Planning UI (alternative):**
+1. On the EM Application Integrator host, unzip `dist/IFCTMEVENT.0.1.00.zip`.
+2. Import `descriptor_CTMEVENT.Linux.json` (or Windows) and `CTMEVENT.ctmai` per your EM procedures.
+3. Rebuild locally if needed: [`BUILD.md`](BUILD.md).
 
-1. Create folders `HYBRID_Wave1_SaaS` and `HYBRID_Wave1_OnPrem` on the correct servers.
-2. Add jobs matching the example: Dummy publisher with **Add Events** on OK; downstream job with **Wait for Events** (+ optional **Delete Events**).
+Job type id: **`CTMEVENT12122026`** — display name **Control-M Publish Global Event**.
 
-Exported JSON from a working manual folder can replace the example for GitOps.
+### 3. Connection profile
 
-## 4. Test order
+See [`application-integrator/connection-profile-em-automation-api.notes.md`](application-integrator/connection-profile-em-automation-api.notes.md).
 
-1. Run `HYBRID_Wave1_SaaS` / `PUBLISH_SAAS_DONE` (Dummy → should end OK immediately).
-2. Verify global condition on the on-prem server.
-3. Run or order `HYBRID_Wave1_OnPrem` / `DOWNSTREAM_WORK`.
+- Base: `https://<host>:8443` as `ctm_em_api_base`
+- Auth: `auth_mode=apikey` + `api_token`, or `auth_mode=session` + user/password
 
-## 5. Migrator bridge handoff (when gaps remain)
+### 4. Example job JSON
 
-When [ctm-saas-migrator](https://github.com/neilcu/ctm-saas-migrator) reports hybrid gaps (`conditions` in Slack):
+`control-m/examples/application-integrator-publish-global-event.json` — mirrors `hybrid-wave1-chain.json` publisher with:
 
-1. Prefer **global prefix `HYBRID`** and keep **gap event names** (e.g. `Warehouse-TO-Orders`) in `EVENT_NAME`; wire as `HYBRID/Warehouse-TO-Orders`.
-2. Edit and deploy **`slack-migration-handoff-chain.json`** — deploy `_MigrationBridges_OnPrem` to self-hosted and `_MigrationBridges_SaaS` to SaaS.
-3. Copy snippets from **`jobtype/publish-global-event/`** for additional gaps.
+- REST add via Automation API (`operation=add`)
+- Optional **`eventsToAdd`** on the same job for a visible out-condition in Monitoring
 
-## 6. Other examples
+Align **`event_name`** / prefix with:
+
+- `control-m/examples/hybrid-wave1-chain.json`
+- `control-m/examples/slack-migration-handoff-chain.json`
+
+### 5. Test order
+
+1. Run AI publisher on SaaS server → job ends OK.
+2. Confirm condition on on-prem (global prefix replication).
+3. Run downstream waiter from Option A chain or custom job.
+
+## Migrator bridge handoff (Option A and B)
+
+When [ctm-saas-migrator](https://github.com/neilcu/ctm-saas-migrator) reports hybrid gaps:
+
+1. Keep **`HYBRID`** prefix and gap **`EVENT_NAME`** values.
+2. Deploy **`slack-migration-handoff-chain.json`**.
+3. Use **`jobtype/publish-global-event/`** snippets for extra gaps.
+
+## Example index
 
 | File | Use |
 |------|-----|
-| `slack-migration-handoff-chain.json` | Migrator-aligned `_MigrationBridges_*` Dummy bridges |
-| `dummy-publish-global-event.json` | Single publisher job snippet |
-| `reverse-onprem-publish.json` | On-prem publishes, SaaS waits (needs reverse prefix direction) |
-| `scenarios-manifest.json` | Index of examples |
-
-## Not in scope
-
-Do **not** import `optional/option-b-application-integrator/` for this POC unless requirements change to API-driven publish.
+| `hybrid-wave1-chain.json` | Option A wave POC |
+| `slack-migration-handoff-chain.json` | Migrator bridges |
+| `application-integrator-publish-global-event.json` | Option B API publisher |
+| `dummy-publish-global-event.json` | Single Option A snippet |
+| `scenarios-manifest.json` | Index |
