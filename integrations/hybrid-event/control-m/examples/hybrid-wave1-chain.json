@@ -1,0 +1,65 @@
+{
+  "HYBRID_Wave1_SaaS": {
+    "Type": "Folder",
+    "Description": "SaaS publisher — adds global out-condition on OK (Option A). Replace ControlmServer.",
+    "ControlmServer": "@@SAAS_CTM_SERVER@@",
+    "PUBLISH_SAAS_DONE": {
+      "Type": "Job:Dummy",
+      "Description": "Marker: publish HYBRID/SaaS_Wave1_Complete when job ends OK (global prefix required in EM)",
+      "RunAs": "DUMMYUSR",
+      "Variables": [
+        { "GLOBAL_PREFIX": "HYBRID" },
+        { "EVENT_SUFFIX": "SaaS_Wave1_Complete" }
+      ],
+      "eventsToAdd": {
+        "Type": "AddEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/SaaS_Wave1_Complete"
+          }
+        ]
+      }
+    },
+    "OPTIONAL_PREWORK": {
+      "Type": "Job:Command",
+      "Description": "Example real work before publish; chain in Planning or add eventsToWaitFor on PUBLISH_SAAS_DONE",
+      "RunAs": "ctmagent",
+      "Command": "echo replace with SaaS workload step",
+      "eventsToAdd": {
+        "Type": "AddEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/SaaS_Wave1_Complete"
+          }
+        ]
+      }
+    }
+  },
+  "HYBRID_Wave1_OnPrem": {
+    "Type": "Folder",
+    "Description": "Self-hosted waiter — in-condition must match publisher out-condition (same global name).",
+    "ControlmServer": "@@ONPREM_CTM_SERVER@@",
+    "DOWNSTREAM_WORK": {
+      "Type": "Job:Command",
+      "Description": "Runs after HYBRID/SaaS_Wave1_Complete is replicated to this server",
+      "RunAs": "ctmagent",
+      "Command": "echo downstream on-prem step",
+      "eventsToWaitFor": {
+        "Type": "WaitForEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/SaaS_Wave1_Complete"
+          }
+        ]
+      },
+      "eventsToDelete": {
+        "Type": "DeleteEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/SaaS_Wave1_Complete"
+          }
+        ]
+      }
+    }
+  }
+}

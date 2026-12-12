@@ -1,0 +1,24 @@
+{
+  "description": "Hybrid event publisher example artifacts (Option A). Not executable tests — import/deploy after EM prefix setup.",
+  "scenarios": [
+    {
+      "id": "saas-to-onprem",
+      "file": "hybrid-wave1-chain.json",
+      "publisher": "HYBRID_Wave1_SaaS.PUBLISH_SAAS_DONE",
+      "event": "HYBRID/SaaS_Wave1_Complete",
+      "waiter": "HYBRID_Wave1_OnPrem.DOWNSTREAM_WORK"
+    },
+    {
+      "id": "onprem-to-saas",
+      "file": "reverse-onprem-publish.json",
+      "publisher": "HYBRID_Wave1_OnPrem_Publish.PUBLISH_ONPREM_DONE",
+      "event": "HYBRID/OnPrem_Wave1_Complete",
+      "waiter": "HYBRID_Wave1_SaaS_Wait.SAAS_CONTINUE"
+    },
+    {
+      "id": "single-job-template",
+      "file": "dummy-publish-global-event.json",
+      "notes": "Copy into folders; parameterize event name before deploy"
+    }
+  ]
+}
