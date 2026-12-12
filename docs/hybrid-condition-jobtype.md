@@ -9,8 +9,10 @@ Neil chose **planning/marker job style** only: `Job:Dummy` (or any job) with **`
 
 ## Deliverable in this repo
 
+- `integrations/hybrid-event/jobtype/publish-global-event/JOBTYPE.md`
 - `integrations/hybrid-event/IMPORT.md`
 - `integrations/hybrid-event/control-m/examples/hybrid-wave1-chain.json`
+- `integrations/hybrid-event/control-m/examples/slack-migration-handoff-chain.json`
 - `integrations/hybrid-event/docs/GLOBAL-EVENT-PREFIX-CHECKLIST.md`
 
 ## Hybrid chain (summary)
