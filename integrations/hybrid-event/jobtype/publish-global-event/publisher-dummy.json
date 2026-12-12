@@ -1,0 +1,21 @@
+{
+  "Type": "Job:Dummy",
+  "Description": "publish-global-event publisher: adds WIRE_EVENT on OK. Copy job name from migrator Bridge_<event>_Publisher.",
+  "Application": "MigrationBridge",
+  "SubApplication": "Bridges",
+  "RunAs": "DUMMYUSR",
+  "Comment": "Migration bridge publisher — global out-condition only (Option A).",
+  "Variables": [
+    { "GLOBAL_PREFIX": "HYBRID" },
+    { "EVENT_NAME": "Warehouse-TO-Orders" },
+    { "WIRE_EVENT": "HYBRID/Warehouse-TO-Orders" }
+  ],
+  "eventsToAdd": {
+    "Type": "AddEvents",
+    "Events": [
+      {
+        "Event": "HYBRID/Warehouse-TO-Orders"
+      }
+    ]
+  }
+}
