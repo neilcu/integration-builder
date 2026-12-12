@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build CTMEVENT.ctmai.template.json — IFAAF factory shell + EM Automation API steps only."""
+"""Build CTMEVENT.ctmai.template.json — minimal Automation API ops + IFAAF import metadata."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ import argparse
 import copy
 import json
 import pathlib
-import re
 import sys
 import uuid
 
@@ -292,29 +291,6 @@ def logout_cmd(base: dict) -> dict:
     return cmd
 
 
-def _noop_poll(base: dict) -> dict:
-    cmd = scrub_ifaaf_rest_shell(base)
-    cmd["name"] = "Unused poll slot"
-    cmd["desc"] = "Factory layout slot — not used by CTMEVENT"
-    cmd["type"] = "REST"
-    cmd["cmdType"] = "Exec"
-    cmd["httpMethod"] = "GET"
-    cmd["restName"] = "ControlMEmApi"
-    cmd["restEndpoint"] = "https://{{ctm_em_api_base}}"
-    cmd["restURLPath"] = "/automation-api/session/login"
-    cmd["stepConditional"] = True
-    cmd["ConditionSteps"] = [
-        {
-            "stepConditionOption": "valueOfParam",
-            "stepConditionParam": "operation",
-            "stepConditionOperator": "eq",
-            "stepConditionValue": "__ctmevent_poll_never__",
-        }
-    ]
-    finalize_rest_cmd(cmd)
-    return cmd
-
-
 def build_execution_type_params(aaf: dict) -> list[dict]:
     """IFA form rows for connection profile + job fields (no Airflow names)."""
     src = aaf["app"]["executionTypes"][0]["params"]
@@ -345,120 +321,92 @@ def build_execution_type_params(aaf: dict) -> list[dict]:
     return [mk(n, label) for n, label in fields] + keep
 
 
-def _neutralize_strings(value: str) -> str:
-    value = value.replace("{{AirFlowUrl}}", "https://{{ctm_em_api_base}}")
-    value = value.replace("{{ACCESS_TOKEN}}", "{{api_token}}")
-    value = re.sub(
-        r"/api/v[12]/dags[^\s\"']*",
-        "/automation-api/session/login",
-        value,
-    )
-    return value
-
-
-def _neutralize_tree(node: object) -> object:
-    if isinstance(node, dict):
-        return {k: _neutralize_tree(v) for k, v in node.items()}
-    if isinstance(node, list):
-        return [_neutralize_tree(x) for x in node]
-    if isinstance(node, str):
-        return _neutralize_strings(node)
-    return node
-
-
-def _disable_factory_op(op: dict, slot: int) -> None:
-    op["isEnabled"] = True
-    disabled_cmds = []
-    for raw in op.get("cmds", []) or []:
-        cmd = _neutralize_tree(copy.deepcopy(raw))
-        cmd["name"] = f"Reserved factory step {slot:02d} (unused)"
-        cmd["desc"] = "IFAAF import layout placeholder — not executed for CTMEVENT."
-        cmd["stepConditional"] = True
-        cmd["ConditionSteps"] = [
-            {
-                "stepConditionOption": "valueOfParam",
-                "stepConditionParam": "operation",
-                "stepConditionOperator": "eq",
-                "stepConditionValue": "__unused_factory__",
-            }
-        ]
-        if cmd.get("type") == "REST":
-            cmd["restName"] = "ControlMEmApi"
-            cmd["restEndpoint"] = "https://{{ctm_em_api_base}}"
-            cmd["restURLPath"] = "/automation-api/session/login"
-            cmd["httpMethod"] = "GET"
-            cmd["body"] = ""
-            cmd["extractInfo"] = []
-            finalize_rest_cmd(cmd)
-        if "txt" in cmd and "AI_JAVA" in str(cmd.get("txt", "")):
-            cmd["txt"] = ""
-        disabled_cmds.append(cmd)
-    op["cmds"] = disabled_cmds
+IFA_APP_META_KEYS = (
+    "factoryOptions",
+    "outputSettingElement",
+    "icon",
+    "version",
+    "deploymentVersion",
+    "annotation",
+    "active",
+    "continueMonitoring",
+    "isCpTestEnabled",
+    "newAndNotSaved",
+    "simluationHost",
+    "defaultType",
+    "wsdlURLs",
+    "runtimeParams",
+)
 
 
 def build_template(aaf: dict) -> dict:
-    """IFAAF factory envelope (importable) + CTMEVENT Automation API steps only."""
+    """Minimal REST ops; IFAAF designer/import metadata only (no factory placeholder ops)."""
     manual = find_cmd(aaf, "Manual JSON - V2")
-    payload = copy.deepcopy(aaf)
-    app = payload["app"]
+    ref_app = aaf["app"]
 
-    app["name"] = "CTMEVENT12122026"
-    app["uuid"] = CTMEVENT_APP_UUID
-    app["displayName"] = "Control-M Publish Global Event"
-    app["appGrpName"] = "Control-M"
-    app["desc"] = (
-        "Automation API global event publisher: POST or DELETE "
-        "/automation-api/run/event/{ctm_server} (add|delete). Matches hybrid-event Postman collection."
-    )
-    app["lastModified"] = "December 12, 2026"
-    app["params"] = copy.deepcopy(CTMEVENT_PARAMS)
-    app["runtimeParameterDic"] = copy.deepcopy(CTMEVENT_RUNTIME_DIC)
-    app["dependencyConditions"] = []
-    app["cpDependencyConditions"] = []
-    app["restURLs"] = [
+    app: dict = {k: copy.deepcopy(ref_app[k]) for k in IFA_APP_META_KEYS if k in ref_app}
+    app.update(
         {
-            "restName": "ControlMEmApi",
-            "restURL": "https://{{ctm_em_api_base}}",
-            "httpMethods": ["GET", "POST", "DELETE", "PUT", "PATCH"],
-            "restEndpoint": "https://{{ctm_em_api_base}}",
-            "restAuthentication": {
-                "authStatus": "disabled",
-                "authenticationTypeName": "none",
-                "isPreemptive": False,
-            },
+            "name": "CTMEVENT12122026",
+            "uuid": CTMEVENT_APP_UUID,
+            "displayName": "Control-M Publish Global Event",
+            "appGrpName": "Control-M",
+            "appGrpEmail": ref_app.get("appGrpEmail", ""),
+            "desc": (
+                "Automation API global event publisher: POST or DELETE "
+                "/automation-api/run/event/{ctm_server} (add|delete). "
+                "Matches hybrid-event Postman collection."
+            ),
+            "lastModified": "December 12, 2026",
+            "params": copy.deepcopy(CTMEVENT_PARAMS),
+            "runtimeParameterDic": copy.deepcopy(CTMEVENT_RUNTIME_DIC),
+            "dependencyConditions": [],
+            "cpDependencyConditions": [],
+            "restURLs": [
+                {
+                    "restName": "ControlMEmApi",
+                    "restURL": "https://{{ctm_em_api_base}}",
+                    "httpMethods": ["GET", "POST", "DELETE", "PUT", "PATCH"],
+                    "restEndpoint": "https://{{ctm_em_api_base}}",
+                    "restAuthentication": {
+                        "authStatus": "disabled",
+                        "authenticationTypeName": "none",
+                        "isPreemptive": False,
+                    },
+                }
+            ],
+            "executionTypes": [
+                {
+                    "executionTypeName": "default",
+                    "params": build_execution_type_params(aaf),
+                    "opsCP": [],
+                    "ops": [
+                        {
+                            "type": "pre-execute",
+                            "isEnabled": True,
+                            "cmds": [login_cmd(manual)],
+                        },
+                        {
+                            "type": "execute",
+                            "isEnabled": True,
+                            "cmds": [add_event_cmd(manual)],
+                        },
+                        {
+                            "type": "execute",
+                            "isEnabled": True,
+                            "cmds": [delete_event_cmd(manual)],
+                        },
+                        {
+                            "type": "post-execute",
+                            "isEnabled": True,
+                            "cmds": [logout_cmd(manual)],
+                        },
+                    ],
+                }
+            ],
         }
-    ]
-
-    ops = app["executionTypes"][0]["ops"]
-    if len(ops) != 24:
-        raise SystemExit(f"expected IFAAF 24-op layout, got {len(ops)}")
-
-    pre = ops[0]
-    pre["isEnabled"] = True
-    pre["cmds"] = [login_cmd(manual)]
-
-    execute = ops[1]
-    submit = execute["cmds"][0]
-    poll = execute["cmds"][2]
-    execute["cmds"] = [
-        add_event_cmd(manual),
-        delete_event_cmd(manual),
-        _noop_poll(poll),
-    ]
-    if submit.get("uid"):
-        execute["cmds"][0]["uid"] = submit["uid"]
-
-    for idx in range(2, len(ops) - 1):
-        _disable_factory_op(ops[idx], idx)
-
-    post = ops[-1]
-    post["isEnabled"] = True
-    post["cmds"] = [logout_cmd(manual)]
-
-    et = app["executionTypes"][0]
-    et["params"] = build_execution_type_params(aaf)
-
-    return payload
+    )
+    return {"app": app, "WSDLS": copy.deepcopy(aaf.get("WSDLS", []))}
 
 
 def validate_template(payload: dict) -> None:
@@ -466,20 +414,20 @@ def validate_template(payload: dict) -> None:
     for needle in AIRFLOW_NEEDLES:
         if needle in blob:
             raise SystemExit(f"refusing to write template: found disallowed string {needle!r}")
+    if "Reserved factory" in blob:
+        raise SystemExit("refusing to write template: found Reserved factory placeholder ops")
     ops = payload["app"]["executionTypes"][0]["ops"]
-    if len(ops) != 24:
-        raise SystemExit(f"invalid op count {len(ops)}")
-    active_names = []
-    for c in ops[0]["cmds"] + ops[1]["cmds"] + ops[-1]["cmds"]:
-        active_names.append(c.get("name"))
+    if len(ops) != 4:
+        raise SystemExit(f"expected 4 ops, got {len(ops)}")
+    names = [c.get("name") for op in ops for c in op.get("cmds", [])]
     expected = {
         "Control-M session login",
         "Add global event (Automation API)",
         "Delete global event (Automation API)",
         "Control-M session logout",
     }
-    if not expected.issubset(set(active_names)):
-        raise SystemExit(f"primary steps missing; got {active_names}")
+    if set(names) != expected:
+        raise SystemExit(f"unexpected step names: {names}")
 
 
 def main() -> None:

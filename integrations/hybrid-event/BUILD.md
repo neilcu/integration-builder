@@ -6,7 +6,7 @@ No build step. Edit and deploy JSON under `control-m/examples/` and `jobtype/pub
 
 ## Option B (Application Integrator)
 
-Plugin under `application-integrator/` — **IFA factory layout (24 ops)** so Application Integrator import succeeds, with **only** Automation API login / `run/event` add / `run/event` delete / logout executed. Factory placeholder ops and form fields are neutralized (no Airflow DAG steps or parameters). Same REST contract as [`postman/`](postman/README.md).
+Plugin under `application-integrator/` — **four ops only** (session login, add event, delete event, session logout) plus IFAAF **import metadata** and `executionTypes[0].params` form fields. No factory placeholder steps. Same REST contract as [`postman/`](postman/README.md).
 
 ### Prerequisites
 
@@ -53,7 +53,7 @@ assert "AirFlow" not in blob and "DAG_ID" not in blob
 PY
 ```
 
-Expected: **24** ops (IFA factory import layout); only op **0**, **1** (add + delete + unused poll slot), and **23** run CTMEVENT logic. Designer form fields under `executionTypes[0].params` list EM API / event fields only.
+Expected: **4** ops — `pre-execute` (login), `execute` (add), `execute` (delete), `post-execute` (logout). Designer form fields under `executionTypes[0].params` list EM API / event fields only.
 
 ### API smoke test (Postman)
 
