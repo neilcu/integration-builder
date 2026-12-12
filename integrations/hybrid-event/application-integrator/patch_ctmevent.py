@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import base64
 import copy
 import json
 import pathlib
@@ -32,6 +33,33 @@ def _sync_headers(cmd: dict) -> None:
     )
 
 
+def _sync_body(cmd: dict) -> None:
+    """IFAHD POST template leaves bodyBase64 as {{parameters}}; keep it aligned with body."""
+    body = cmd.get("body") or ""
+    if body:
+        cmd["bodyBase64"] = base64.b64encode(body.encode("utf-8")).decode("ascii")
+    else:
+        cmd["bodyBase64"] = ""
+
+
+def _neutralize_rest_auth(cmd: dict) -> None:
+    """Drop IFAHD basic-auth wiring (RESTHost / RESTUserName) — EM API uses headers + JSON body."""
+    auth = cmd.get("restAuthentication")
+    if not isinstance(auth, dict):
+        return
+    endpoint = cmd.get("restEndpoint") or cmd.get("restURL") or ""
+    auth.update(
+        {
+            "restEndpoint": endpoint,
+            "authStatus": "disabled",
+            "authenticationTypeName": "none",
+            "isPreemptive": False,
+            "restUserName": "",
+            "restPassword": "",
+        }
+    )
+
+
 def _rest_cmd(base: dict, **kwargs) -> dict:
     cmd = copy.deepcopy(base)
     cmd.update(kwargs)
@@ -40,6 +68,8 @@ def _rest_cmd(base: dict, **kwargs) -> dict:
     cmd["overrideConnection"] = True
     cmd["restName"] = "ControlMEmApi"
     _sync_headers(cmd)
+    _sync_body(cmd)
+    _neutralize_rest_auth(cmd)
     return cmd
 
 

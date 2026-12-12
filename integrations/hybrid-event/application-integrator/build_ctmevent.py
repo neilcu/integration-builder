@@ -8,6 +8,7 @@ import base64
 import gzip
 import json
 import pathlib
+import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -79,6 +80,20 @@ def validate(doc: dict) -> None:
     for field in CONNECTION_FIELDS:
         if field in groups["form"]:
             raise SystemExit(f"{field} must be connection profile (con), not job form")
+
+    param_names = {p["name"] for p in et.get("params", []) if p.get("name")}
+    placeholders: set[str] = set(re.findall(r"\{\{([^}]+)\}\}", blob))
+    for cmd in (c for op in ops for c in op.get("cmds", [])):
+        b64 = cmd.get("bodyBase64") or ""
+        if b64:
+            try:
+                decoded = base64.b64decode(b64).decode("utf-8")
+            except Exception:
+                continue
+            placeholders.update(re.findall(r"\{\{([^}]+)\}\}", decoded))
+    unknown = sorted(placeholders - param_names)
+    if unknown:
+        raise SystemExit(f"undefined attribute placeholders: {unknown}")
 
 
 def main() -> int:
