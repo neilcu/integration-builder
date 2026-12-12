@@ -1,0 +1,37 @@
+$kind: http-request
+name: Add global event (Automation API)
+method: POST
+url: '{{automation_api_base}}/run/event/{{ctm_server}}'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer {{api_token}}'
+  - key: x-api-key
+    value: '{{api_token}}'
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{global_prefix}}/{{event_name}}",
+      "date": "{{event_date}}"
+    }
+settings:
+  strictSSL: false
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      if (!pm.environment.get('api_token')) {
+        const alt = pm.environment.get('ctm_api_token');
+        if (alt) {
+          pm.environment.set('api_token', alt);
+        }
+      }
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('add event returns 2xx', () => {
+        pm.expect(pm.response.code).to.be.oneOf([200, 201, 202, 204]);
+      });

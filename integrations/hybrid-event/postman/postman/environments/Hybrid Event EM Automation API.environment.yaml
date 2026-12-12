@@ -1,0 +1,17 @@
+name: Hybrid Event EM Automation API
+values:
+  - key: automation_api_base
+    value: 'https://134.119.182.134:8446/automation-api'
+    enabled: true
+    type: default
+    description: EM Automation API base URL (includes /automation-api path suffix)
+  - key: api_token
+    value: ''
+    enabled: true
+    type: secret
+    description: BMC API token (x-api-key) or Bearer token from session login
+  - key: ctm_api_token
+    value: ''
+    enabled: true
+    type: secret
+    description: Alternate secret name; copied to api_token on add/delete if api_token is empty
