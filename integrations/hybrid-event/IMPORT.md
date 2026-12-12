@@ -11,7 +11,7 @@ Open `control-m/examples/hybrid-wave1-chain.json` and replace:
 - `@@SAAS_CTM_SERVER@@` → your SaaS Control-M/Server name (publisher folder)
 - `@@ONPREM_CTM_SERVER@@` → your self-hosted Control-M/Server name (waiter folder)
 
-Confirm event names match your prefix (default example: `HYBRID/SaaS_Wave1_Complete`).
+Confirm event names match your prefix (default example: `HYBRID/SaaS_Wave1_Complete`). Optional lab copy: `control-m/examples/lab-resolved/hybrid-wave1-chain.json` (`IN01` / `ctm-onprem-1` — verify in EM).
 
 ## 3. Deploy
 
@@ -33,10 +33,19 @@ Exported JSON from a working manual folder can replace the example for GitOps.
 2. Verify global condition on the on-prem server.
 3. Run or order `HYBRID_Wave1_OnPrem` / `DOWNSTREAM_WORK`.
 
-## 5. Other examples
+## 5. Migrator bridge handoff (when gaps remain)
+
+When [ctm-saas-migrator](https://github.com/neilcu/ctm-saas-migrator) reports hybrid gaps (`conditions` in Slack):
+
+1. Prefer **global prefix `HYBRID`** and keep **gap event names** (e.g. `Warehouse-TO-Orders`) in `EVENT_NAME`; wire as `HYBRID/Warehouse-TO-Orders`.
+2. Edit and deploy **`slack-migration-handoff-chain.json`** — deploy `_MigrationBridges_OnPrem` to self-hosted and `_MigrationBridges_SaaS` to SaaS.
+3. Copy snippets from **`jobtype/publish-global-event/`** for additional gaps.
+
+## 6. Other examples
 
 | File | Use |
 |------|-----|
+| `slack-migration-handoff-chain.json` | Migrator-aligned `_MigrationBridges_*` Dummy bridges |
 | `dummy-publish-global-event.json` | Single publisher job snippet |
 | `reverse-onprem-publish.json` | On-prem publishes, SaaS waits (needs reverse prefix direction) |
 | `scenarios-manifest.json` | Index of examples |

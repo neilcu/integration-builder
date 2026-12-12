@@ -12,13 +12,19 @@ Architecture: Project store [`docs/hybrid-condition-jobtype.md`](https://github.
 2. Follow [`IMPORT.md`](IMPORT.md).
 3. Deploy **`control-m/examples/hybrid-wave1-chain.json`** — primary **SaaS → self-hosted** POC (publisher + waiter folders).
 
+**Migrator / Slack alignment:** [`ctm-saas-migrator`](https://github.com/neilcu/ctm-saas-migrator) — [`slack_agent/README.md`](https://github.com/neilcu/ctm-saas-migrator/blob/main/slack_agent/README.md) (offline migration + `conditions` / `bridges`), [`bridge.integration.example.yaml`](https://github.com/neilcu/ctm-saas-migrator/blob/main/bridge.integration.example.yaml), engine [`app/engine/bridge.py`](https://github.com/neilcu/ctm-saas-migrator/blob/main/app/engine/bridge.py). Gap bridge JSON: **`control-m/examples/slack-migration-handoff-chain.json`**. Jobtype pattern: **`jobtype/publish-global-event/JOBTYPE.md`**.
+
+Lab-only server names (`IN01`, `ctm-onprem-1`): see **`control-m/examples/lab-resolved/`** — committed templates keep `@@SAAS_CTM_SERVER@@` / `@@ONPREM_CTM_SERVER@@`.
+
 Other examples: `dummy-publish-global-event.json` (single marker job), `reverse-onprem-publish.json` (on-prem → SaaS).
 
 ## Layout
 
 | Path | Purpose |
 |------|---------|
+| `jobtype/publish-global-event/` | Named Option A pattern (`JOBTYPE.md` + copy-paste snippets) |
 | `control-m/examples/` | Folder/job JSON (Automation API deploy format) |
+| `control-m/examples/lab-resolved/` | Same chains with lab server names (examples only) |
 | `docs/` | Checklist, Option A vs future Option B |
 | `IMPORT.md` | Step-by-step deploy |
 | `BUILD.md` | Placeholders and validation |
