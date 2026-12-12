@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build CTMEVENT.ctmai.template.json — minimal Automation API ops + IFAAF import metadata."""
+"""Build CTMEVENT.ctmai.template.json — minimal Automation API ops + IFADF import metadata."""
 
 from __future__ import annotations
 
@@ -18,6 +18,8 @@ from toolkit.ifa_decode import DEFAULT_MEDIA, load_plugin
 HERE = pathlib.Path(__file__).resolve().parent
 
 CTMEVENT_APP_UUID = "a6d4a1ea-1797-46a3-8f40-149e874cbd2d"
+# Canonical IFA reference for this plugin (see ~/Software/ctm/Int or agent-store media).
+IFA_REFERENCE_STEMS = ("IFADF.1.0.08", "IFADF.1.0.08_f375")
 
 AGENT_MEDIA = pathlib.Path(
     "/Users/neilc/Library/Application Support/Cursor/AgentStores/"
@@ -46,12 +48,12 @@ CTMEVENT_PARAMS = [
         "displayName": "OPERATION",
         "desc": "add or delete (run/event Automation API).",
     },
-        {
-            "paramName": "ctm_server",
-            "displayName": "CTM_SERVER",
-            "desc": "Control-M/Server hosting the event (publisher server).",
-        },
-    ]
+    {
+        "paramName": "ctm_server",
+        "displayName": "CTM_SERVER",
+        "desc": "Control-M/Server hosting the event (publisher server).",
+    },
+]
 
 CTMEVENT_RUNTIME_DIC = [
     {"name": "SYSTEM_VARIABLES", "casesNumber": 2},
@@ -81,15 +83,21 @@ def pick_media(explicit: pathlib.Path | None) -> pathlib.Path:
     return DEFAULT_MEDIA
 
 
-def load_ifaaf_reference(media: pathlib.Path) -> dict:
-    for stem in ("IFAAF.1.0.06_c196", "IFAAF.1.0.06"):
+def load_ifadf_reference(media: pathlib.Path) -> dict:
+    """Prefer Azure Data Factory IFADF (matches shipped plugins under ctm/Int)."""
+    for stem in IFA_REFERENCE_STEMS:
         if (media / f"{stem}.zip").is_file():
-            return load_plugin(media, stem, "AAF.ctmai")
-    raise FileNotFoundError(f"IFAAF reference zip not under {media}")
+            return load_plugin(media, stem, "ADF.ctmai")
+    raise FileNotFoundError(
+        f"IFADF.1.0.08 reference zip not under {media} (expected IFADF.1.0.08.zip)"
+    )
 
 
-def find_cmd(aaf: dict, name: str) -> dict:
-    for op in aaf["app"]["executionTypes"][0]["ops"]:
+REST_CMD_SHELL = "Tracking Pipeline - Man ID"
+
+
+def find_cmd(ifa_ref: dict, name: str) -> dict:
+    for op in ifa_ref["app"]["executionTypes"][0]["ops"]:
         for cmd in op.get("cmds", []) or []:
             if cmd.get("name") == name:
                 return cmd
@@ -106,7 +114,7 @@ def sync_rest_headers(cmd: dict) -> None:
         cmd["headers"] = ""
 
 
-def scrub_ifaaf_rest_shell(base: dict) -> dict:
+def scrub_rest_shell(base: dict) -> dict:
     cmd = copy.deepcopy(base)
     cmd["restURL"] = ""
     cmd["restURLPath"] = ""
@@ -135,7 +143,7 @@ def finalize_rest_cmd(cmd: dict) -> None:
 
 
 def login_cmd(base: dict) -> dict:
-    cmd = scrub_ifaaf_rest_shell(base)
+    cmd = scrub_rest_shell(base)
     cmd["name"] = "Control-M session login"
     cmd["desc"] = "POST /automation-api/session/login; stores Bearer token in api_token"
     cmd["type"] = "REST"
@@ -182,7 +190,7 @@ def login_cmd(base: dict) -> dict:
 
 
 def add_event_cmd(base: dict) -> dict:
-    cmd = scrub_ifaaf_rest_shell(base)
+    cmd = scrub_rest_shell(base)
     cmd["name"] = "Add global event (Automation API)"
     cmd["desc"] = "POST /automation-api/run/event/{server} — BMC Run service addEvent"
     cmd["type"] = "REST"
@@ -233,7 +241,7 @@ def add_event_cmd(base: dict) -> dict:
 
 
 def delete_event_cmd(base: dict) -> dict:
-    cmd = scrub_ifaaf_rest_shell(base)
+    cmd = scrub_rest_shell(base)
     cmd["name"] = "Delete global event (Automation API)"
     cmd["desc"] = "DELETE /automation-api/run/event/{server}/{name}/{date}"
     cmd["type"] = "REST"
@@ -267,7 +275,7 @@ def delete_event_cmd(base: dict) -> dict:
 
 
 def logout_cmd(base: dict) -> dict:
-    cmd = scrub_ifaaf_rest_shell(base)
+    cmd = scrub_rest_shell(base)
     cmd["name"] = "Control-M session logout"
     cmd["desc"] = "POST /automation-api/session/logout when session auth was used"
     cmd["type"] = "REST"
@@ -296,11 +304,10 @@ def logout_cmd(base: dict) -> dict:
     return cmd
 
 
-def build_execution_type_params(aaf: dict) -> list[dict]:
-    """IFA param layout: auth/URL in group ``con``, job fields in ``form``, outputs in ``output``."""
-    src = aaf["app"]["executionTypes"][0]["params"]
+def build_execution_type_params(ifa_ref: dict) -> list[dict]:
+    """IFADF param layout: auth/URL in group ``con``, job fields in ``form``, outputs in ``output``."""
+    src = ifa_ref["app"]["executionTypes"][0]["params"]
     by_name = {p["name"]: p for p in src}
-    form_shell = by_name["dagname"]
 
     def remap_con(template: dict, name: str, label: str, *, field_type: str | None = None) -> dict:
         p = copy.deepcopy(template)
@@ -312,8 +319,8 @@ def build_execution_type_params(aaf: dict) -> list[dict]:
             p["type"] = field_type
         return p
 
-    def mk_form(name: str, label: str) -> dict:
-        p = copy.deepcopy(form_shell)
+    def mk_form(shell: dict, name: str, label: str) -> dict:
+        p = copy.deepcopy(shell)
         p["name"] = name
         p["label"] = label
         p["group"] = "form"
@@ -328,7 +335,8 @@ def build_execution_type_params(aaf: dict) -> list[dict]:
         p["uid"] = str(uuid.uuid4())
         return p
 
-    auth_mode = copy.deepcopy(by_name["Action"])
+    form_shell = by_name["PipelineName"]
+    auth_mode = copy.deepcopy(by_name["SWITCH"])
     auth_mode["name"] = "auth_mode"
     auth_mode["label"] = "Authentication mode"
     auth_mode["group"] = "con"
@@ -339,27 +347,25 @@ def build_execution_type_params(aaf: dict) -> list[dict]:
     ]
     auth_mode["defaultValue"] = "apikey"
     auth_mode["defaultValueIndex"] = 0
-    auth_mode["defaultValue_base64"] = "YXBpa2V5"
 
     con = [
-        remap_con(by_name["AirFlowUrl"], "ctm_em_api_base", "EM Automation API base URL"),
-        remap_con(by_name["Username"], "api_user", "API user"),
-        remap_con(by_name["Password"], "api_password", "API password", field_type="password"),
-        remap_con(by_name["Password"], "api_token", "API token", field_type="password"),
+        remap_con(by_name["RESTHost"], "ctm_em_api_base", "EM Automation API base URL"),
+        remap_con(by_name["tenant_id"], "api_user", "API user"),
+        remap_con(by_name["client_secret"], "api_password", "API password", field_type="password"),
+        remap_con(by_name["client_secret"], "api_token", "API token", field_type="password"),
         auth_mode,
-        remap_con(by_name["ConnectionTimeout"], "ConnectionTimeout", "Connection Timeout"),
+        remap_con(by_name["timeout"], "timeout", "Connection Timeout"),
     ]
     form = [
         copy.deepcopy(by_name["CON_PRO"]),
-        mk_form("global_prefix", "Global prefix"),
-        mk_form("event_name", "Event name"),
-        mk_form("event_date", "Event date"),
-        mk_form("operation", "Operation (add|delete)"),
-        mk_form("ctm_server", "Control-M/Server"),
+        mk_form(form_shell, "global_prefix", "Global prefix"),
+        mk_form(form_shell, "event_name", "Event name"),
+        mk_form(form_shell, "event_date", "Event date"),
+        mk_form(form_shell, "operation", "Operation (add|delete)"),
+        mk_form(form_shell, "ctm_server", "Control-M/Server"),
     ]
     output = [
-        copy.deepcopy(by_name["SYSTEM_VARIABLES"]),
-        mk_output(by_name["DAG_ID"], "WIRE_EVENT", "Published event"),
+        mk_output(by_name["RUNID"], "WIRE_EVENT", "Published event"),
     ]
     return con + form + output
 
@@ -382,10 +388,10 @@ IFA_APP_META_KEYS = (
 )
 
 
-def build_template(aaf: dict) -> dict:
-    """Minimal REST ops; IFAAF designer/import metadata only (no factory placeholder ops)."""
-    manual = find_cmd(aaf, "Manual JSON - V2")
-    ref_app = aaf["app"]
+def build_template(ifa_ref: dict) -> dict:
+    """Minimal REST ops; IFADF designer/import metadata (no factory placeholder ops)."""
+    rest_shell = find_cmd(ifa_ref, REST_CMD_SHELL)
+    ref_app = ifa_ref["app"]
 
     app: dict = {k: copy.deepcopy(ref_app[k]) for k in IFA_APP_META_KEYS if k in ref_app}
     app.update(
@@ -421,35 +427,35 @@ def build_template(aaf: dict) -> dict:
             "executionTypes": [
                 {
                     "executionTypeName": "default",
-                    "params": build_execution_type_params(aaf),
+                    "params": build_execution_type_params(ifa_ref),
                     "opsCP": [],
                     "ops": [
                         {
                             "type": "pre-execute",
                             "isEnabled": True,
-                            "cmds": [login_cmd(manual)],
+                            "cmds": [login_cmd(rest_shell)],
                         },
                         {
                             "type": "execute",
                             "isEnabled": True,
-                            "cmds": [add_event_cmd(manual)],
+                            "cmds": [add_event_cmd(rest_shell)],
                         },
                         {
                             "type": "execute",
                             "isEnabled": True,
-                            "cmds": [delete_event_cmd(manual)],
+                            "cmds": [delete_event_cmd(rest_shell)],
                         },
                         {
                             "type": "post-execute",
                             "isEnabled": True,
-                            "cmds": [logout_cmd(manual)],
+                            "cmds": [logout_cmd(rest_shell)],
                         },
                     ],
                 }
             ],
         }
     )
-    return {"app": app, "WSDLS": copy.deepcopy(aaf.get("WSDLS", []))}
+    return {"app": app, "WSDLS": copy.deepcopy(ifa_ref.get("WSDLS", []))}
 
 
 def validate_template(payload: dict) -> None:
@@ -494,8 +500,8 @@ def main() -> None:
     )
     args = parser.parse_args()
     media = pick_media(args.media)
-    aaf = load_ifaaf_reference(media)
-    payload = build_template(aaf)
+    ifa_ref = load_ifadf_reference(media)
+    payload = build_template(ifa_ref)
     validate_template(payload)
     args.o.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     ops = payload["app"]["executionTypes"][0]["ops"]

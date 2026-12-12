@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate CTMEVENT.ctmai.template.json and CTMEVENT.ctmai from IFAAF reference."""
+"""Regenerate CTMEVENT.ctmai.template.json and CTMEVENT.ctmai from IFADF.1.0.08 reference."""
 
 from __future__ import annotations
 

@@ -17,7 +17,7 @@ Configure on the **connection profile**, not on each job:
 | `auth_mode` | `apikey` or `session` |
 | `api_token` | BMC API token (`apikey` mode) |
 | `api_user` / `api_password` | Session login (`session` mode) |
-| `ConnectionTimeout` | REST timeout (IFA default) |
+| `timeout` | REST timeout (IFADF field name) |
 
 Jobs only select **Connection Profile:** (`CON_PRO`) plus the parameters below.
 

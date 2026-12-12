@@ -6,12 +6,12 @@ No build step. Edit and deploy JSON under `control-m/examples/` and `jobtype/pub
 
 ## Option B (Application Integrator)
 
-Plugin under `application-integrator/` — **four ops only** (session login, add event, delete event, session logout) plus IFAAF **import metadata** and `executionTypes[0].params` form fields. No factory placeholder steps. Same REST contract as [`postman/`](postman/README.md).
+Plugin under `application-integrator/` — **four ops only** (session login, add event, delete event, session logout) plus **IFADF.1.0.08** import metadata and `executionTypes[0].params` form fields. No factory placeholder steps. Same REST contract as [`postman/`](postman/README.md).
 
 ### Prerequisites
 
 - Python 3.9+
-- IFAAF reference zip for REST cmd shell fields (prefers `~/Software/ctm/Int/IFAAF.1.0.06.zip`, or agent store / `--media`)
+- **IFADF.1.0.08** reference zip for REST cmd + connection profile layout (prefers `~/Software/ctm/Int/IFADF.1.0.08.zip`, or agent store `IFADF.1.0.08_f375.zip`, or `--media`)
 
 ### Regenerate `.ctmai`
 
