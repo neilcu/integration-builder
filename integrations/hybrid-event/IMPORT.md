@@ -47,9 +47,10 @@ Align **`event_name`** / prefix with:
 
 ### 5. Test order
 
-1. Run AI publisher on SaaS server → job ends OK.
-2. Confirm condition on on-prem (global prefix replication).
-3. Run downstream waiter from Option A chain or custom job.
+1. **Optional API smoke test:** Postman collection in [`postman/`](postman/README.md) (same URLs as the plugin; lab base URL `https://134.119.182.134:8446/automation-api`).
+2. Run AI publisher on SaaS server → job ends OK.
+3. Confirm condition on on-prem (global prefix replication).
+4. Run downstream waiter from Option A chain or custom job.
 
 ## Migrator bridge handoff (Option A and B)
 

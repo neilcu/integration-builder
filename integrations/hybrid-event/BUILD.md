@@ -6,22 +6,23 @@ No build step. Edit and deploy JSON under `control-m/examples/` and `jobtype/pub
 
 ## Option B (Application Integrator)
 
-Production package under `application-integrator/` (IFAAF **transplant** — full 24-op factory layout — plus EM Automation API `run/event` on the primary execute step).
+Minimal plugin under `application-integrator/` — **only** EM Automation API `session/login` (optional), `run/event` add, `run/event` delete, and `session/logout` (optional). Same REST contract as [`postman/`](postman/README.md).
 
 ### Prerequisites
 
 - Python 3.9+
-- IFAAF reference zip for regeneration (default: Project store `media/IFAAF.1.0.06_c196.zip`, or pass `--media`)
+- IFAAF reference zip for REST cmd shell fields (default: agent store `media/IFAAF.1.0.06_c196.zip`, or pass `--media`)
 
 ### Regenerate `.ctmai`
 
 ```bash
 cd integrations/hybrid-event/application-integrator
-python3 build_ctmevent_transplant_aaf.py       # optional: --media /path/to/media
-./build-ctmai.sh
-# or (recommended)
 python3 regenerate-template-from-ifa.py
+# or
+python3 build_ctmevent_template_from_ifa.py && ./build-ctmai.sh
 ```
+
+The builder **refuses** to emit templates that still contain Airflow/DAG strings.
 
 ### Distribution zip
 
@@ -32,7 +33,7 @@ cd integrations/hybrid-event
 
 Outputs:
 
-- `application-integrator/CTMEVENT.ctmai` (base64+gzip JSON, ~15 KB encoded)
+- `application-integrator/CTMEVENT.ctmai` (base64+gzip JSON, typically a few KB)
 - `dist/IFCTMEVENT.0.1.00/` and `dist/IFCTMEVENT.0.1.00.zip`
 
 ### Sanity check (decode once)
@@ -43,11 +44,20 @@ import base64, gzip, json, pathlib
 p = pathlib.Path("application-integrator/CTMEVENT.ctmai")
 d = json.loads(gzip.decompress(base64.b64decode(p.read_bytes())))
 ops = d["app"]["executionTypes"][0]["ops"]
-print([(o["type"], len(o["cmds"])) for o in ops])
+print("ops:", [(o["type"], len(o["cmds"])) for o in ops])
+for op in ops:
+    for c in op.get("cmds", []):
+        print(" ", c.get("httpMethod"), c.get("restURLPath"))
+blob = json.dumps(d)
+assert "AirFlow" not in blob and "DAG_" not in blob
 PY
 ```
 
-Expected: **24** ops (IFAAF factory layout); op[0] pre login, op[1] execute (add + delete + noop poll), op[23] post logout; other execute ops retain IFAAF stubs (import metadata).
+Expected: **3** ops — `pre-execute` (session login when `auth_mode=session`), `execute` (add + delete), `post-execute` (logout when session).
+
+### API smoke test (Postman)
+
+[`postman/README.md`](postman/README.md) — environment `automation_api_base` defaults to lab `https://134.119.182.134:8446/automation-api`.
 
 ## Placeholders (both options)
 
@@ -67,4 +77,4 @@ Expected: **24** ops (IFAAF factory layout); op[0] pre login, op[1] execute (add
 
 ## Archived stub
 
-`optional/option-b-application-integrator/` — superseded by `application-integrator/`; kept for history only.
+`optional/option-b-application-integrator/` — early stub; superseded by `application-integrator/`.

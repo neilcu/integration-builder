@@ -32,6 +32,7 @@ Other examples: `dummy-publish-global-event.json` (single marker job), `reverse-
 | `BUILD.md` | Placeholders and validation |
 | `application-integrator/` | **Option B** — `CTMEVENT.ctmai`, build scripts, connection profile notes |
 | `dist/` | `IFCTMEVENT.0.1.00.zip` install bundle |
+| `postman/` | Postman v3 collection to test `run/event` before or alongside AI import |
 | `optional/` | Archived early stub (superseded by `application-integrator/`) |
 
 ## Mechanism (Option A)

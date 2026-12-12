@@ -16,6 +16,8 @@ from toolkit.ifa_decode import DEFAULT_MEDIA, load_plugin
 
 HERE = pathlib.Path(__file__).resolve().parent
 
+CTMEVENT_APP_UUID = "a6d4a1ea-1797-46a3-8f40-149e874cbd2d"
+
 AGENT_MEDIA = pathlib.Path(
     "/Users/neilc/Library/Application Support/Cursor/AgentStores/"
     "cursor_agent_stores/bc-4e35f957-01ad-47f5-84e7-6dd3d2e2e9d1/files/media"
@@ -38,10 +40,49 @@ def find_cmd(aaf: dict, name: str) -> dict:
     raise KeyError(name)
 
 
-def login_cmd(base: dict) -> dict:
+def sync_rest_headers(cmd: dict) -> None:
+    pairs = cmd.get("headersPairs") or []
+    if pairs:
+        cmd["headers"] = "&".join(
+            f"{p['key']}={p['value']}" for p in pairs if p.get("key")
+        )
+    else:
+        cmd["headers"] = ""
+
+
+def scrub_ifaaf_rest_shell(base: dict) -> dict:
+    """IFAAF Manual JSON cmd shape only — drop Airflow URLs, tokens, and extracts."""
     cmd = copy.deepcopy(base)
+    cmd["restURL"] = ""
+    cmd["restURLPath"] = ""
+    cmd["restEndpoint"] = ""
+    cmd["headers"] = ""
+    cmd["headersPairs"] = []
+    cmd["body"] = ""
+    cmd["bodyBase64"] = ""
+    cmd["extractInfo"] = []
+    cmd["stepConditional"] = False
+    cmd["ConditionSteps"] = []
+    cmd["restAuthentication"] = {
+        "authStatus": "disabled",
+        "authenticationTypeName": "none",
+        "isPreemptive": False,
+    }
+    cmd["overrideConnection"] = True
+    cmd["setCookie"] = False
+    return cmd
+
+
+def finalize_rest_cmd(cmd: dict) -> None:
+    endpoint = cmd.get("restEndpoint") or ""
+    cmd["restURL"] = endpoint
+    sync_rest_headers(cmd)
+
+
+def login_cmd(base: dict) -> dict:
+    cmd = scrub_ifaaf_rest_shell(base)
     cmd["name"] = "Control-M session login"
-    cmd["desc"] = "POST /automation-api/session/login; stores Bearer token in CTM_API_TOKEN"
+    cmd["desc"] = "POST /automation-api/session/login; stores Bearer token in api_token"
     cmd["type"] = "REST"
     cmd["cmdType"] = "Exec"
     cmd["httpMethod"] = "POST"
@@ -76,7 +117,7 @@ def login_cmd(base: dict) -> dict:
                     "extHandleData": {
                         "extractData": {
                             "keepExtracted": True,
-                            "keepParamName": "CTM_API_TOKEN",
+                            "keepParamName": "api_token",
                             "keepParamEncrypt": True,
                             "elementPath": "token",
                             "responseContentType": "JSON",
@@ -87,11 +128,12 @@ def login_cmd(base: dict) -> dict:
             ]
         }
     ]
+    finalize_rest_cmd(cmd)
     return cmd
 
 
 def add_event_cmd(base: dict) -> dict:
-    cmd = copy.deepcopy(base)
+    cmd = scrub_ifaaf_rest_shell(base)
     cmd["name"] = "Add global event (Automation API)"
     cmd["desc"] = "POST /automation-api/run/event/{server} — BMC Run service addEvent"
     cmd["type"] = "REST"
@@ -114,7 +156,7 @@ def add_event_cmd(base: dict) -> dict:
     ]
     cmd["headersPairs"] = [
         {"key": "Content-Type", "value": "application/json"},
-        {"key": "Authorization", "value": "Bearer {{CTM_API_TOKEN}}"},
+        {"key": "Authorization", "value": "Bearer {{api_token}}"},
         {"key": "x-api-key", "value": "{{api_token}}"},
     ]
     cmd["bodyType"] = "Text"
@@ -138,11 +180,12 @@ def add_event_cmd(base: dict) -> dict:
             ]
         }
     ]
+    finalize_rest_cmd(cmd)
     return cmd
 
 
 def delete_event_cmd(base: dict) -> dict:
-    cmd = copy.deepcopy(base)
+    cmd = scrub_ifaaf_rest_shell(base)
     cmd["name"] = "Delete global event (Automation API)"
     cmd["desc"] = "DELETE /automation-api/run/event/{server}/{name}/{date}"
     cmd["type"] = "REST"
@@ -166,17 +209,18 @@ def delete_event_cmd(base: dict) -> dict:
         }
     ]
     cmd["headersPairs"] = [
-        {"key": "Authorization", "value": "Bearer {{CTM_API_TOKEN}}"},
+        {"key": "Authorization", "value": "Bearer {{api_token}}"},
         {"key": "x-api-key", "value": "{{api_token}}"},
     ]
     cmd["bodyType"] = "Text"
     cmd["body"] = ""
     cmd["extractInfo"] = []
+    finalize_rest_cmd(cmd)
     return cmd
 
 
 def logout_cmd(base: dict) -> dict:
-    cmd = copy.deepcopy(base)
+    cmd = scrub_ifaaf_rest_shell(base)
     cmd["name"] = "Control-M session logout"
     cmd["desc"] = "POST /automation-api/session/logout when session auth was used"
     cmd["type"] = "REST"
@@ -197,10 +241,12 @@ def logout_cmd(base: dict) -> dict:
         }
     ]
     cmd["headersPairs"] = [
-        {"key": "Authorization", "value": "Bearer {{CTM_API_TOKEN}}"},
+        {"key": "Authorization", "value": "Bearer {{api_token}}"},
+        {"key": "x-api-key", "value": "{{api_token}}"},
     ]
     cmd["body"] = ""
     cmd["extractInfo"] = []
+    finalize_rest_cmd(cmd)
     return cmd
 
 
@@ -256,12 +302,12 @@ def build_template(aaf: dict) -> dict:
 
     app = {
         "name": "CTMEVENT12122026",
+        "uuid": CTMEVENT_APP_UUID,
         "displayName": "Control-M Publish Global Event",
         "defaultType": "REST",
         "desc": (
-            "Hybrid migration bridge publisher: Automation API run/event add|delete for "
-            "global conditions (PREFIX/EVENT_NAME). Pair with EM global prefix and Option A "
-            "planning JSON; optionally add job out-conditions in folder JSON."
+            "Automation API global event publisher: POST or DELETE "
+            "/automation-api/run/event/{ctm_server} (add|delete). Matches hybrid-event Postman collection."
         ),
         "lastModified": "December 12, 2026",
         "version": "8.0.00.200",
@@ -310,8 +356,13 @@ def main() -> None:
     aaf = load_plugin(media, "IFAAF.1.0.06_c196", "AAF.ctmai")
     payload = build_template(aaf)
     args.o.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    ops = payload["app"]["executionTypes"][0]["ops"]
+    blob = json.dumps(payload)
+    for needle in ("AirFlow", "DAG_", "ACCESS_TOKEN", "dagname", "api/v1/dags", "api/v2/dags"):
+        if needle in blob:
+            raise SystemExit(f"refusing to write template: found Airflow remnant {needle!r}")
     print(f"media={media}")
-    print(args.o, args.o.stat().st_size)
+    print(args.o, args.o.stat().st_size, "ops", len(ops))
 
 
 if __name__ == "__main__":

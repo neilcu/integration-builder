@@ -12,7 +12,7 @@ Use with job type `CTMEVENT12122026` (`Control-M Publish Global Event`).
 | `auth_mode` | Setup |
 |-------------|--------|
 | `apikey` | Set `api_token` to a BMC API token (`x-api-key` header). Skip session login pre-step. |
-| `session` | Set `api_user` / `api_password`; pre-execute calls `POST /automation-api/session/login` and stores `CTM_API_TOKEN`. |
+| `session` | Set `api_user` / `api_password`; pre-execute calls `POST /automation-api/session/login` and stores the token in encrypted `api_token` for Bearer + `x-api-key`. |
 
 ## Job parameters
 

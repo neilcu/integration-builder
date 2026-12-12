@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def main() -> int:
-    subprocess.check_call([sys.executable, str(HERE / "build_ctmevent_transplant_aaf.py")])
+    subprocess.check_call([sys.executable, str(HERE / "build_ctmevent_template_from_ifa.py")])
     subprocess.check_call([str(HERE / "build-ctmai.sh")])
     return 0
 
