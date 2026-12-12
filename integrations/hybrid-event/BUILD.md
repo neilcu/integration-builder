@@ -6,17 +6,17 @@ No build step. Edit and deploy JSON under `control-m/examples/` and `jobtype/pub
 
 ## Option B (Application Integrator)
 
-Source of truth is **`application-integrator/CTMEVENT.plugin.json`** (same idea as [microfocus](https://github.com/neil-cullum/microfocus) `MFLcurs.smart.json` + `patch_mfl_*.py`). No IFA zip decode at build time.
+Same pattern as [microfocus](https://github.com/neil-cullum/microfocus): **`reference/IFAHD.1.0.00.base.json`** + **`patch_ctmevent.py`** → **`CTMEVENT.plugin.json`** → **`CTMEVENT.ctmai`** (IFAHD-shaped document that imports in AI).
 
-### Edit → build
-
-1. Change REST steps, params, or metadata in **`CTMEVENT.plugin.json`** only.
-2. Encode and validate:
+### Build
 
 ```bash
 cd integrations/hybrid-event/application-integrator
-python3 build_ctmevent.py
+python3 build_ctmevent.py          # patch IFAHD baseline + encode (no PEM newlines in .ctmai)
+python3 build_ctmevent.py --encode-only   # re-encode after hand-edits to plugin JSON only
 ```
+
+Change REST steps or params in **`patch_ctmevent.py`**, not IFA zips at build time.
 
 Or full dist:
 

@@ -1,0 +1,1108 @@
+{
+  "app": {
+    "name": "AHD062022",
+    "displayName": "Azure HDInsight",
+    "defaultType": "REST",
+    "desc": "Azure HDInsight",
+    "lastModified": "November 15, 2022",
+    "version": "8.0.00.200",
+    "deploymentVersion": 0,
+    "wsdlURLs": [],
+    "restURLs": [
+      {
+        "restName": "REST1",
+        "restURL": "http://test",
+        "httpMethods": [
+          "GET",
+          "POST",
+          "DELETE",
+          "PUT",
+          "TRACE",
+          "HEAD",
+          "OPTIONS",
+          "PATCH"
+        ],
+        "restEndpoint": "http://{{RESTHost}}",
+        "restAuthentication": {
+          "restEndpoint": "https://{{RESTHost}}",
+          "authStatus": "disabled",
+          "isPreemptive": false,
+          "authenticationTypeName": "none",
+          "gcpServiceAccountKey": ""
+        }
+      },
+      {
+        "restName": "HDInsight",
+        "restURL": "https://sdfe",
+        "httpMethods": [
+          "GET",
+          "POST",
+          "DELETE",
+          "PUT",
+          "TRACE",
+          "HEAD",
+          "OPTIONS",
+          "PATCH"
+        ],
+        "restEndpoint": "https://{{RESTHost}}",
+        "restAuthentication": {
+          "restEndpoint": "https://{{RESTHost}}",
+          "authStatus": "enabled",
+          "isPreemptive": false,
+          "authenticationTypeName": "basic",
+          "restUserName": "RESTUserName",
+          "restPassword": "RESTPassword",
+          "gcpServiceAccountKey": ""
+        }
+      }
+    ],
+    "simluationHost": "",
+    "runtimeParams": [],
+    "params": [],
+    "executionTypes": [
+      {
+        "executionTypeName": "default",
+        "ops": [
+          {
+            "type": "pre-execute",
+            "isEnabled": true,
+            "cmds": [
+              {
+                "type": "REST",
+                "cmdType": "Exec",
+                "URLParams": "",
+                "body": "",
+                "ConditionSteps": [],
+                "rcRules": [],
+                "appendToOutputFilterValue": "",
+                "extractInfo": [],
+                "setCookie": false,
+                "cookies": "",
+                "overrideConnection": false,
+                "timeout": "",
+                "overrideContentType": false,
+                "contentType": "",
+                "restURLPath": "",
+                "headers": "",
+                "restAuthentication": {
+                  "authenticationTypeName": "none",
+                  "authStatus": "disabled",
+                  "isPreemptive": false,
+                  "restUserName": "",
+                  "restPassword": "",
+                  "awsAuth": "role",
+                  "awsaccesskey": "",
+                  "awssecretkey": "",
+                  "awsservicename": "",
+                  "awsregion": "",
+                  "awsiamrolename": "",
+                  "gcpAuthMethod": "access",
+                  "gcpServiceAccountKey": "",
+                  "oauthAuthentication": {
+                    "basicAuth": false,
+                    "restUserName": "",
+                    "restPassword": "",
+                    "oauth2APIAuthorizationEndpoint": "",
+                    "oauth2tokenParamName": "",
+                    "grantType": "clientCred",
+                    "oauth2UserName": "",
+                    "oauth2UserPass": "",
+                    "oauth2ClientIdCheck": false,
+                    "oauth2ClientId": "",
+                    "oauth2ClientSecretCheck": false,
+                    "oauth2ClientSecret": "",
+                    "oauthContentTypeCheck": false,
+                    "oauthContentType": "",
+                    "oauthHeadersCheck": false,
+                    "oauthHeadersPairs": [],
+                    "oauthHeaders": "",
+                    "oauthBodyCheck": false,
+                    "oauthBody": ""
+                  }
+                },
+                "WStimeout": "",
+                "WScontentType": "",
+                "wsdlOptions": {
+                  "endPoint": "",
+                  "endPointUsername": "",
+                  "endPointPass": ""
+                },
+                "WSheaders": "",
+                "WSheadersPairs": [],
+                "restName": "",
+                "httpMethod": "GET",
+                "httpMethods": [
+                  "GET",
+                  "POST",
+                  "DELETE",
+                  "PUT",
+                  "TRACE",
+                  "HEAD",
+                  "OPTIONS",
+                  "PATCH"
+                ],
+                "stepConditional": false
+              }
+            ]
+          },
+          {
+            "type": "execute",
+            "isEnabled": true,
+            "cmds": [
+              {
+                "ConditionSteps": [
+                  {
+                    "stepConditionOption": "previousSteps",
+                    "stepConditionValue": "succeeded",
+                    "stepConditionOperator": "",
+                    "stepConditionParam": ""
+                  }
+                ],
+                "type": "REST",
+                "cmdType": "Exec",
+                "handleRc": true,
+                "rules": [],
+                "name": "Create a new batch job",
+                "defaultJobStatus": "0",
+                "extractInfo": [
+                  {
+                    "uid": "0.6931946580724324",
+                    "onSectionOperator": "and",
+                    "onSection": [],
+                    "httpCode": "any",
+                    "extractFrom": "BODY",
+                    "operator": "any",
+                    "onOption": "start",
+                    "doSection": [
+                      {
+                        "uid": "0.499925782008688",
+                        "doOption": "runtimeParam",
+                        "extHandleData": {
+                          "extractData": {
+                            "keepExtracted": true,
+                            "cdataElem": "wholeElm",
+                            "keepParamName": "BATCH_ID",
+                            "keepParamEncrypt": false,
+                            "operator": "",
+                            "value": "",
+                            "valueSec": "",
+                            "cdataPath": ""
+                          },
+                          "previewLine": "",
+                          "searchForTextStart": "",
+                          "searchForTextEnd": "",
+                          "fileName": "",
+                          "siblingElem": "",
+                          "pattern": "",
+                          "searchForTextStartIndex": 0,
+                          "searchForTextEndIndex": {}
+                        }
+                      }
+                    ],
+                    "responseContentType": "JSON",
+                    "elementPath": "id",
+                    "httpCodeOther": "",
+                    "elementName": "",
+                    "onOptionVal": "",
+                    "value": "",
+                    "secValue": "",
+                    "cdataPath": ""
+                  }
+                ],
+                "txt": "",
+                "stepConditional": true,
+                "appendRequestToOutput": false,
+                "appendResponseToOutput": false,
+                "appendToOutputFilterOperator": "start",
+                "appendToOutputFilterValue": "",
+                "restName": "HDInsight",
+                "restEndpoint": "https://{{RESTHost}}",
+                "restURL": "https://sdfe",
+                "httpMethods": [
+                  "GET",
+                  "POST",
+                  "DELETE",
+                  "PUT",
+                  "TRACE",
+                  "HEAD",
+                  "OPTIONS",
+                  "PATCH"
+                ],
+                "httpMethod": "POST",
+                "restAuthentication": {
+                  "restEndpoint": "https://{{RESTHost}}",
+                  "authStatus": "enabled",
+                  "isPreemptive": false,
+                  "authenticationTypeName": "basic",
+                  "gcpServiceAccountKey": "",
+                  "restUserName": "RESTUserName",
+                  "restPassword": "RESTPassword",
+                  "awsAuth": "role",
+                  "awsaccesskey": "",
+                  "awssecretkey": "",
+                  "awsservicename": "",
+                  "awsregion": "",
+                  "awsiamrolename": "",
+                  "gcpAuthMethod": "access",
+                  "oauthAuthentication": {
+                    "basicAuth": false,
+                    "restUserName": "",
+                    "restPassword": "",
+                    "oauth2APIAuthorizationEndpoint": "",
+                    "oauth2tokenParamName": "",
+                    "grantType": "clientCred",
+                    "oauth2UserName": "",
+                    "oauth2UserPass": "",
+                    "oauth2ClientIdCheck": false,
+                    "oauth2ClientId": "",
+                    "oauth2ClientSecretCheck": false,
+                    "oauth2ClientSecret": "",
+                    "oauthContentTypeCheck": false,
+                    "oauthContentType": "",
+                    "oauthHeadersCheck": false,
+                    "oauthHeadersPairs": [],
+                    "oauthHeaders": "",
+                    "oauthBodyCheck": false,
+                    "oauthBody": ""
+                  }
+                },
+                "restURLPath": "/livy/batches",
+                "headersPairs": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Requested-by",
+                    "value": "{{RESTUserName}}"
+                  }
+                ],
+                "headers": "Content-Type=application/json&X-Requested-by={{RESTUserName}}",
+                "body": "{{parameters}}",
+                "URLParams": "",
+                "bodyBase64": "e3twYXJhbWV0ZXJzfX0=",
+                "rcRules": [],
+                "setCookie": false,
+                "cookies": "",
+                "overrideConnection": true,
+                "timeout": "{{timeout}}",
+                "overrideContentType": false,
+                "contentType": "",
+                "WStimeout": "",
+                "WScontentType": "",
+                "wsdlOptions": {
+                  "endPoint": "",
+                  "endPointUsername": "",
+                  "endPointPass": ""
+                },
+                "WSheaders": "",
+                "WSheadersPairs": []
+              },
+              {
+                "cmdType": "Kill",
+                "name": "Manual abort operation",
+                "type": "REST",
+                "handleRc": true,
+                "rules": [],
+                "defaultJobStatus": "0",
+                "extractInfo": [],
+                "txt": "",
+                "appendRequestToOutput": false,
+                "appendResponseToOutput": true,
+                "appendToOutputFilterOperator": "start",
+                "appendToOutputFilterValue": "",
+                "restName": "HDInsight",
+                "restURL": "https://sdfe",
+                "restURLPath": "/livy/batches/{{BATCH_ID}}",
+                "URLParams": "",
+                "headers": "Content-Type=application/json&X-Requested-by={{RESTUserName}}",
+                "headersPairs": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Requested-by",
+                    "value": "{{RESTUserName}}"
+                  }
+                ],
+                "body": "",
+                "setCookie": false,
+                "cookies": "",
+                "overrideConnection": true,
+                "timeout": "{{timeout}}",
+                "overrideContentType": false,
+                "contentType": "",
+                "restEndpoint": "https://{{RESTHost}}",
+                "httpMethods": [
+                  "GET",
+                  "POST",
+                  "DELETE",
+                  "PUT",
+                  "TRACE",
+                  "HEAD",
+                  "OPTIONS",
+                  "PATCH"
+                ],
+                "httpMethod": "DELETE",
+                "restAuthentication": {
+                  "restEndpoint": "https://{{RESTHost}}",
+                  "authStatus": "enabled",
+                  "isPreemptive": false,
+                  "authenticationTypeName": "basic",
+                  "restUserName": "RESTUserName",
+                  "restPassword": "RESTPassword",
+                  "gcpServiceAccountKey": "",
+                  "awsAuth": "role",
+                  "awsaccesskey": "",
+                  "awssecretkey": "",
+                  "awsservicename": "",
+                  "awsregion": "",
+                  "awsiamrolename": "",
+                  "gcpAuthMethod": "access",
+                  "oauthAuthentication": {
+                    "basicAuth": false,
+                    "restUserName": "",
+                    "restPassword": "",
+                    "oauth2APIAuthorizationEndpoint": "",
+                    "oauth2tokenParamName": "",
+                    "grantType": "clientCred",
+                    "oauth2UserName": "",
+                    "oauth2UserPass": "",
+                    "oauth2ClientIdCheck": false,
+                    "oauth2ClientId": "",
+                    "oauth2ClientSecretCheck": false,
+                    "oauth2ClientSecret": "",
+                    "oauthContentTypeCheck": false,
+                    "oauthContentType": "",
+                    "oauthHeadersCheck": false,
+                    "oauthHeadersPairs": [],
+                    "oauthHeaders": "",
+                    "oauthBodyCheck": false,
+                    "oauthBody": ""
+                  }
+                },
+                "ConditionSteps": [],
+                "rcRules": [],
+                "WStimeout": "",
+                "WScontentType": "",
+                "wsdlOptions": {
+                  "endPoint": "",
+                  "endPointUsername": "",
+                  "endPointPass": ""
+                },
+                "WSheaders": "",
+                "WSheadersPairs": [],
+                "stepConditional": false
+              },
+              {
+                "cmdType": "MonitorCompletion",
+                "name": "Verify operation completion",
+                "type": "REST",
+                "handleRc": true,
+                "rules": [],
+                "defaultJobStatus": "0",
+                "extractInfo": [
+                  {
+                    "uid": "0.986992791816447",
+                    "onSectionOperator": "and",
+                    "onSection": [],
+                    "httpCode": "any",
+                    "extractFrom": "BODY",
+                    "operator": "any",
+                    "onOption": "start",
+                    "doSection": [
+                      {
+                        "uid": "0.7405107460022058",
+                        "doOption": "runtimeParam",
+                        "extHandleData": {
+                          "extractData": {
+                            "failOrSucceed": "fail",
+                            "keepParamName": "JOB_EXECUTION_STATUS",
+                            "keepParamEncrypt": false,
+                            "keepExtracted": false,
+                            "operator": "",
+                            "value": "",
+                            "valueSec": "",
+                            "cdataPath": ""
+                          },
+                          "extOption": {
+                            "key": "Whole line",
+                            "value": "wholeLine"
+                          },
+                          "previewLine": "",
+                          "searchForTextStart": "",
+                          "searchForTextEnd": "",
+                          "fileName": "",
+                          "siblingElem": "",
+                          "pattern": "",
+                          "searchForTextStartIndex": 0,
+                          "searchForTextEndIndex": {}
+                        }
+                      }
+                    ],
+                    "responseContentType": "JSON",
+                    "elementPath": "state",
+                    "httpCodeOther": "",
+                    "elementName": "",
+                    "onOptionVal": "",
+                    "value": "",
+                    "secValue": "",
+                    "cdataPath": ""
+                  },
+                  {
+                    "uid": "0.2606449637474897",
+                    "onSectionOperator": "and",
+                    "onSection": [],
+                    "httpCode": "any",
+                    "extractFrom": "BODY",
+                    "operator": "eq",
+                    "onOption": "start",
+                    "doSection": [
+                      {
+                        "uid": "0.12128654868968924",
+                        "doOption": "setOk",
+                        "extHandleData": {
+                          "previewLine": "",
+                          "searchForTextStart": "",
+                          "searchForTextEnd": "",
+                          "fileName": "",
+                          "siblingElem": "",
+                          "pattern": "",
+                          "searchForTextStartIndex": 0,
+                          "extractData": {
+                            "keepParamEncrypt": false,
+                            "keepExtracted": false,
+                            "operator": "",
+                            "keepParamName": "",
+                            "value": "",
+                            "valueSec": "",
+                            "cdataPath": ""
+                          },
+                          "searchForTextEndIndex": {}
+                        }
+                      }
+                    ],
+                    "responseContentType": "JSON",
+                    "elementPath": "state",
+                    "value": "success",
+                    "httpCodeOther": "",
+                    "elementName": "",
+                    "onOptionVal": "",
+                    "secValue": "",
+                    "cdataPath": ""
+                  },
+                  {
+                    "uid": "0.22704702389901654",
+                    "onSectionOperator": "or",
+                    "onSection": [
+                      {
+                        "uid": "0.7157481971706801",
+                        "httpCode": "any",
+                        "operator": "eq",
+                        "elementPath": "state",
+                        "value": "error",
+                        "resElement": "",
+                        "cdataPath": "",
+                        "elementName": ""
+                      },
+                      {
+                        "uid": "0.4130893193029215",
+                        "httpCode": "any",
+                        "operator": "eq",
+                        "elementPath": "state",
+                        "value": "killed",
+                        "resElement": "",
+                        "cdataPath": "",
+                        "elementName": ""
+                      }
+                    ],
+                    "httpCode": "any",
+                    "extractFrom": "BODY",
+                    "operator": "eq",
+                    "onOption": "start",
+                    "doSection": [
+                      {
+                        "uid": "0.5025436911585894",
+                        "doOption": "fail",
+                        "extHandleData": {
+                          "previewLine": "",
+                          "searchForTextStart": "",
+                          "searchForTextEnd": "",
+                          "fileName": "",
+                          "siblingElem": "",
+                          "pattern": "",
+                          "searchForTextStartIndex": 0,
+                          "extractData": {
+                            "keepParamEncrypt": false,
+                            "keepExtracted": false,
+                            "operator": "",
+                            "keepParamName": "",
+                            "value": "",
+                            "valueSec": "",
+                            "cdataPath": ""
+                          },
+                          "searchForTextEndIndex": {}
+                        }
+                      }
+                    ],
+                    "responseContentType": "JSON",
+                    "elementPath": "state",
+                    "value": "dead",
+                    "httpCodeOther": "",
+                    "elementName": "",
+                    "onOptionVal": "",
+                    "secValue": "",
+                    "cdataPath": ""
+                  }
+                ],
+                "txt": "",
+                "appendRequestToOutput": false,
+                "appendResponseToOutput": false,
+                "appendToOutputFilterOperator": "start",
+                "appendToOutputFilterValue": "",
+                "interval": "{{PollingIntervals}}",
+                "restName": "HDInsight",
+                "restURL": "https://sdfe",
+                "restURLPath": "/livy/batches/{{BATCH_ID}}",
+                "URLParams": "",
+                "headers": "Content-Type=application/json",
+                "headersPairs": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "",
+                "setCookie": false,
+                "cookies": "",
+                "overrideConnection": true,
+                "timeout": "{{timeout}}",
+                "overrideContentType": false,
+                "contentType": "",
+                "restEndpoint": "https://{{RESTHost}}",
+                "httpMethods": [
+                  "GET",
+                  "POST",
+                  "DELETE",
+                  "PUT",
+                  "TRACE",
+                  "HEAD",
+                  "OPTIONS",
+                  "PATCH"
+                ],
+                "httpMethod": "GET",
+                "restAuthentication": {
+                  "restEndpoint": "https://{{RESTHost}}",
+                  "authStatus": "enabled",
+                  "isPreemptive": false,
+                  "authenticationTypeName": "basic",
+                  "restUserName": "RESTUserName",
+                  "restPassword": "RESTPassword",
+                  "gcpServiceAccountKey": "",
+                  "awsAuth": "role",
+                  "awsaccesskey": "",
+                  "awssecretkey": "",
+                  "awsservicename": "",
+                  "awsregion": "",
+                  "awsiamrolename": "",
+                  "gcpAuthMethod": "access",
+                  "oauthAuthentication": {
+                    "basicAuth": false,
+                    "restUserName": "",
+                    "restPassword": "",
+                    "oauth2APIAuthorizationEndpoint": "",
+                    "oauth2tokenParamName": "",
+                    "grantType": "clientCred",
+                    "oauth2UserName": "",
+                    "oauth2UserPass": "",
+                    "oauth2ClientIdCheck": false,
+                    "oauth2ClientId": "",
+                    "oauth2ClientSecretCheck": false,
+                    "oauth2ClientSecret": "",
+                    "oauthContentTypeCheck": false,
+                    "oauthContentType": "",
+                    "oauthHeadersCheck": false,
+                    "oauthHeadersPairs": [],
+                    "oauthHeaders": "",
+                    "oauthBodyCheck": false,
+                    "oauthBody": ""
+                  }
+                },
+                "ConditionSteps": [],
+                "rcRules": [],
+                "WStimeout": "",
+                "WScontentType": "",
+                "wsdlOptions": {
+                  "endPoint": "",
+                  "endPointUsername": "",
+                  "endPointPass": ""
+                },
+                "WSheaders": "",
+                "WSheadersPairs": [],
+                "stepConditional": false,
+                "enableStopFailure": true,
+                "retryCount": "{{tolerance}}"
+              }
+            ]
+          },
+          {
+            "type": "execute",
+            "isEnabled": true,
+            "cmds": [
+              {
+                "name": "Show logs on output",
+                "type": "REST",
+                "cmdType": "Exec",
+                "handleRc": true,
+                "rules": [],
+                "defaultJobStatus": "0",
+                "extractInfo": [
+                  {
+                    "uid": "0.41909558216607135",
+                    "onSectionOperator": "and",
+                    "onSection": [],
+                    "httpCode": "any",
+                    "extractFrom": "BODY",
+                    "operator": "any",
+                    "onOption": "start",
+                    "doSection": [
+                      {
+                        "uid": "0.8785764359637587",
+                        "doOption": "runtimeParam",
+                        "extHandleData": {
+                          "extractData": {
+                            "keepExtracted": true,
+                            "cdataElem": "wholeElm",
+                            "keepParamName": "JOB_LOGS",
+                            "keepParamEncrypt": false,
+                            "operator": "",
+                            "value": "",
+                            "valueSec": "",
+                            "cdataPath": ""
+                          },
+                          "previewLine": "",
+                          "searchForTextStart": "",
+                          "searchForTextEnd": "",
+                          "fileName": "",
+                          "siblingElem": "",
+                          "pattern": "",
+                          "searchForTextStartIndex": 0,
+                          "searchForTextEndIndex": {}
+                        }
+                      }
+                    ],
+                    "responseContentType": "JSON",
+                    "elementPath": "log",
+                    "httpCodeOther": "",
+                    "elementName": "",
+                    "onOptionVal": "",
+                    "value": "",
+                    "secValue": "",
+                    "cdataPath": ""
+                  }
+                ],
+                "txt": "",
+                "ConditionSteps": [
+                  {
+                    "stepConditionOption": "valueOfParam",
+                    "stepConditionValue": "true",
+                    "stepConditionParam": "fetchlogs",
+                    "stepConditionOperator": "eq"
+                  }
+                ],
+                "appendRequestToOutput": false,
+                "appendResponseToOutput": false,
+                "appendToOutputFilterOperator": "start",
+                "appendToOutputFilterValue": "",
+                "restName": "HDInsight",
+                "restURL": "https://sdfe",
+                "restURLPath": "/livy/batches/{{BATCH_ID}}/log",
+                "URLParams": "",
+                "headers": "Content-Type=application/json",
+                "headersPairs": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "",
+                "setCookie": false,
+                "cookies": "",
+                "overrideConnection": true,
+                "timeout": "{{timeout}}",
+                "overrideContentType": false,
+                "contentType": "",
+                "restEndpoint": "https://{{RESTHost}}",
+                "httpMethods": [
+                  "GET",
+                  "POST",
+                  "DELETE",
+                  "PUT",
+                  "TRACE",
+                  "HEAD",
+                  "OPTIONS",
+                  "PATCH"
+                ],
+                "httpMethod": "GET",
+                "restAuthentication": {
+                  "restEndpoint": "https://{{RESTHost}}",
+                  "authStatus": "enabled",
+                  "isPreemptive": false,
+                  "authenticationTypeName": "basic",
+                  "restUserName": "RESTUserName",
+                  "restPassword": "RESTPassword",
+                  "gcpServiceAccountKey": "",
+                  "awsAuth": "role",
+                  "awsaccesskey": "",
+                  "awssecretkey": "",
+                  "awsservicename": "",
+                  "awsregion": "",
+                  "awsiamrolename": "",
+                  "gcpAuthMethod": "access",
+                  "oauthAuthentication": {
+                    "basicAuth": false,
+                    "restUserName": "",
+                    "restPassword": "",
+                    "oauth2APIAuthorizationEndpoint": "",
+                    "oauth2tokenParamName": "",
+                    "grantType": "clientCred",
+                    "oauth2UserName": "",
+                    "oauth2UserPass": "",
+                    "oauth2ClientIdCheck": false,
+                    "oauth2ClientId": "",
+                    "oauth2ClientSecretCheck": false,
+                    "oauth2ClientSecret": "",
+                    "oauthContentTypeCheck": false,
+                    "oauthContentType": "",
+                    "oauthHeadersCheck": false,
+                    "oauthHeadersPairs": [],
+                    "oauthHeaders": "",
+                    "oauthBodyCheck": false,
+                    "oauthBody": ""
+                  }
+                },
+                "stepConditional": true,
+                "rcRules": [],
+                "WStimeout": "",
+                "WScontentType": "",
+                "wsdlOptions": {
+                  "endPoint": "",
+                  "endPointUsername": "",
+                  "endPointPass": ""
+                },
+                "WSheaders": "",
+                "WSheadersPairs": []
+              }
+            ]
+          },
+          {
+            "type": "post-execute",
+            "isEnabled": true,
+            "cmds": [
+              {
+                "type": "REST",
+                "cmdType": "Exec",
+                "URLParams": "",
+                "body": "",
+                "ConditionSteps": [],
+                "rcRules": [],
+                "appendToOutputFilterValue": "",
+                "extractInfo": [],
+                "setCookie": false,
+                "cookies": "",
+                "overrideConnection": false,
+                "timeout": "",
+                "overrideContentType": false,
+                "contentType": "",
+                "restURLPath": "",
+                "headers": "",
+                "restAuthentication": {
+                  "authenticationTypeName": "none",
+                  "authStatus": "disabled",
+                  "isPreemptive": false,
+                  "restUserName": "",
+                  "restPassword": "",
+                  "awsAuth": "role",
+                  "awsaccesskey": "",
+                  "awssecretkey": "",
+                  "awsservicename": "",
+                  "awsregion": "",
+                  "awsiamrolename": "",
+                  "gcpAuthMethod": "access",
+                  "gcpServiceAccountKey": "",
+                  "oauthAuthentication": {
+                    "basicAuth": false,
+                    "restUserName": "",
+                    "restPassword": "",
+                    "oauth2APIAuthorizationEndpoint": "",
+                    "oauth2tokenParamName": "",
+                    "grantType": "clientCred",
+                    "oauth2UserName": "",
+                    "oauth2UserPass": "",
+                    "oauth2ClientIdCheck": false,
+                    "oauth2ClientId": "",
+                    "oauth2ClientSecretCheck": false,
+                    "oauth2ClientSecret": "",
+                    "oauthContentTypeCheck": false,
+                    "oauthContentType": "",
+                    "oauthHeadersCheck": false,
+                    "oauthHeadersPairs": [],
+                    "oauthHeaders": "",
+                    "oauthBodyCheck": false,
+                    "oauthBody": ""
+                  }
+                },
+                "WStimeout": "",
+                "WScontentType": "",
+                "wsdlOptions": {
+                  "endPoint": "",
+                  "endPointUsername": "",
+                  "endPointPass": ""
+                },
+                "WSheaders": "",
+                "WSheadersPairs": [],
+                "restName": "",
+                "httpMethod": "GET",
+                "httpMethods": [
+                  "GET",
+                  "POST",
+                  "DELETE",
+                  "PUT",
+                  "TRACE",
+                  "HEAD",
+                  "OPTIONS",
+                  "PATCH"
+                ],
+                "stepConditional": false
+              }
+            ]
+          }
+        ],
+        "params": [
+          {
+            "addToPath": false,
+            "envVarName": "",
+            "excludedChars": "",
+            "group": "form",
+            "isInExcludedChars": false,
+            "label": "Connection Profile:",
+            "name": "CON_PRO",
+            "type": "textbox",
+            "defaultVisibility": "visible",
+            "uid": " 0.5546639918393677",
+            "useEnvVar": false,
+            "validValues": "all",
+            "isDummy": true
+          },
+          {
+            "group": "con",
+            "type": "textbox",
+            "useEnvVar": false,
+            "envVarName": "",
+            "addToPath": false,
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "RESTHost",
+            "label": "Cluster Name",
+            "uid": "0.4440277841975089",
+            "PropertyName": "Prop1",
+            "separatorOption": "Space character(s)",
+            "suffix": ".azurehdinsight.net",
+            "separator": " ",
+            "isMandatory": true
+          },
+          {
+            "group": "con",
+            "type": "textbox",
+            "useEnvVar": false,
+            "envVarName": "",
+            "addToPath": false,
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "RESTUserName",
+            "label": "Cluster Username",
+            "uid": "0.2843805063848379",
+            "PropertyName": "Prop3",
+            "separatorOption": "Space character(s)",
+            "separator": " ",
+            "isMandatory": true
+          },
+          {
+            "group": "con",
+            "type": "password",
+            "useEnvVar": false,
+            "envVarName": "",
+            "addToPath": false,
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "RESTPassword",
+            "label": "Cluster Password",
+            "uid": "0.33203097529135683",
+            "PropertyName": "Prop4",
+            "separatorOption": "Space character(s)",
+            "separator": " ",
+            "isMandatory": true
+          },
+          {
+            "type": "label",
+            "name": "params_info",
+            "label": "Parameters: JSON format.",
+            "options": [],
+            "group": "form",
+            "defaultVisibility": "visible",
+            "description": "https://docs.microsoft.com/en-us/rest/api/hdinsightspark/hdinsight-spark-batch-job",
+            "PropertyName": "Prop9",
+            "uid": "0.7595588155778341",
+            "separatorOption": "Space character(s)",
+            "separator": " "
+          },
+          {
+            "uid": "0.499925782008688",
+            "name": "BATCH_ID",
+            "sourceStep": "execute",
+            "group": "output",
+            "PropertyName": "Prop5",
+            "showInActive": false
+          },
+          {
+            "group": "form",
+            "type": "textarea",
+            "isMandatory": true,
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "parameters",
+            "label": "Parameters",
+            "description": "",
+            "PropertyName": "Prop2",
+            "uid": "0.6430337096954246",
+            "separatorOption": "Space character(s)",
+            "separator": " "
+          },
+          {
+            "type": "checkbox",
+            "name": "fetchlogs",
+            "label": "Bring job logs to output",
+            "checkedValue": "true",
+            "uncheckedValue": "false",
+            "group": "form",
+            "defaultVisibility": "visible",
+            "PropertyName": "Prop8",
+            "uid": "0.3203977801637785",
+            "defaultValue": "false",
+            "separatorOption": "Space character(s)",
+            "separator": " "
+          },
+          {
+            "group": "form",
+            "type": "textbox",
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "PollingIntervals",
+            "label": "Status Polling Frequency",
+            "uid": "0.020881509332046688",
+            "PropertyName": "Prop6",
+            "separatorOption": "Space character(s)",
+            "defaultValue": "10",
+            "separator": " "
+          },
+          {
+            "uid": "0.8785764359637587",
+            "name": "JOB_LOGS",
+            "sourceStep": "execute",
+            "group": "output",
+            "PropertyName": "Prop10",
+            "showInActive": false
+          },
+          {
+            "uid": "0.7405107460022058",
+            "name": "JOB_EXECUTION_STATUS",
+            "sourceStep": "execute",
+            "group": "output",
+            "PropertyName": "Prop7",
+            "showInActive": false
+          },
+          {
+            "group": "con",
+            "type": "textbox",
+            "useEnvVar": false,
+            "envVarName": "",
+            "addToPath": false,
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "timeout",
+            "label": "Connection Timeout",
+            "uid": "0.5151074376133158",
+            "defaultValue": "30",
+            "PropertyName": "Prop11"
+          },
+          {
+            "group": "form",
+            "type": "textbox",
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "tolerance",
+            "label": "Failure Tolerance",
+            "uid": "0.43452061073492443",
+            "PropertyName": "Prop12",
+            "separatorOption": "Space character(s)",
+            "defaultValue": "2",
+            "separator": " "
+          }
+        ]
+      }
+    ],
+    "newAndNotSaved": false,
+    "icon": "azure",
+    "appGrpName": "Integration Factory",
+    "appGrpEmail": "asaf_yaron@bmc.com",
+    "uuid": "1651d82b-1e3f-4d51-a58c-74e2b459752e",
+    "active": true,
+    "annotation": {
+      "annotationNote": "SAVE",
+      "annotationDescription": "SAVE"
+    },
+    "verion": "8.0.00.200",
+    "runtimeParameterDic": [
+      {
+        "name": "BATCH_ID",
+        "casesNumber": 1
+      },
+      {
+        "name": "EXECUTION_STATUS",
+        "casesNumber": 0
+      },
+      {
+        "name": "JOB_LOGS",
+        "casesNumber": 1
+      },
+      {
+        "name": "JOB_EXECUTION_STATUS",
+        "casesNumber": 1
+      }
+    ],
+    "factoryOptions": {
+      "aifParallelJobsLimit": 50,
+      "aifSysoutSizeLimit": 1,
+      "aifType": "factory",
+      "aifVersion": "1.0.00",
+      "aifMinAgentVer": "9.0.20.200",
+      "aifMinAiBackendVer": "9.0.20.200"
+    }
+  },
+  "WSDLS": {}
+}

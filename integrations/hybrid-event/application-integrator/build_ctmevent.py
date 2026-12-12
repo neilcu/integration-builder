@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Encode CTMEVENT.plugin.json → CTMEVENT.ctmai (microfocus-style JSON source of truth)."""
+"""Patch IFAHD baseline → CTMEVENT.plugin.json → CTMEVENT.ctmai."""
 
 from __future__ import annotations
 
@@ -40,8 +40,9 @@ DISALLOWED = (
 
 
 def to_ctmai(data: dict) -> bytes:
+    """Match integration-builder toolkit/build_ctmai.sh (no PEM newlines)."""
     payload = json.dumps(data, separators=(",", ":")).encode("utf-8")
-    return base64.encodebytes(gzip.compress(payload))
+    return base64.b64encode(gzip.compress(payload))
 
 
 def validate(doc: dict) -> None:
@@ -56,9 +57,11 @@ def validate(doc: dict) -> None:
             raise SystemExit(f"disallowed substring in plugin JSON: {needle!r}")
 
     et = app["executionTypes"][0]
+    if et.get("opsCP") is None:
+        raise SystemExit("executionTypes[0].opsCP must be present (IFAHD baseline)")
     ops = et["ops"]
     if len(ops) != 4:
-        raise SystemExit(f"expected 4 ops (pre, add, delete, post), got {len(ops)}")
+        raise SystemExit(f"expected 4 ops, got {len(ops)}")
     names = {c.get("name") for op in ops for c in op.get("cmds", [])}
     if names != EXPECTED_STEPS:
         raise SystemExit(f"unexpected step names: {sorted(names)}")
@@ -70,37 +73,42 @@ def validate(doc: dict) -> None:
             groups[g].add(p["name"])
 
     if not CONNECTION_FIELDS.issubset(groups["con"]):
-        raise SystemExit(f"connection profile fields must be con group; missing {CONNECTION_FIELDS - groups['con']}")
+        raise SystemExit(f"missing con fields: {CONNECTION_FIELDS - groups['con']}")
     if not JOB_FIELDS.issubset(groups["form"]):
-        raise SystemExit(f"job fields must be form group; missing {JOB_FIELDS - groups['form']}")
+        raise SystemExit(f"missing form fields: {JOB_FIELDS - groups['form']}")
     for field in CONNECTION_FIELDS:
         if field in groups["form"]:
-            raise SystemExit(f"{field} must not be in form group (belongs on connection profile)")
+            raise SystemExit(f"{field} must be connection profile (con), not job form")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build CTMEVENT.ctmai from CTMEVENT.plugin.json")
+    sys.path.insert(0, str(HERE))
+    from patch_ctmevent import patch, load_baseline
+
+    parser = argparse.ArgumentParser()
     parser.add_argument(
-        "-i",
-        type=pathlib.Path,
-        default=PLUGIN_JSON,
-        help="Source plugin JSON (edit this file, not IFA zips)",
+        "--encode-only",
+        action="store_true",
+        help="Skip IFAHD patch; encode existing CTMEVENT.plugin.json",
     )
-    parser.add_argument("-o", type=pathlib.Path, default=OUT_CTMAI, help="Output .ctmai path")
-    parser.add_argument(
-        "--template",
-        type=pathlib.Path,
-        default=OUT_TEMPLATE,
-        help="Also write pretty JSON for review/diff",
-    )
+    parser.add_argument("-i", type=pathlib.Path, default=PLUGIN_JSON)
+    parser.add_argument("-o", type=pathlib.Path, default=OUT_CTMAI)
+    parser.add_argument("--template", type=pathlib.Path, default=OUT_TEMPLATE)
     args = parser.parse_args()
 
-    doc = json.loads(args.i.read_text(encoding="utf-8"))
+    if args.encode_only:
+        doc = json.loads(args.i.read_text(encoding="utf-8"))
+    else:
+        doc = patch(load_baseline())
+        args.i.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+
     validate(doc)
     args.template.write_text(json.dumps(doc, indent=2), encoding="utf-8")
     args.o.write_bytes(to_ctmai(doc))
+    b64 = args.o.read_bytes()
+    if b"\n" in b64:
+        raise SystemExit("ctmai must not contain PEM newlines")
     print(f"plugin={args.i}")
-    print(f"wrote {args.template} ({args.template.stat().st_size} bytes)")
     print(f"wrote {args.o} ({args.o.stat().st_size} bytes)")
     return 0
 

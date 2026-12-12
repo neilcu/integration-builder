@@ -1,40 +1,12 @@
 {
   "app": {
     "name": "CTMEVENT12122026",
-    "uuid": "a6d4a1ea-1797-46a3-8f40-149e874cbd2d",
     "displayName": "Control-M Publish Global Event",
-    "appGrpName": "Control-M",
-    "appGrpEmail": "",
     "defaultType": "REST",
-    "desc": "Automation API global event add/delete (Postman parity).",
+    "desc": "Automation API global event add/delete. Connection profile holds base URL and credentials; jobs set event name/prefix/operation.",
     "lastModified": "December 12, 2026",
     "version": "8.0.00.200",
     "deploymentVersion": 0,
-    "icon": "azure",
-    "annotation": {
-      "annotationNote": "SAVE",
-      "annotationDescription": "SAVE"
-    },
-    "outputSettingElement": {
-      "appendEnvInfoOutput": true,
-      "appendStatInfoOutput": true,
-      "appendStepDetailsOutput": true,
-      "appendJobFailureMsgOutput": true
-    },
-    "factoryOptions": {
-      "aifType": "factory",
-      "aifVersion": "1.0.00",
-      "aifParallelJobsLimit": 50,
-      "aifSysoutSizeLimit": 1,
-      "aifMinAgentVer": "9.0.20.200",
-      "aifMinAiBackendVer": "9.0.20.200"
-    },
-    "active": true,
-    "continueMonitoring": true,
-    "isCpTestEnabled": false,
-    "newAndNotSaved": false,
-    "dependencyConditions": [],
-    "cpDependencyConditions": [],
     "wsdlURLs": [],
     "restURLs": [
       {
@@ -51,251 +23,17 @@
         "restAuthentication": {
           "authStatus": "disabled",
           "authenticationTypeName": "none",
-          "isPreemptive": false
+          "isPreemptive": false,
+          "gcpServiceAccountKey": ""
         }
       }
     ],
     "simluationHost": "",
     "runtimeParams": [],
-    "runtimeParameterDic": [
-      {
-        "name": "WIRE_EVENT",
-        "casesNumber": 2
-      }
-    ],
     "params": [],
     "executionTypes": [
       {
         "executionTypeName": "default",
-        "params": [
-          {
-            "group": "con",
-            "type": "textbox",
-            "useEnvVar": false,
-            "envVarName": "",
-            "addToPath": false,
-            "isInExcludedChars": false,
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "excludedChars": "",
-            "name": "ctm_em_api_base",
-            "label": "EM Automation API base URL",
-            "uid": "740599c5-988f-4dfa-8edb-ecb8c88ceaa9",
-            "PropertyName": "Prop1",
-            "separatorOption": "Space character(s)",
-            "suffix": ".azurehdinsight.net",
-            "separator": " ",
-            "isMandatory": true
-          },
-          {
-            "group": "con",
-            "type": "textbox",
-            "useEnvVar": false,
-            "envVarName": "",
-            "addToPath": false,
-            "isInExcludedChars": false,
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "excludedChars": "",
-            "name": "api_user",
-            "label": "API user",
-            "uid": "14c189d9-6142-4cdb-a458-40753411c9a0",
-            "PropertyName": "Prop3",
-            "separatorOption": "Space character(s)",
-            "separator": " ",
-            "isMandatory": true
-          },
-          {
-            "group": "con",
-            "type": "password",
-            "useEnvVar": false,
-            "envVarName": "",
-            "addToPath": false,
-            "isInExcludedChars": false,
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "excludedChars": "",
-            "name": "api_password",
-            "label": "API password",
-            "uid": "6e392e9a-d2ef-4616-89fc-06ba054f7deb",
-            "PropertyName": "Prop4",
-            "separatorOption": "Space character(s)",
-            "separator": " ",
-            "isMandatory": true
-          },
-          {
-            "group": "con",
-            "type": "password",
-            "useEnvVar": false,
-            "envVarName": "",
-            "addToPath": false,
-            "isInExcludedChars": false,
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "excludedChars": "",
-            "name": "api_token",
-            "label": "API token",
-            "uid": "3011b710-5918-44e6-976e-25043ecdb5c2",
-            "PropertyName": "Prop4",
-            "separatorOption": "Space character(s)",
-            "separator": " ",
-            "isMandatory": true
-          },
-          {
-            "name": "auth_mode",
-            "label": "Authentication mode",
-            "group": "con",
-            "type": "select",
-            "uid": "9fee67b1-c88a-43c3-beb9-e51139696d15",
-            "options": [
-              {
-                "name": "API key",
-                "value": "apikey"
-              },
-              {
-                "name": "Session",
-                "value": "session"
-              }
-            ],
-            "defaultValue": "apikey",
-            "defaultValueIndex": 0,
-            "defaultVisibility": "visible",
-            "validValues": "all",
-            "prefix": "",
-            "excludedChars": "",
-            "envVarName": "",
-            "PropertyName": "Prop9",
-            "resolveOnRerun": false
-          },
-          {
-            "group": "con",
-            "type": "textbox",
-            "useEnvVar": false,
-            "envVarName": "",
-            "addToPath": false,
-            "isInExcludedChars": false,
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "excludedChars": "",
-            "name": "timeout",
-            "label": "Connection Timeout",
-            "uid": "93ffe394-3446-4e3a-a749-b35919f5b33b",
-            "defaultValue": "30",
-            "PropertyName": "Prop11"
-          },
-          {
-            "addToPath": false,
-            "envVarName": "",
-            "excludedChars": "",
-            "group": "form",
-            "isInExcludedChars": false,
-            "label": "Connection Profile:",
-            "name": "CON_PRO",
-            "type": "textbox",
-            "defaultVisibility": "visible",
-            "uid": " 0.5546639918393677",
-            "useEnvVar": false,
-            "validValues": "all",
-            "isDummy": true
-          },
-          {
-            "group": "form",
-            "type": "textbox",
-            "isInExcludedChars": false,
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "excludedChars": "",
-            "name": "global_prefix",
-            "label": "Global prefix",
-            "description": "",
-            "PropertyName": "Prop11",
-            "uid": "7957cd4e-eae3-4bd6-b7eb-e5e517d4a960",
-            "separatorOption": "Space character(s)",
-            "separator": " ",
-            "defaultValue": "HYBRID"
-          },
-          {
-            "group": "form",
-            "type": "textbox",
-            "isInExcludedChars": false,
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "excludedChars": "",
-            "name": "event_name",
-            "label": "Event name",
-            "description": "",
-            "PropertyName": "Prop12",
-            "uid": "e0a090ff-28d0-4f4c-afde-9df5ea9d1a50",
-            "separatorOption": "Space character(s)",
-            "separator": " "
-          },
-          {
-            "group": "form",
-            "type": "textbox",
-            "isInExcludedChars": false,
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "excludedChars": "",
-            "name": "event_date",
-            "label": "Event date",
-            "description": "",
-            "PropertyName": "Prop13",
-            "uid": "f4135eb6-9c11-4905-b78a-9fd510a5e58a",
-            "separatorOption": "Space character(s)",
-            "separator": " ",
-            "defaultValue": "ODAT"
-          },
-          {
-            "group": "form",
-            "type": "textbox",
-            "isInExcludedChars": false,
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "excludedChars": "",
-            "name": "operation",
-            "label": "Operation (add|delete)",
-            "description": "",
-            "PropertyName": "Prop14",
-            "uid": "64651a4e-6c96-42d0-9f7d-490d07190176",
-            "separatorOption": "Space character(s)",
-            "separator": " ",
-            "defaultValue": "add"
-          },
-          {
-            "group": "form",
-            "type": "textbox",
-            "isInExcludedChars": false,
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "excludedChars": "",
-            "name": "ctm_server",
-            "label": "Control-M/Server",
-            "description": "",
-            "PropertyName": "Prop15",
-            "uid": "c40988db-2f07-4de0-81b5-02527235901f",
-            "separatorOption": "Space character(s)",
-            "separator": " "
-          },
-          {
-            "uid": "8af71cc6-b92a-42af-9380-d52b760a9609",
-            "name": "SYSTEM_VARIABLES",
-            "label": "System Variables",
-            "group": "output",
-            "PropertyName": "Prop10",
-            "showInActive": true,
-            "sourceStep": "execute"
-          },
-          {
-            "uid": "wire-event-out",
-            "name": "WIRE_EVENT",
-            "label": "Published event",
-            "group": "output",
-            "PropertyName": "Prop20",
-            "showInActive": true,
-            "sourceStep": "execute"
-          }
-        ],
-        "opsCP": [],
         "ops": [
           {
             "type": "pre-execute",
@@ -343,7 +81,7 @@
                 "appendToOutputFilterValue": "",
                 "restName": "ControlMEmApi",
                 "restEndpoint": "https://{{ctm_em_api_base}}",
-                "restURL": "",
+                "restURL": "https://{{ctm_em_api_base}}",
                 "httpMethods": [
                   "GET",
                   "POST",
@@ -443,7 +181,23 @@
                 "rules": [],
                 "name": "Add global event (Automation API)",
                 "defaultJobStatus": "0",
-                "extractInfo": [],
+                "extractInfo": [
+                  {
+                    "doSection": [
+                      {
+                        "uid": "ctmevent-published-name",
+                        "extHandleData": {
+                          "extractData": {
+                            "keepParamName": "WIRE_EVENT",
+                            "keepParamInOutput": true,
+                            "elementPath": "$.message",
+                            "value": ""
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ],
                 "txt": "",
                 "stepConditional": true,
                 "appendRequestToOutput": false,
@@ -452,7 +206,7 @@
                 "appendToOutputFilterValue": "",
                 "restName": "ControlMEmApi",
                 "restEndpoint": "https://{{ctm_em_api_base}}",
-                "restURL": "",
+                "restURL": "https://{{ctm_em_api_base}}",
                 "httpMethods": [
                   "GET",
                   "POST",
@@ -536,7 +290,8 @@
                 },
                 "WSheaders": "",
                 "WSheadersPairs": [],
-                "desc": "POST /automation-api/run/event/{server}"
+                "desc": "POST /automation-api/run/event/{server}",
+                "bodyType": "Text"
               }
             ]
           },
@@ -568,7 +323,7 @@
                 "appendToOutputFilterValue": "",
                 "restName": "ControlMEmApi",
                 "restEndpoint": "https://{{ctm_em_api_base}}",
-                "restURL": "",
+                "restURL": "https://{{ctm_em_api_base}}",
                 "httpMethods": [
                   "GET",
                   "POST",
@@ -680,7 +435,7 @@
                 "appendToOutputFilterValue": "",
                 "restName": "ControlMEmApi",
                 "restEndpoint": "https://{{ctm_em_api_base}}",
-                "restURL": "",
+                "restURL": "https://{{ctm_em_api_base}}",
                 "httpMethods": [
                   "GET",
                   "POST",
@@ -764,9 +519,263 @@
               }
             ]
           }
-        ]
+        ],
+        "params": [
+          {
+            "group": "con",
+            "type": "textbox",
+            "useEnvVar": false,
+            "envVarName": "",
+            "addToPath": false,
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "ctm_em_api_base",
+            "label": "EM Automation API base URL",
+            "uid": "f3dd7444-6a88-46af-a1d9-5496acda537d",
+            "PropertyName": "Prop1",
+            "separatorOption": "Space character(s)",
+            "suffix": ".azurehdinsight.net",
+            "separator": " ",
+            "isMandatory": true
+          },
+          {
+            "group": "con",
+            "type": "textbox",
+            "useEnvVar": false,
+            "envVarName": "",
+            "addToPath": false,
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "api_user",
+            "label": "API user",
+            "uid": "47ecf55f-1668-404a-94b4-322b4d618ab9",
+            "PropertyName": "Prop3",
+            "separatorOption": "Space character(s)",
+            "separator": " ",
+            "isMandatory": true
+          },
+          {
+            "group": "con",
+            "type": "password",
+            "useEnvVar": false,
+            "envVarName": "",
+            "addToPath": false,
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "api_password",
+            "label": "API password",
+            "uid": "e0eb39f8-fb9b-4d9d-b979-3e5a4abcfd90",
+            "PropertyName": "Prop4",
+            "separatorOption": "Space character(s)",
+            "separator": " ",
+            "isMandatory": true
+          },
+          {
+            "group": "con",
+            "type": "password",
+            "useEnvVar": false,
+            "envVarName": "",
+            "addToPath": false,
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "api_token",
+            "label": "API token",
+            "uid": "a4cd67f6-7044-4fd7-8ad8-18ee3c7ca2ba",
+            "PropertyName": "Prop4",
+            "separatorOption": "Space character(s)",
+            "separator": " ",
+            "isMandatory": true
+          },
+          {
+            "group": "con",
+            "type": "select",
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "auth_mode",
+            "label": "Authentication mode",
+            "uid": "ee6f35ae-65ac-4f63-b329-66fe764950ea",
+            "PropertyName": "Prop12",
+            "separatorOption": "Space character(s)",
+            "defaultValue": "apikey",
+            "separator": " ",
+            "options": [
+              {
+                "name": "API key",
+                "value": "apikey"
+              },
+              {
+                "name": "Session (user/password)",
+                "value": "session"
+              }
+            ],
+            "defaultValueIndex": 0
+          },
+          {
+            "group": "con",
+            "type": "textbox",
+            "useEnvVar": false,
+            "envVarName": "",
+            "addToPath": false,
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "timeout",
+            "label": "Connection Timeout",
+            "uid": "6b4889bd-167a-4528-96b9-39e672599976",
+            "defaultValue": "30",
+            "PropertyName": "Prop11"
+          },
+          {
+            "addToPath": false,
+            "envVarName": "",
+            "excludedChars": "",
+            "group": "form",
+            "isInExcludedChars": false,
+            "label": "Connection Profile:",
+            "name": "CON_PRO",
+            "type": "textbox",
+            "defaultVisibility": "visible",
+            "uid": " 0.5546639918393677",
+            "useEnvVar": false,
+            "validValues": "all",
+            "isDummy": true
+          },
+          {
+            "group": "form",
+            "type": "textbox",
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "global_prefix",
+            "label": "Global prefix",
+            "description": "",
+            "PropertyName": "Prop11",
+            "uid": "e2e8745f-2f0b-47f2-9c4a-44bef4174e9d",
+            "separatorOption": "Space character(s)",
+            "separator": " ",
+            "defaultValue": "HYBRID"
+          },
+          {
+            "group": "form",
+            "type": "textbox",
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "event_name",
+            "label": "Event name",
+            "description": "",
+            "PropertyName": "Prop12",
+            "uid": "2047bcb6-8d21-4e8c-b19e-0bb6699e4efd",
+            "separatorOption": "Space character(s)",
+            "separator": " "
+          },
+          {
+            "group": "form",
+            "type": "textbox",
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "event_date",
+            "label": "Event date",
+            "description": "",
+            "PropertyName": "Prop13",
+            "uid": "ed4092f0-e645-4eb7-82fb-9d5ab522d5d1",
+            "separatorOption": "Space character(s)",
+            "separator": " ",
+            "defaultValue": "ODAT"
+          },
+          {
+            "group": "form",
+            "type": "textbox",
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "operation",
+            "label": "Operation (add|delete)",
+            "description": "",
+            "PropertyName": "Prop14",
+            "uid": "16092f59-c590-4859-b8ba-9a335efcd530",
+            "separatorOption": "Space character(s)",
+            "separator": " ",
+            "defaultValue": "add"
+          },
+          {
+            "group": "form",
+            "type": "textbox",
+            "isInExcludedChars": false,
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "excludedChars": "",
+            "name": "ctm_server",
+            "label": "Control-M/Server",
+            "description": "",
+            "PropertyName": "Prop15",
+            "uid": "e49016d9-aaa5-4979-9746-a3e606b0ea8e",
+            "separatorOption": "Space character(s)",
+            "separator": " "
+          },
+          {
+            "uid": "788a21d0-7d43-4b12-a46f-bed458de6205",
+            "name": "SYSTEM_VARIABLES",
+            "sourceStep": "execute",
+            "group": "output",
+            "PropertyName": "Prop7",
+            "showInActive": false,
+            "label": "System Variables"
+          },
+          {
+            "uid": "b255638e-686b-4b53-94ef-5b257edc9b9d",
+            "name": "WIRE_EVENT",
+            "sourceStep": "execute",
+            "group": "output",
+            "PropertyName": "Prop7",
+            "showInActive": false,
+            "label": "Published event"
+          }
+        ],
+        "opsCP": []
       }
-    ]
+    ],
+    "newAndNotSaved": false,
+    "icon": "azure",
+    "appGrpName": "Control-M",
+    "appGrpEmail": "asaf_yaron@bmc.com",
+    "uuid": "a6d4a1ea-1797-46a3-8f40-149e874cbd2d",
+    "active": true,
+    "annotation": {
+      "annotationNote": "SAVE",
+      "annotationDescription": "SAVE"
+    },
+    "verion": "8.0.00.200",
+    "runtimeParameterDic": [
+      {
+        "name": "WIRE_EVENT",
+        "casesNumber": 2
+      }
+    ],
+    "factoryOptions": {
+      "aifParallelJobsLimit": 50,
+      "aifSysoutSizeLimit": 1,
+      "aifType": "factory",
+      "aifVersion": "1.0.01",
+      "aifMinAgentVer": "9.0.20.200",
+      "aifMinAiBackendVer": "9.0.20.200"
+    }
   },
-  "WSDLS": []
+  "WSDLS": {}
 }
