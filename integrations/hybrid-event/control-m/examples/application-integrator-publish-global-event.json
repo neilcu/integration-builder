@@ -9,11 +9,6 @@
       "Application": "Control-M Publish Global Event",
       "ConnectionProfile": "EM_AUTOMATION_API",
       "Variables": [
-        { "ctm_em_api_base": "https://@@EM_API_HOST@@:8443" },
-        { "auth_mode": "apikey" },
-        { "api_token": "@@VAULT_API_TOKEN@@" },
-        { "api_user": "@@API_USER@@" },
-        { "api_password": "@@API_PASSWORD@@" },
         { "ctm_server": "@@SAAS_CTM_SERVER@@" },
         { "global_prefix": "HYBRID" },
         { "event_name": "SaaS_Wave1_Complete" },

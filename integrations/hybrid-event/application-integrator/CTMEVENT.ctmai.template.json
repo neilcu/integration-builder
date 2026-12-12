@@ -66,11 +66,6 @@
         "paramName": "ctm_server",
         "displayName": "CTM_SERVER",
         "desc": "Control-M/Server hosting the event (publisher server)."
-      },
-      {
-        "paramName": "auth_mode",
-        "displayName": "AUTH_MODE",
-        "desc": "session (login pre-step) or apikey (x-api-key header only)."
       }
     ],
     "runtimeParameterDic": [
@@ -114,157 +109,81 @@
         "params": [
           {
             "name": "ctm_em_api_base",
-            "label": "EM API base URL",
-            "group": "form",
+            "label": "EM Automation API base URL",
+            "group": "con",
             "prefix": "",
             "excludedChars": "",
             "envVarName": "",
             "type": "textbox",
             "validValues": "all",
             "defaultVisibility": "visible",
-            "uid": "bbf08c75-4ed5-4158-9ab9-33089cbec270",
-            "PropertyName": "Prop5",
-            "resolveOnRerun": false
+            "uid": "0c9c17e8-a80e-4ff7-a344-37054a307a9d",
+            "PropertyName": "Prop1"
           },
           {
             "name": "api_user",
             "label": "API user",
-            "group": "form",
+            "group": "con",
             "prefix": "",
             "excludedChars": "",
             "envVarName": "",
             "type": "textbox",
             "validValues": "all",
             "defaultVisibility": "visible",
-            "uid": "6e39a0cf-5247-4eb2-8dab-041ac0860606",
-            "PropertyName": "Prop5",
-            "resolveOnRerun": false
+            "uid": "dd6c0ff0-fcfb-4499-aea0-185edd469a24",
+            "PropertyName": "Prop2"
           },
           {
             "name": "api_password",
             "label": "API password",
-            "group": "form",
+            "group": "con",
             "prefix": "",
             "excludedChars": "",
             "envVarName": "",
-            "type": "textbox",
+            "type": "password",
             "validValues": "all",
             "defaultVisibility": "visible",
-            "uid": "5ce211da-58d7-45b0-b615-41437f1ba236",
-            "PropertyName": "Prop5",
-            "resolveOnRerun": false
+            "uid": "cb76f97a-8ad1-4e4d-8f51-1dc888060469",
+            "PropertyName": "Prop3"
           },
           {
             "name": "api_token",
             "label": "API token",
-            "group": "form",
+            "group": "con",
             "prefix": "",
             "excludedChars": "",
             "envVarName": "",
-            "type": "textbox",
+            "type": "password",
             "validValues": "all",
             "defaultVisibility": "visible",
-            "uid": "2c529580-94fe-4e26-9295-0baeafaa6ea2",
-            "PropertyName": "Prop5",
-            "resolveOnRerun": false
+            "uid": "de35d504-c5eb-4b53-9ef3-e4489b509df8",
+            "PropertyName": "Prop3"
           },
           {
             "name": "auth_mode",
-            "label": "Auth mode (session|apikey)",
-            "group": "form",
+            "label": "Authentication mode",
+            "group": "con",
+            "options": [
+              {
+                "name": "API key",
+                "value": "apikey"
+              },
+              {
+                "name": "Session (user/password)",
+                "value": "session"
+              }
+            ],
             "prefix": "",
             "excludedChars": "",
             "envVarName": "",
-            "type": "textbox",
+            "type": "select",
             "validValues": "all",
             "defaultVisibility": "visible",
-            "uid": "bbf2ca2c-90cb-49ab-9165-95f423e1a5fc",
-            "PropertyName": "Prop5",
-            "resolveOnRerun": false
-          },
-          {
-            "name": "global_prefix",
-            "label": "Global prefix",
-            "group": "form",
-            "prefix": "",
-            "excludedChars": "",
-            "envVarName": "",
-            "type": "textbox",
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "uid": "bae7fdcb-937a-465c-8be7-b2f42699eef4",
-            "PropertyName": "Prop5",
-            "resolveOnRerun": false
-          },
-          {
-            "name": "event_name",
-            "label": "Event name",
-            "group": "form",
-            "prefix": "",
-            "excludedChars": "",
-            "envVarName": "",
-            "type": "textbox",
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "uid": "aa96b6b2-6781-4476-a250-b2f6d32a88b9",
-            "PropertyName": "Prop5",
-            "resolveOnRerun": false
-          },
-          {
-            "name": "event_date",
-            "label": "Event date",
-            "group": "form",
-            "prefix": "",
-            "excludedChars": "",
-            "envVarName": "",
-            "type": "textbox",
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "uid": "2e797d2e-0ecd-4f75-83a9-26c5775aaec7",
-            "PropertyName": "Prop5",
-            "resolveOnRerun": false
-          },
-          {
-            "name": "operation",
-            "label": "Operation (add|delete)",
-            "group": "form",
-            "prefix": "",
-            "excludedChars": "",
-            "envVarName": "",
-            "type": "textbox",
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "uid": "4af47228-7c0a-41b2-87c8-beeefe93c837",
-            "PropertyName": "Prop5",
-            "resolveOnRerun": false
-          },
-          {
-            "name": "ctm_server",
-            "label": "Control-M/Server",
-            "group": "form",
-            "prefix": "",
-            "excludedChars": "",
-            "envVarName": "",
-            "type": "textbox",
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "uid": "290988d7-0f3a-4198-9381-d2d1c42d6b53",
-            "PropertyName": "Prop5",
-            "resolveOnRerun": false
-          },
-          {
-            "name": "WIRE_EVENT",
-            "label": "Published event (output)",
-            "group": "form",
-            "prefix": "",
-            "excludedChars": "",
-            "envVarName": "",
-            "type": "textbox",
-            "validValues": "all",
-            "defaultVisibility": "visible",
-            "uid": "1f33c7b5-ca3f-42b8-9cd8-b727a71cec85",
-            "PropertyName": "Prop5",
-            "resolveOnRerun": false
+            "defaultValueIndex": 0,
+            "defaultValue": "apikey",
+            "defaultValue_base64": "YXBpa2V5",
+            "uid": "c5a09c5c-f786-437b-8ee1-7a8c273c565c",
+            "PropertyName": "Prop16"
           },
           {
             "name": "ConnectionTimeout",
@@ -276,7 +195,7 @@
             "type": "textbox",
             "validValues": "all",
             "defaultVisibility": "visible",
-            "uid": "0.9190653182154438",
+            "uid": "606cc00f-6b65-418f-bdf7-7009a43f773c",
             "PropertyName": "Prop4",
             "defaultValue": "30",
             "defaultValue_base64": "MzA="
@@ -297,6 +216,76 @@
             "isDummy": true
           },
           {
+            "name": "global_prefix",
+            "label": "Global prefix",
+            "group": "form",
+            "prefix": "",
+            "excludedChars": "",
+            "envVarName": "",
+            "type": "textbox",
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "uid": "570d1100-7d3c-4146-a3df-b139b82de970",
+            "PropertyName": "Prop5",
+            "resolveOnRerun": false
+          },
+          {
+            "name": "event_name",
+            "label": "Event name",
+            "group": "form",
+            "prefix": "",
+            "excludedChars": "",
+            "envVarName": "",
+            "type": "textbox",
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "uid": "55824f18-6ed8-42f0-a0a6-e8adf84dd399",
+            "PropertyName": "Prop5",
+            "resolveOnRerun": false
+          },
+          {
+            "name": "event_date",
+            "label": "Event date",
+            "group": "form",
+            "prefix": "",
+            "excludedChars": "",
+            "envVarName": "",
+            "type": "textbox",
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "uid": "bff77ea9-4518-4071-8b27-445fdd20da7d",
+            "PropertyName": "Prop5",
+            "resolveOnRerun": false
+          },
+          {
+            "name": "operation",
+            "label": "Operation (add|delete)",
+            "group": "form",
+            "prefix": "",
+            "excludedChars": "",
+            "envVarName": "",
+            "type": "textbox",
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "uid": "cd338bd2-520d-47d7-a6fa-84d342d8136d",
+            "PropertyName": "Prop5",
+            "resolveOnRerun": false
+          },
+          {
+            "name": "ctm_server",
+            "label": "Control-M/Server",
+            "group": "form",
+            "prefix": "",
+            "excludedChars": "",
+            "envVarName": "",
+            "type": "textbox",
+            "validValues": "all",
+            "defaultVisibility": "visible",
+            "uid": "74ddd0f5-3237-4443-89d4-db9df2e32765",
+            "PropertyName": "Prop5",
+            "resolveOnRerun": false
+          },
+          {
             "uid": "0.9937608680518089",
             "name": "SYSTEM_VARIABLES",
             "sourceStep": "execute",
@@ -304,6 +293,15 @@
             "PropertyName": "Prop10",
             "showInActive": true,
             "label": "System Variables"
+          },
+          {
+            "uid": "1637d7cd-3d15-4da0-ba6d-8fec2b8db8e1",
+            "name": "WIRE_EVENT",
+            "sourceStep": "execute",
+            "group": "output",
+            "PropertyName": "Prop11",
+            "showInActive": true,
+            "label": "Published event"
           }
         ],
         "opsCP": [],

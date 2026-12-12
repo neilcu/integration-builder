@@ -23,6 +23,7 @@ AGENT_MEDIA = pathlib.Path(
     "/Users/neilc/Library/Application Support/Cursor/AgentStores/"
     "cursor_agent_stores/bc-4e35f957-01ad-47f5-84e7-6dd3d2e2e9d1/files/media"
 )
+CTM_INT_MEDIA = pathlib.Path("/Users/neilc/Software/ctm/Int")
 
 CTMEVENT_PARAMS = [
     {
@@ -45,17 +46,12 @@ CTMEVENT_PARAMS = [
         "displayName": "OPERATION",
         "desc": "add or delete (run/event Automation API).",
     },
-    {
-        "paramName": "ctm_server",
-        "displayName": "CTM_SERVER",
-        "desc": "Control-M/Server hosting the event (publisher server).",
-    },
-    {
-        "paramName": "auth_mode",
-        "displayName": "AUTH_MODE",
-        "desc": "session (login pre-step) or apikey (x-api-key header only).",
-    },
-]
+        {
+            "paramName": "ctm_server",
+            "displayName": "CTM_SERVER",
+            "desc": "Control-M/Server hosting the event (publisher server).",
+        },
+    ]
 
 CTMEVENT_RUNTIME_DIC = [
     {"name": "SYSTEM_VARIABLES", "casesNumber": 2},
@@ -78,9 +74,18 @@ AIRFLOW_NEEDLES = (
 def pick_media(explicit: pathlib.Path | None) -> pathlib.Path:
     if explicit is not None:
         return explicit
+    if CTM_INT_MEDIA.is_dir():
+        return CTM_INT_MEDIA
     if AGENT_MEDIA.is_dir():
         return AGENT_MEDIA
     return DEFAULT_MEDIA
+
+
+def load_ifaaf_reference(media: pathlib.Path) -> dict:
+    for stem in ("IFAAF.1.0.06_c196", "IFAAF.1.0.06"):
+        if (media / f"{stem}.zip").is_file():
+            return load_plugin(media, stem, "AAF.ctmai")
+    raise FileNotFoundError(f"IFAAF reference zip not under {media}")
 
 
 def find_cmd(aaf: dict, name: str) -> dict:
@@ -292,33 +297,71 @@ def logout_cmd(base: dict) -> dict:
 
 
 def build_execution_type_params(aaf: dict) -> list[dict]:
-    """IFA form rows for connection profile + job fields (no Airflow names)."""
+    """IFA param layout: auth/URL in group ``con``, job fields in ``form``, outputs in ``output``."""
     src = aaf["app"]["executionTypes"][0]["params"]
     by_name = {p["name"]: p for p in src}
-    shell = by_name["dagname"]
+    form_shell = by_name["dagname"]
 
-    def mk(name: str, label: str) -> dict:
-        p = copy.deepcopy(shell)
+    def remap_con(template: dict, name: str, label: str, *, field_type: str | None = None) -> dict:
+        p = copy.deepcopy(template)
         p["name"] = name
         p["label"] = label
+        p["group"] = "con"
+        p["uid"] = str(uuid.uuid4())
+        if field_type is not None:
+            p["type"] = field_type
+        return p
+
+    def mk_form(name: str, label: str) -> dict:
+        p = copy.deepcopy(form_shell)
+        p["name"] = name
+        p["label"] = label
+        p["group"] = "form"
         p["uid"] = str(uuid.uuid4())
         return p
 
-    keep = [copy.deepcopy(by_name[n]) for n in ("ConnectionTimeout", "CON_PRO", "SYSTEM_VARIABLES")]
-    fields = [
-        ("ctm_em_api_base", "EM API base URL"),
-        ("api_user", "API user"),
-        ("api_password", "API password"),
-        ("api_token", "API token"),
-        ("auth_mode", "Auth mode (session|apikey)"),
-        ("global_prefix", "Global prefix"),
-        ("event_name", "Event name"),
-        ("event_date", "Event date"),
-        ("operation", "Operation (add|delete)"),
-        ("ctm_server", "Control-M/Server"),
-        ("WIRE_EVENT", "Published event (output)"),
+    def mk_output(template: dict, name: str, label: str) -> dict:
+        p = copy.deepcopy(template)
+        p["name"] = name
+        p["label"] = label
+        p["group"] = "output"
+        p["uid"] = str(uuid.uuid4())
+        return p
+
+    auth_mode = copy.deepcopy(by_name["Action"])
+    auth_mode["name"] = "auth_mode"
+    auth_mode["label"] = "Authentication mode"
+    auth_mode["group"] = "con"
+    auth_mode["uid"] = str(uuid.uuid4())
+    auth_mode["options"] = [
+        {"name": "API key", "value": "apikey"},
+        {"name": "Session (user/password)", "value": "session"},
     ]
-    return [mk(n, label) for n, label in fields] + keep
+    auth_mode["defaultValue"] = "apikey"
+    auth_mode["defaultValueIndex"] = 0
+    auth_mode["defaultValue_base64"] = "YXBpa2V5"
+
+    con = [
+        remap_con(by_name["AirFlowUrl"], "ctm_em_api_base", "EM Automation API base URL"),
+        remap_con(by_name["Username"], "api_user", "API user"),
+        remap_con(by_name["Password"], "api_password", "API password", field_type="password"),
+        remap_con(by_name["Password"], "api_token", "API token", field_type="password"),
+        auth_mode,
+        remap_con(by_name["ConnectionTimeout"], "ConnectionTimeout", "Connection Timeout"),
+    ]
+    form = [
+        copy.deepcopy(by_name["CON_PRO"]),
+        mk_form("global_prefix", "Global prefix"),
+        mk_form("event_name", "Event name"),
+        mk_form("event_date", "Event date"),
+        mk_form("operation", "Operation (add|delete)"),
+        mk_form("ctm_server", "Control-M/Server"),
+    ]
+    output = [
+        copy.deepcopy(by_name["SYSTEM_VARIABLES"]),
+        mk_output(by_name["DAG_ID"], "WIRE_EVENT", "Published event"),
+    ]
+    return con + form + output
 
 
 IFA_APP_META_KEYS = (
@@ -428,6 +471,17 @@ def validate_template(payload: dict) -> None:
     }
     if set(names) != expected:
         raise SystemExit(f"unexpected step names: {names}")
+    et_params = payload["app"]["executionTypes"][0]["params"]
+    form_names = {p["name"] for p in et_params if p.get("group") == "form"}
+    con_names = {p["name"] for p in et_params if p.get("group") == "con"}
+    for auth_field in ("ctm_em_api_base", "api_user", "api_password", "api_token", "auth_mode"):
+        if auth_field in form_names:
+            raise SystemExit(f"{auth_field} must be connection profile (con), not form")
+    if "CON_PRO" not in form_names:
+        raise SystemExit("missing CON_PRO form field")
+    for auth_field in ("ctm_em_api_base", "api_token", "auth_mode"):
+        if auth_field not in con_names:
+            raise SystemExit(f"missing connection field {auth_field}")
 
 
 def main() -> None:
@@ -440,7 +494,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     media = pick_media(args.media)
-    aaf = load_plugin(media, "IFAAF.1.0.06_c196", "AAF.ctmai")
+    aaf = load_ifaaf_reference(media)
     payload = build_template(aaf)
     validate_template(payload)
     args.o.write_text(json.dumps(payload, indent=2), encoding="utf-8")

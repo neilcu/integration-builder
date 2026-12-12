@@ -30,8 +30,8 @@ Job type id: **`CTMEVENT12122026`** — display name **Control-M Publish Global 
 
 See [`application-integrator/connection-profile-em-automation-api.notes.md`](application-integrator/connection-profile-em-automation-api.notes.md).
 
-- Base: `https://<host>:8443` as `ctm_em_api_base`
-- Auth: `auth_mode=apikey` + `api_token`, or `auth_mode=session` + user/password
+- Connection profile (not job): `ctm_em_api_base`, `auth_mode`, `api_token` and/or `api_user`/`api_password`
+- Jobs: pick profile via `CON_PRO` / `ConnectionProfile` and set event fields only
 
 ### 4. Example job JSON
 

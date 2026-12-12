@@ -7,14 +7,21 @@ Use with job type `CTMEVENT12122026` (`Control-M Publish Global Event`).
 - **Base URL:** `https://<em-host>:8443` (no `/automation-api` suffix in `ctm_em_api_base`; paths are in the plugin).
 - **Swagger (local):** `https://<em-host>:8443/automation-api`
 
-## Authentication
+## Connection profile fields (`con` group)
 
-| `auth_mode` | Setup |
-|-------------|--------|
-| `apikey` | Set `api_token` to a BMC API token (`x-api-key` header). Skip session login pre-step. |
-| `session` | Set `api_user` / `api_password`; pre-execute calls `POST /automation-api/session/login` and stores the token in encrypted `api_token` for Bearer + `x-api-key`. |
+Configure on the **connection profile**, not on each job:
 
-## Job parameters
+| Field | Purpose |
+|-------|---------|
+| `ctm_em_api_base` | `https://<em-host>:8443` or `:8446` (no `/automation-api` suffix) |
+| `auth_mode` | `apikey` or `session` |
+| `api_token` | BMC API token (`apikey` mode) |
+| `api_user` / `api_password` | Session login (`session` mode) |
+| `ConnectionTimeout` | REST timeout (IFA default) |
+
+Jobs only select **Connection Profile:** (`CON_PRO`) plus the parameters below.
+
+## Job parameters (`form` group)
 
 | Parameter | Example | Notes |
 |-----------|---------|--------|

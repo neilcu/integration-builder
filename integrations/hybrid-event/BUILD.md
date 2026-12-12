@@ -11,7 +11,7 @@ Plugin under `application-integrator/` — **four ops only** (session login, add
 ### Prerequisites
 
 - Python 3.9+
-- IFAAF reference zip for REST cmd shell fields (default: agent store `media/IFAAF.1.0.06_c196.zip`, or pass `--media`)
+- IFAAF reference zip for REST cmd shell fields (prefers `~/Software/ctm/Int/IFAAF.1.0.06.zip`, or agent store / `--media`)
 
 ### Regenerate `.ctmai`
 
