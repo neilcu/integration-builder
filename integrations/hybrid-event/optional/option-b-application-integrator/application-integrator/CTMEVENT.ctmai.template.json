@@ -1,0 +1,99 @@
+{
+  "app": {
+    "name": "CTMEVENT12122026",
+    "displayName": "Control-M Publish Event",
+    "defaultType": "REST",
+    "desc": "STUB: Automation API add event (Option B). Confirm URL and body with your EM/SaaS version before use.",
+    "lastModified": "December 12, 2026",
+    "version": "8.0.00.200",
+    "deploymentVersion": 2,
+    "wsdlURLs": [],
+    "restURLs": [
+      {
+        "restName": "ControlMEmApi",
+        "restURL": "https://{{ctm_em_api_base}}",
+        "httpMethods": ["GET", "POST", "DELETE", "PUT"],
+        "restEndpoint": "https://{{ctm_em_api_base}}",
+        "restAuthentication": {
+          "authStatus": "enabled",
+          "authenticationTypeName": "basic",
+          "isPreemptive": true,
+          "restUserName": "{{api_user}}",
+          "restPassword": "{{api_token}}"
+        }
+      }
+    ],
+    "simluationHost": "",
+    "runtimeParams": [],
+    "params": [
+      {
+        "paramName": "global_prefix",
+        "displayName": "Global prefix",
+        "desc": "EM global event prefix (documentation; wire name is prefix/suffix)"
+      },
+      {
+        "paramName": "event_suffix",
+        "displayName": "Event suffix",
+        "desc": "Condition name after PREFIX/"
+      },
+      {
+        "paramName": "event_date",
+        "displayName": "Event date",
+        "desc": "OrderDate or specific date token"
+      },
+      {
+        "paramName": "operation",
+        "displayName": "Operation",
+        "desc": "add or delete (stub assumes add)"
+      }
+    ],
+    "executionTypes": [
+      {
+        "executionTypeName": "default",
+        "ops": [
+          {
+            "type": "execute",
+            "isEnabled": true,
+            "cmds": [
+              {
+                "type": "REST",
+                "cmdType": "Exec",
+                "name": "Add condition via Automation API",
+                "desc": "Placeholder POST — validate path against BMC API for your EM",
+                "restName": "ControlMEmApi",
+                "httpMethod": "POST",
+                "restURLPath": "{{automation_api_event_path}}",
+                "restEndpoint": "https://{{ctm_em_api_base}}",
+                "headersPairs": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "bodyType": "Text",
+                "body": "{\"name\":\"{{global_prefix}}/{{event_suffix}}\",\"date\":\"{{event_date}}\",\"action\":\"add\"}",
+                "handleRc": true,
+                "defaultJobStatus": "0",
+                "extractInfo": [
+                  {
+                    "doSection": [
+                      {
+                        "uid": "ctmevent-published-name",
+                        "extHandleData": {
+                          "extractData": {
+                            "keepParamName": "PUBLISHED_EVENT",
+                            "keepParamInOutput": true,
+                            "elementPath": "$.name",
+                            "value": ""
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "WSDLS": []
+}
