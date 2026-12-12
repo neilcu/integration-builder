@@ -1,0 +1,28 @@
+{
+  "Type": "Job:Command",
+  "Description": "Downstream workload: wait on WIRE_EVENT; optional delete after run.",
+  "RunAs": "ctmagent",
+  "Host": "@@REPLACE_AGENT_HOST@@",
+  "Command": "echo replace with workload",
+  "Variables": [
+    { "GLOBAL_PREFIX": "HYBRID" },
+    { "EVENT_NAME": "SaaS_Wave1_Complete" },
+    { "WIRE_EVENT": "HYBRID/SaaS_Wave1_Complete" }
+  ],
+  "eventsToWaitFor": {
+    "Type": "WaitForEvents",
+    "Events": [
+      {
+        "Event": "HYBRID/SaaS_Wave1_Complete"
+      }
+    ]
+  },
+  "eventsToDelete": {
+    "Type": "DeleteEvents",
+    "Events": [
+      {
+        "Event": "HYBRID/SaaS_Wave1_Complete"
+      }
+    ]
+  }
+}

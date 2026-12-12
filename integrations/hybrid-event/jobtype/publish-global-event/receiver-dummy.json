@@ -1,0 +1,30 @@
+{
+  "Type": "Job:Dummy",
+  "Description": "publish-global-event receiver: wait for global event, re-add for local successors (migrator bridge receiver pattern).",
+  "Application": "MigrationBridge",
+  "SubApplication": "Bridges",
+  "RunAs": "DUMMYUSR",
+  "Comment": "Migration bridge receiver — Option A Dummy.",
+  "Variables": [
+    { "GLOBAL_PREFIX": "HYBRID" },
+    { "EVENT_NAME": "Warehouse-TO-Orders" },
+    { "WIRE_EVENT": "HYBRID/Warehouse-TO-Orders" },
+    { "BridgeDirection": "saas_receiver" }
+  ],
+  "eventsToWaitFor": {
+    "Type": "WaitForEvents",
+    "Events": [
+      {
+        "Event": "HYBRID/Warehouse-TO-Orders"
+      }
+    ]
+  },
+  "eventsToAdd": {
+    "Type": "AddEvents",
+    "Events": [
+      {
+        "Event": "HYBRID/Warehouse-TO-Orders"
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "_MigrationBridges_OnPrem": {
+    "Type": "Folder",
+    "Application": "MigrationBridge",
+    "SubApplication": "Bridges",
+    "ControlmServer": "ctm-onprem-1",
+    "Description": "On-prem hybrid bridges (Option A Dummy). Deploy to self-hosted CTM.",
+    "Comment": "ctm-saas-migrator hybrid-bridges/generate side=onprem. Gap events from samples/unmet-event-demo.json; global wire form HYBRID/<EVENT_NAME>.",
+    "Bridge_Warehouse_TO_Orders_Publisher": {
+      "Type": "Job:Dummy",
+      "Description": "needs_from_onprem: posts HYBRID/Warehouse-TO-Orders",
+      "Application": "MigrationBridge",
+      "SubApplication": "Bridges",
+      "RunAs": "DUMMYUSR",
+      "Variables": [
+        { "GLOBAL_PREFIX": "HYBRID" },
+        { "EVENT_NAME": "Warehouse-TO-Orders" },
+        { "WIRE_EVENT": "HYBRID/Warehouse-TO-Orders" },
+        { "BridgeDirection": "onprem_publisher" }
+      ],
+      "eventsToAdd": {
+        "Type": "AddEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/Warehouse-TO-Orders"
+          }
+        ]
+      }
+    },
+    "Bridge_Orders_Shipped_Receiver": {
+      "Type": "Job:Dummy",
+      "Description": "needs_from_saas: waits for HYBRID/Orders-Shipped",
+      "Application": "MigrationBridge",
+      "SubApplication": "Bridges",
+      "RunAs": "DUMMYUSR",
+      "Variables": [
+        { "GLOBAL_PREFIX": "HYBRID" },
+        { "EVENT_NAME": "Orders-Shipped" },
+        { "WIRE_EVENT": "HYBRID/Orders-Shipped" },
+        { "BridgeDirection": "onprem_receiver" }
+      ],
+      "eventsToWaitFor": {
+        "Type": "WaitForEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/Orders-Shipped"
+          }
+        ]
+      },
+      "eventsToAdd": {
+        "Type": "AddEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/Orders-Shipped"
+          }
+        ]
+      }
+    }
+  },
+  "_MigrationBridges_SaaS": {
+    "Type": "Folder",
+    "Application": "MigrationBridge",
+    "SubApplication": "Bridges",
+    "ControlmServer": "IN01",
+    "Description": "SaaS hybrid bridges (Option A Dummy). Deploy to SaaS CTM.",
+    "Comment": "ctm-saas-migrator hybrid-bridges/generate side=saas.",
+    "Bridge_Warehouse_TO_Orders_Receiver": {
+      "Type": "Job:Dummy",
+      "Description": "needs_from_onprem: waits for HYBRID/Warehouse-TO-Orders",
+      "Application": "MigrationBridge",
+      "SubApplication": "Bridges",
+      "RunAs": "DUMMYUSR",
+      "Variables": [
+        { "GLOBAL_PREFIX": "HYBRID" },
+        { "EVENT_NAME": "Warehouse-TO-Orders" },
+        { "WIRE_EVENT": "HYBRID/Warehouse-TO-Orders" },
+        { "BridgeDirection": "saas_receiver" }
+      ],
+      "eventsToWaitFor": {
+        "Type": "WaitForEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/Warehouse-TO-Orders"
+          }
+        ]
+      },
+      "eventsToAdd": {
+        "Type": "AddEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/Warehouse-TO-Orders"
+          }
+        ]
+      }
+    },
+    "Bridge_Orders_Shipped_Publisher": {
+      "Type": "Job:Dummy",
+      "Description": "needs_from_saas: posts HYBRID/Orders-Shipped",
+      "Application": "MigrationBridge",
+      "SubApplication": "Bridges",
+      "RunAs": "DUMMYUSR",
+      "Variables": [
+        { "GLOBAL_PREFIX": "HYBRID" },
+        { "EVENT_NAME": "Orders-Shipped" },
+        { "WIRE_EVENT": "HYBRID/Orders-Shipped" },
+        { "BridgeDirection": "saas_publisher" }
+      ],
+      "eventsToAdd": {
+        "Type": "AddEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/Orders-Shipped"
+          }
+        ]
+      }
+    }
+  }
+}

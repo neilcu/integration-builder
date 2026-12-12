@@ -1,0 +1,57 @@
+{
+  "HYBRID_Wave1_SaaS": {
+    "Type": "Folder",
+    "Description": "SaaS side — publishes global out-condition when PUBLISH_SAAS_DONE ends OK (Option A, jobtype publish-global-event).",
+    "ControlmServer": "@@SAAS_CTM_SERVER@@",
+    "PUBLISH_SAAS_DONE": {
+      "Type": "Job:Dummy",
+      "Description": "Marker: adds HYBRID/SaaS_Wave1_Complete on OK. Requires global prefix HYBRID From this server.",
+      "RunAs": "DUMMYUSR",
+      "Variables": [
+        { "GLOBAL_PREFIX": "HYBRID" },
+        { "EVENT_NAME": "SaaS_Wave1_Complete" },
+        { "WIRE_EVENT": "HYBRID/SaaS_Wave1_Complete" }
+      ],
+      "eventsToAdd": {
+        "Type": "AddEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/SaaS_Wave1_Complete"
+          }
+        ]
+      }
+    }
+  },
+  "HYBRID_Wave1_OnPrem": {
+    "Type": "Folder",
+    "Description": "Self-hosted side — waits for replicated global condition from SaaS publisher.",
+    "ControlmServer": "@@ONPREM_CTM_SERVER@@",
+    "DOWNSTREAM_WORK": {
+      "Type": "Job:Command",
+      "Description": "Runs after HYBRID/SaaS_Wave1_Complete is present on this server",
+      "RunAs": "ctmagent",
+      "Command": "echo replace with on-prem workload",
+      "Variables": [
+        { "GLOBAL_PREFIX": "HYBRID" },
+        { "EVENT_NAME": "SaaS_Wave1_Complete" },
+        { "WIRE_EVENT": "HYBRID/SaaS_Wave1_Complete" }
+      ],
+      "eventsToWaitFor": {
+        "Type": "WaitForEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/SaaS_Wave1_Complete"
+          }
+        ]
+      },
+      "eventsToDelete": {
+        "Type": "DeleteEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/SaaS_Wave1_Complete"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "HYBRID_Wave1_OnPrem_Publish": {
+    "Type": "Folder",
+    "Description": "Reverse hybrid: on-prem publishes, SaaS waits (prefix must allow From on-prem To SaaS).",
+    "ControlmServer": "@@ONPREM_CTM_SERVER@@",
+    "PUBLISH_ONPREM_DONE": {
+      "Type": "Job:Dummy",
+      "Description": "Publish HYBRID/OnPrem_Wave1_Complete toward SaaS",
+      "RunAs": "DUMMYUSR",
+      "eventsToAdd": {
+        "Type": "AddEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/OnPrem_Wave1_Complete"
+          }
+        ]
+      }
+    }
+  },
+  "HYBRID_Wave1_SaaS_Wait": {
+    "Type": "Folder",
+    "ControlmServer": "@@SAAS_CTM_SERVER@@",
+    "SAAS_CONTINUE": {
+      "Type": "Job:Command",
+      "RunAs": "ctmagent",
+      "Command": "echo SaaS continues after on-prem signal",
+      "eventsToWaitFor": {
+        "Type": "WaitForEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/OnPrem_Wave1_Complete"
+          }
+        ]
+      },
+      "eventsToDelete": {
+        "Type": "DeleteEvents",
+        "Events": [
+          {
+            "Event": "HYBRID/OnPrem_Wave1_Complete"
+          }
+        ]
+      }
+    }
+  }
+}

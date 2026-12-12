@@ -1,0 +1,17 @@
+{
+  "Type": "Job:Dummy",
+  "Description": "Reusable template: publish global out-condition on OK. Wire name PREFIX/Suffix; prefix must exist in EM Global Events Prefixes.",
+  "RunAs": "DUMMYUSR",
+  "Variables": [
+    { "GLOBAL_PREFIX": "HYBRID" },
+    { "EVENT_SUFFIX": "My_Step_Complete" }
+  ],
+  "eventsToAdd": {
+    "Type": "AddEvents",
+    "Events": [
+      {
+        "Event": "HYBRID/My_Step_Complete"
+      }
+    ]
+  }
+}

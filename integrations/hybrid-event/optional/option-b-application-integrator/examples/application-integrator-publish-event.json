@@ -1,0 +1,15 @@
+{
+  "Type": "Job:ApplicationIntegrator:CTMEVENT12122026",
+  "Description": "Option B example — API publish (stub job type). Prefer Option A Dummy unless API add is required.",
+  "Application": "Control-M Publish Event",
+  "Variables": [
+    { "ctm_em_api_base": "https://@@EM_API_HOST@@" },
+    { "automation_api_event_path": "/automation-api/session/event" },
+    { "api_user": "@@API_USER@@" },
+    { "api_token": "@@VAULT_OR_PROFILE@@" },
+    { "global_prefix": "HYBRID" },
+    { "event_suffix": "SaaS_Wave1_Complete" },
+    { "event_date": "OrderDate" },
+    { "operation": "add" }
+  ]
+}

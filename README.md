@@ -11,7 +11,8 @@ Origin (`neil-cullum/integration-builder`) is an optional mirror, not required f
 ## Layout
 
 ```
-integrations/sapiens/   # Sapiens ACE batch (scaffold + mock client)
+integrations/sapiens/       # Sapiens ACE batch (scaffold + mock client)
+integrations/hybrid-event/  # Hybrid SaaS ↔ on-prem events (Option A: Dummy + out-conditions)
 toolkit/                # IFA decode, ctmai encode, dist helpers
 docs/                   # Reusable integration patterns
 references/             # External IFA / baseline pointers (no vendored JCL)
@@ -29,6 +30,8 @@ pip install -e .
 Build Application Integrator artifacts: [integrations/sapiens/BUILD.md](integrations/sapiens/BUILD.md).
 
 Architecture: [docs/CONTROL-M-INTEGRATION-ARCHITECTURE.md](docs/CONTROL-M-INTEGRATION-ARCHITECTURE.md).
+
+Hybrid events: [integrations/hybrid-event/README.md](integrations/hybrid-event/README.md).
 
 ## History
 
