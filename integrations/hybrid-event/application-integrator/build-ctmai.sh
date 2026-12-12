@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-ROOT="$(cd "$HERE/../../.." && pwd)"
-exec bash "$ROOT/toolkit/build_ctmai.sh" "$HERE/CTMEVENT.ctmai.template.json" "$HERE/CTMEVENT.ctmai"
+exec python3 "$HERE/build_ctmevent.py"

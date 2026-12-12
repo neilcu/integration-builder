@@ -1,89 +1,46 @@
 {
   "app": {
-    "factoryOptions": {
-      "aifParallelJobsLimit": 100,
-      "aifSysoutSizeLimit": 5,
-      "aifType": "factory",
-      "aifVersion": "1.0.08",
-      "aifMinAgentVer": "9.0.22.050",
-      "aifMinAiBackendVer": "9.0.22.050"
+    "name": "CTMEVENT12122026",
+    "uuid": "a6d4a1ea-1797-46a3-8f40-149e874cbd2d",
+    "displayName": "Control-M Publish Global Event",
+    "appGrpName": "Control-M",
+    "appGrpEmail": "",
+    "defaultType": "REST",
+    "desc": "Automation API global event add/delete (Postman parity).",
+    "lastModified": "December 12, 2026",
+    "version": "8.0.00.200",
+    "deploymentVersion": 0,
+    "icon": "azure",
+    "annotation": {
+      "annotationNote": "SAVE",
+      "annotationDescription": "SAVE"
     },
     "outputSettingElement": {
-      "runPreExecInContinue": false,
       "appendEnvInfoOutput": true,
       "appendStatInfoOutput": true,
       "appendStepDetailsOutput": true,
       "appendJobFailureMsgOutput": true
     },
-    "icon": "azure",
-    "version": "8.0.00.200",
-    "deploymentVersion": 5,
-    "annotation": {
-      "annotationNote": "SAVE",
-      "annotationDescription": "SAVE"
+    "factoryOptions": {
+      "aifType": "factory",
+      "aifVersion": "1.0.00",
+      "aifParallelJobsLimit": 50,
+      "aifSysoutSizeLimit": 1,
+      "aifMinAgentVer": "9.0.20.200",
+      "aifMinAiBackendVer": "9.0.20.200"
     },
     "active": true,
     "continueMonitoring": true,
     "isCpTestEnabled": false,
     "newAndNotSaved": false,
-    "simluationHost": "",
-    "defaultType": "REST",
-    "wsdlURLs": [],
-    "runtimeParams": [],
-    "name": "CTMEVENT12122026",
-    "uuid": "a6d4a1ea-1797-46a3-8f40-149e874cbd2d",
-    "displayName": "Control-M Publish Global Event",
-    "appGrpName": "Control-M",
-    "appGrpEmail": "ksurujon@bmc.com",
-    "desc": "Automation API global event publisher: POST or DELETE /automation-api/run/event/{ctm_server} (add|delete). Matches hybrid-event Postman collection.",
-    "lastModified": "December 12, 2026",
-    "params": [
-      {
-        "paramName": "global_prefix",
-        "displayName": "GLOBAL_PREFIX",
-        "desc": "EM global event prefix (default HYBRID). Wire name is {prefix}/{event_name}."
-      },
-      {
-        "paramName": "event_name",
-        "displayName": "EVENT_NAME",
-        "desc": "Bare event suffix (align with migrator gap names and Option A jobtype)."
-      },
-      {
-        "paramName": "event_date",
-        "displayName": "EVENT_DATE",
-        "desc": "ODAT (current Control-M date), STAT, or MMDD per Automation API."
-      },
-      {
-        "paramName": "operation",
-        "displayName": "OPERATION",
-        "desc": "add or delete (run/event Automation API)."
-      },
-      {
-        "paramName": "ctm_server",
-        "displayName": "CTM_SERVER",
-        "desc": "Control-M/Server hosting the event (publisher server)."
-      }
-    ],
-    "runtimeParameterDic": [
-      {
-        "name": "SYSTEM_VARIABLES",
-        "casesNumber": 2
-      },
-      {
-        "name": "WIRE_EVENT",
-        "casesNumber": 2
-      },
-      {
-        "name": "API_TOKEN",
-        "casesNumber": 1
-      }
-    ],
     "dependencyConditions": [],
     "cpDependencyConditions": [],
+    "wsdlURLs": [],
     "restURLs": [
       {
         "restName": "ControlMEmApi",
         "restURL": "https://{{ctm_em_api_base}}",
+        "restEndpoint": "https://{{ctm_em_api_base}}",
         "httpMethods": [
           "GET",
           "POST",
@@ -91,7 +48,6 @@
           "PUT",
           "PATCH"
         ],
-        "restEndpoint": "https://{{ctm_em_api_base}}",
         "restAuthentication": {
           "authStatus": "disabled",
           "authenticationTypeName": "none",
@@ -99,6 +55,15 @@
         }
       }
     ],
+    "simluationHost": "",
+    "runtimeParams": [],
+    "runtimeParameterDic": [
+      {
+        "name": "WIRE_EVENT",
+        "casesNumber": 2
+      }
+    ],
+    "params": [],
     "executionTypes": [
       {
         "executionTypeName": "default",
@@ -115,10 +80,12 @@
             "excludedChars": "",
             "name": "ctm_em_api_base",
             "label": "EM Automation API base URL",
-            "uid": "36d66470-6ca8-43df-8afb-30c8869503af",
-            "defaultValue": "login.microsoftonline.com",
-            "PropertyName": "Prop2",
-            "defaultValue_base64": "bG9naW4ubWljcm9zb2Z0b25saW5lLmNvbQ=="
+            "uid": "740599c5-988f-4dfa-8edb-ecb8c88ceaa9",
+            "PropertyName": "Prop1",
+            "separatorOption": "Space character(s)",
+            "suffix": ".azurehdinsight.net",
+            "separator": " ",
+            "isMandatory": true
           },
           {
             "group": "con",
@@ -128,73 +95,77 @@
             "addToPath": false,
             "isInExcludedChars": false,
             "validValues": "all",
+            "defaultVisibility": "visible",
             "excludedChars": "",
             "name": "api_user",
             "label": "API user",
-            "uid": "56249361-b9f7-4bcd-be95-fb400e889a02",
-            "defaultValue": "default",
-            "PropertyName": "Prop5",
+            "uid": "14c189d9-6142-4cdb-a458-40753411c9a0",
+            "PropertyName": "Prop3",
             "separatorOption": "Space character(s)",
             "separator": " ",
-            "defaultValue_base64": "ZGVmYXVsdA=="
+            "isMandatory": true
           },
           {
             "group": "con",
             "type": "password",
+            "useEnvVar": false,
+            "envVarName": "",
+            "addToPath": false,
+            "isInExcludedChars": false,
             "validValues": "all",
             "defaultVisibility": "visible",
-            "isMandatory": false,
             "excludedChars": "",
-            "isInExcludedChars": false,
             "name": "api_password",
             "label": "API password",
-            "PropertyName": "Prop1",
-            "uid": "c3a27d3b-7ad8-44a4-9b80-0e78141d9f0c",
+            "uid": "6e392e9a-d2ef-4616-89fc-06ba054f7deb",
+            "PropertyName": "Prop4",
             "separatorOption": "Space character(s)",
-            "separator": " "
+            "separator": " ",
+            "isMandatory": true
           },
           {
             "group": "con",
             "type": "password",
+            "useEnvVar": false,
+            "envVarName": "",
+            "addToPath": false,
+            "isInExcludedChars": false,
             "validValues": "all",
             "defaultVisibility": "visible",
-            "isMandatory": false,
             "excludedChars": "",
-            "isInExcludedChars": false,
             "name": "api_token",
             "label": "API token",
-            "PropertyName": "Prop1",
-            "uid": "c2d90479-9993-4616-9850-abcf2e3b5ec7",
+            "uid": "3011b710-5918-44e6-976e-25043ecdb5c2",
+            "PropertyName": "Prop4",
             "separatorOption": "Space character(s)",
-            "separator": " "
+            "separator": " ",
+            "isMandatory": true
           },
           {
-            "type": "select",
             "name": "auth_mode",
             "label": "Authentication mode",
+            "group": "con",
+            "type": "select",
+            "uid": "9fee67b1-c88a-43c3-beb9-e51139696d15",
             "options": [
               {
                 "name": "API key",
                 "value": "apikey"
               },
               {
-                "name": "Session (user/password)",
+                "name": "Session",
                 "value": "session"
               }
             ],
-            "group": "con",
-            "defaultVisibility": "visible",
-            "PropertyName": "Prop11",
-            "uid": "c8382b0e-c0a4-4dd2-bfe0-b411a581ac9d",
-            "defaultValueIndex": 0,
             "defaultValue": "apikey",
-            "separatorOption": "Space character(s)",
-            "separator": " ",
-            "defaultValue_base64": "UFJJTkNJUEFM",
+            "defaultValueIndex": 0,
+            "defaultVisibility": "visible",
+            "validValues": "all",
             "prefix": "",
             "excludedChars": "",
             "envVarName": "",
-            "validValues": "all"
+            "PropertyName": "Prop9",
+            "resolveOnRerun": false
           },
           {
             "group": "con",
@@ -203,15 +174,14 @@
             "envVarName": "",
             "addToPath": false,
             "isInExcludedChars": false,
-            "validValues": "numbers",
+            "validValues": "all",
             "defaultVisibility": "visible",
             "excludedChars": "",
             "name": "timeout",
             "label": "Connection Timeout",
-            "uid": "9f3170f2-347a-40c8-a327-6f532b9870e0",
-            "defaultValue": "50",
-            "PropertyName": "Prop28",
-            "defaultValue_base64": "NTA="
+            "uid": "93ffe394-3446-4e3a-a749-b35919f5b33b",
+            "defaultValue": "30",
+            "PropertyName": "Prop11"
           },
           {
             "addToPath": false,
@@ -222,7 +192,8 @@
             "label": "Connection Profile:",
             "name": "CON_PRO",
             "type": "textbox",
-            "uid": " 0.1562814176109939",
+            "defaultVisibility": "visible",
+            "uid": " 0.5546639918393677",
             "useEnvVar": false,
             "validValues": "all",
             "isDummy": true
@@ -236,8 +207,12 @@
             "excludedChars": "",
             "name": "global_prefix",
             "label": "Global prefix",
-            "PropertyName": "Prop9",
-            "uid": "ab101e5b-e453-423b-aaf6-bab7191babff"
+            "description": "",
+            "PropertyName": "Prop11",
+            "uid": "7957cd4e-eae3-4bd6-b7eb-e5e517d4a960",
+            "separatorOption": "Space character(s)",
+            "separator": " ",
+            "defaultValue": "HYBRID"
           },
           {
             "group": "form",
@@ -248,8 +223,11 @@
             "excludedChars": "",
             "name": "event_name",
             "label": "Event name",
-            "PropertyName": "Prop9",
-            "uid": "f6fc846d-7285-40ff-a794-2202cf04eaad"
+            "description": "",
+            "PropertyName": "Prop12",
+            "uid": "e0a090ff-28d0-4f4c-afde-9df5ea9d1a50",
+            "separatorOption": "Space character(s)",
+            "separator": " "
           },
           {
             "group": "form",
@@ -260,8 +238,12 @@
             "excludedChars": "",
             "name": "event_date",
             "label": "Event date",
-            "PropertyName": "Prop9",
-            "uid": "30fb33d2-406d-43f6-9a7b-a3b2f6a872e3"
+            "description": "",
+            "PropertyName": "Prop13",
+            "uid": "f4135eb6-9c11-4905-b78a-9fd510a5e58a",
+            "separatorOption": "Space character(s)",
+            "separator": " ",
+            "defaultValue": "ODAT"
           },
           {
             "group": "form",
@@ -272,8 +254,12 @@
             "excludedChars": "",
             "name": "operation",
             "label": "Operation (add|delete)",
-            "PropertyName": "Prop9",
-            "uid": "f2ce1a22-de8f-4a5d-b446-0123db1f75a5"
+            "description": "",
+            "PropertyName": "Prop14",
+            "uid": "64651a4e-6c96-42d0-9f7d-490d07190176",
+            "separatorOption": "Space character(s)",
+            "separator": " ",
+            "defaultValue": "add"
           },
           {
             "group": "form",
@@ -284,17 +270,29 @@
             "excludedChars": "",
             "name": "ctm_server",
             "label": "Control-M/Server",
-            "PropertyName": "Prop9",
-            "uid": "63824a28-d054-4922-9e45-dccf71fc304d"
+            "description": "",
+            "PropertyName": "Prop15",
+            "uid": "c40988db-2f07-4de0-81b5-02527235901f",
+            "separatorOption": "Space character(s)",
+            "separator": " "
           },
           {
-            "uid": "4e23ae64-7501-459f-8ec9-eca8fec17801",
+            "uid": "8af71cc6-b92a-42af-9380-d52b760a9609",
+            "name": "SYSTEM_VARIABLES",
+            "label": "System Variables",
+            "group": "output",
+            "PropertyName": "Prop10",
+            "showInActive": true,
+            "sourceStep": "execute"
+          },
+          {
+            "uid": "wire-event-out",
             "name": "WIRE_EVENT",
-            "sourceStep": "execute",
+            "label": "Published event",
             "group": "output",
             "PropertyName": "Prop20",
-            "showInActive": false,
-            "label": "Published event"
+            "showInActive": true,
+            "sourceStep": "execute"
           }
         ],
         "opsCP": [],
@@ -304,11 +302,19 @@
             "isEnabled": true,
             "cmds": [
               {
-                "name": "Control-M session login",
+                "ConditionSteps": [
+                  {
+                    "stepConditionOption": "valueOfParam",
+                    "stepConditionParam": "auth_mode",
+                    "stepConditionOperator": "eq",
+                    "stepConditionValue": "session"
+                  }
+                ],
                 "type": "REST",
                 "cmdType": "Exec",
                 "handleRc": true,
                 "rules": [],
+                "name": "Control-M session login",
                 "defaultJobStatus": "0",
                 "extractInfo": [
                   {
@@ -330,30 +336,14 @@
                   }
                 ],
                 "txt": "",
-                "ConditionSteps": [
-                  {
-                    "stepConditionOption": "valueOfParam",
-                    "stepConditionParam": "auth_mode",
-                    "stepConditionOperator": "eq",
-                    "stepConditionValue": "session"
-                  }
-                ],
+                "stepConditional": true,
                 "appendRequestToOutput": false,
                 "appendResponseToOutput": false,
                 "appendToOutputFilterOperator": "start",
                 "appendToOutputFilterValue": "",
                 "restName": "ControlMEmApi",
-                "restURL": "https://{{ctm_em_api_base}}",
-                "restURLPath": "/automation-api/session/login",
-                "URLParams": "",
-                "headers": "Content-Type=application/json",
-                "setCookie": false,
-                "cookies": "",
-                "overrideConnection": true,
-                "timeout": "{{timeout}}",
-                "overrideContentType": false,
-                "contentType": "",
                 "restEndpoint": "https://{{ctm_em_api_base}}",
+                "restURL": "",
                 "httpMethods": [
                   "GET",
                   "POST",
@@ -362,26 +352,64 @@
                   "TRACE",
                   "HEAD",
                   "OPTIONS",
-                  "PATCH",
-                  "AiParameter"
+                  "PATCH"
                 ],
                 "httpMethod": "POST",
                 "restAuthentication": {
-                  "authStatus": "disabled",
-                  "authenticationTypeName": "none",
-                  "isPreemptive": false
+                  "restEndpoint": "https://{{RESTHost}}",
+                  "authStatus": "enabled",
+                  "isPreemptive": false,
+                  "authenticationTypeName": "basic",
+                  "gcpServiceAccountKey": "",
+                  "restUserName": "RESTUserName",
+                  "restPassword": "RESTPassword",
+                  "awsAuth": "role",
+                  "awsaccesskey": "",
+                  "awssecretkey": "",
+                  "awsservicename": "",
+                  "awsregion": "",
+                  "awsiamrolename": "",
+                  "gcpAuthMethod": "access",
+                  "oauthAuthentication": {
+                    "basicAuth": false,
+                    "restUserName": "",
+                    "restPassword": "",
+                    "oauth2APIAuthorizationEndpoint": "",
+                    "oauth2tokenParamName": "",
+                    "grantType": "clientCred",
+                    "oauth2UserName": "",
+                    "oauth2UserPass": "",
+                    "oauth2ClientIdCheck": false,
+                    "oauth2ClientId": "",
+                    "oauth2ClientSecretCheck": false,
+                    "oauth2ClientSecret": "",
+                    "oauthContentTypeCheck": false,
+                    "oauthContentType": "",
+                    "oauthHeadersCheck": false,
+                    "oauthHeadersPairs": [],
+                    "oauthHeaders": "",
+                    "oauthBodyCheck": false,
+                    "oauthBody": ""
+                  }
                 },
-                "stepConditional": true,
-                "desc": "POST /automation-api/session/login; stores Bearer token in api_token",
+                "restURLPath": "/automation-api/session/login",
                 "headersPairs": [
                   {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
                 ],
+                "headers": "Content-Type=application/json",
+                "body": "{\"username\":\"{{api_user}}\",\"password\":\"{{api_password}}\"}",
+                "URLParams": "",
+                "bodyBase64": "e3twYXJhbWV0ZXJzfX0=",
                 "rcRules": [],
-                "bodyType": "Text",
-                "bodyMultiPart": [],
+                "setCookie": false,
+                "cookies": "",
+                "overrideConnection": true,
+                "timeout": "{{timeout}}",
+                "overrideContentType": false,
+                "contentType": "",
                 "WStimeout": "",
                 "WScontentType": "",
                 "wsdlOptions": {
@@ -390,77 +418,9 @@
                   "endPointPass": ""
                 },
                 "WSheaders": "",
-                "outputAppendWSResponseParameter": "",
-                "outputAppendWSRequestParameter": "",
-                "useOutputAppendWSResponseParameter": false,
-                "useOutputAppendWSRequestParameter": false,
-                "httpMethodParam": "",
-                "WsURLParameter": "",
-                "wsHeaderTableParameter": "",
-                "restBodyParam": "",
-                "useHttpMethodParam": false,
-                "useWsAuthenticationParameter": false,
-                "useWsURLParameter": false,
-                "useWsHeaderTableParameter": false,
-                "useRestBodyParam": false,
-                "outputHandlingParameter": "",
-                "useOutputHandlingParameter": false,
-                "bodyBase64": "",
-                "appendToExecLogFilterValue": "",
-                "rerunInterval": "{{rerun_interval}}",
-                "nrOfRetries": "{{attempt_reruns}}",
-                "RerunStepPairs": [
-                  {
-                    "type": "httpCode",
-                    "operator": "eq",
-                    "value": "{{http_codes}}",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Read timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Remote host terminated the handshake",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Unexpected end of file from server",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Connection timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "connect timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Connection reset",
-                    "secValue": ""
-                  }
-                ],
-                "appendRequestToExecLogWSParameter": "",
-                "appendResponseToExecLogWSParameter": "",
-                "useAppendRequestToExecLogWSParameter": false,
-                "useAppendResponseToExecLogWSParameter": false,
-                "rerunChecked": true,
-                "stepId": "0.5979207399309803",
-                "WsAuthenticationParameter": "",
-                "body": "{\"username\":\"{{api_user}}\",\"password\":\"{{api_password}}\"}"
+                "WSheadersPairs": [],
+                "desc": "POST /automation-api/session/login",
+                "bodyType": "Text"
               }
             ]
           },
@@ -469,30 +429,6 @@
             "isEnabled": true,
             "cmds": [
               {
-                "name": "Add global event (Automation API)",
-                "type": "REST",
-                "cmdType": "Exec",
-                "handleRc": true,
-                "rules": [],
-                "defaultJobStatus": "0",
-                "extractInfo": [
-                  {
-                    "doSection": [
-                      {
-                        "uid": "ctmevent-published-name",
-                        "extHandleData": {
-                          "extractData": {
-                            "keepParamName": "WIRE_EVENT",
-                            "keepParamInOutput": true,
-                            "elementPath": "$.message",
-                            "value": ""
-                          }
-                        }
-                      }
-                    ]
-                  }
-                ],
-                "txt": "",
                 "ConditionSteps": [
                   {
                     "stepConditionOption": "valueOfParam",
@@ -501,22 +437,22 @@
                     "stepConditionValue": "add"
                   }
                 ],
+                "type": "REST",
+                "cmdType": "Exec",
+                "handleRc": true,
+                "rules": [],
+                "name": "Add global event (Automation API)",
+                "defaultJobStatus": "0",
+                "extractInfo": [],
+                "txt": "",
+                "stepConditional": true,
                 "appendRequestToOutput": false,
                 "appendResponseToOutput": false,
                 "appendToOutputFilterOperator": "start",
                 "appendToOutputFilterValue": "",
                 "restName": "ControlMEmApi",
-                "restURL": "https://{{ctm_em_api_base}}",
-                "restURLPath": "/automation-api/run/event/{{ctm_server}}",
-                "URLParams": "",
-                "headers": "Content-Type=application/json&Authorization=Bearer {{api_token}}&x-api-key={{api_token}}",
-                "setCookie": false,
-                "cookies": "",
-                "overrideConnection": true,
-                "timeout": "{{timeout}}",
-                "overrideContentType": false,
-                "contentType": "",
                 "restEndpoint": "https://{{ctm_em_api_base}}",
+                "restURL": "",
                 "httpMethods": [
                   "GET",
                   "POST",
@@ -525,17 +461,47 @@
                   "TRACE",
                   "HEAD",
                   "OPTIONS",
-                  "PATCH",
-                  "AiParameter"
+                  "PATCH"
                 ],
                 "httpMethod": "POST",
                 "restAuthentication": {
-                  "authStatus": "disabled",
-                  "authenticationTypeName": "none",
-                  "isPreemptive": false
+                  "restEndpoint": "https://{{RESTHost}}",
+                  "authStatus": "enabled",
+                  "isPreemptive": false,
+                  "authenticationTypeName": "basic",
+                  "gcpServiceAccountKey": "",
+                  "restUserName": "RESTUserName",
+                  "restPassword": "RESTPassword",
+                  "awsAuth": "role",
+                  "awsaccesskey": "",
+                  "awssecretkey": "",
+                  "awsservicename": "",
+                  "awsregion": "",
+                  "awsiamrolename": "",
+                  "gcpAuthMethod": "access",
+                  "oauthAuthentication": {
+                    "basicAuth": false,
+                    "restUserName": "",
+                    "restPassword": "",
+                    "oauth2APIAuthorizationEndpoint": "",
+                    "oauth2tokenParamName": "",
+                    "grantType": "clientCred",
+                    "oauth2UserName": "",
+                    "oauth2UserPass": "",
+                    "oauth2ClientIdCheck": false,
+                    "oauth2ClientId": "",
+                    "oauth2ClientSecretCheck": false,
+                    "oauth2ClientSecret": "",
+                    "oauthContentTypeCheck": false,
+                    "oauthContentType": "",
+                    "oauthHeadersCheck": false,
+                    "oauthHeadersPairs": [],
+                    "oauthHeaders": "",
+                    "oauthBodyCheck": false,
+                    "oauthBody": ""
+                  }
                 },
-                "stepConditional": true,
-                "desc": "POST /automation-api/run/event/{server} \u2014 BMC Run service addEvent",
+                "restURLPath": "/automation-api/run/event/{{ctm_server}}",
                 "headersPairs": [
                   {
                     "key": "Content-Type",
@@ -550,9 +516,17 @@
                     "value": "{{api_token}}"
                   }
                 ],
+                "headers": "Content-Type=application/json&Authorization=Bearer {{api_token}}&x-api-key={{api_token}}",
+                "body": "{\"name\":\"{{global_prefix}}/{{event_name}}\",\"date\":\"{{event_date}}\"}",
+                "URLParams": "",
+                "bodyBase64": "e3twYXJhbWV0ZXJzfX0=",
                 "rcRules": [],
-                "bodyType": "Text",
-                "bodyMultiPart": [],
+                "setCookie": false,
+                "cookies": "",
+                "overrideConnection": true,
+                "timeout": "{{timeout}}",
+                "overrideContentType": false,
+                "contentType": "",
                 "WStimeout": "",
                 "WScontentType": "",
                 "wsdlOptions": {
@@ -561,77 +535,8 @@
                   "endPointPass": ""
                 },
                 "WSheaders": "",
-                "outputAppendWSResponseParameter": "",
-                "outputAppendWSRequestParameter": "",
-                "useOutputAppendWSResponseParameter": false,
-                "useOutputAppendWSRequestParameter": false,
-                "httpMethodParam": "",
-                "WsURLParameter": "",
-                "wsHeaderTableParameter": "",
-                "restBodyParam": "",
-                "useHttpMethodParam": false,
-                "useWsAuthenticationParameter": false,
-                "useWsURLParameter": false,
-                "useWsHeaderTableParameter": false,
-                "useRestBodyParam": false,
-                "outputHandlingParameter": "",
-                "useOutputHandlingParameter": false,
-                "bodyBase64": "",
-                "appendToExecLogFilterValue": "",
-                "rerunInterval": "{{rerun_interval}}",
-                "nrOfRetries": "{{attempt_reruns}}",
-                "RerunStepPairs": [
-                  {
-                    "type": "httpCode",
-                    "operator": "eq",
-                    "value": "{{http_codes}}",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Read timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Remote host terminated the handshake",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Unexpected end of file from server",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Connection timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "connect timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Connection reset",
-                    "secValue": ""
-                  }
-                ],
-                "appendRequestToExecLogWSParameter": "",
-                "appendResponseToExecLogWSParameter": "",
-                "useAppendRequestToExecLogWSParameter": false,
-                "useAppendResponseToExecLogWSParameter": false,
-                "rerunChecked": true,
-                "stepId": "0.5979207399309803",
-                "WsAuthenticationParameter": "",
-                "body": "{\"name\":\"{{global_prefix}}/{{event_name}}\",\"date\":\"{{event_date}}\"}"
+                "WSheadersPairs": [],
+                "desc": "POST /automation-api/run/event/{server}"
               }
             ]
           },
@@ -640,14 +545,6 @@
             "isEnabled": true,
             "cmds": [
               {
-                "name": "Delete global event (Automation API)",
-                "type": "REST",
-                "cmdType": "Exec",
-                "handleRc": true,
-                "rules": [],
-                "defaultJobStatus": "0",
-                "extractInfo": [],
-                "txt": "",
                 "ConditionSteps": [
                   {
                     "stepConditionOption": "valueOfParam",
@@ -656,22 +553,22 @@
                     "stepConditionValue": "delete"
                   }
                 ],
+                "type": "REST",
+                "cmdType": "Exec",
+                "handleRc": true,
+                "rules": [],
+                "name": "Delete global event (Automation API)",
+                "defaultJobStatus": "0",
+                "extractInfo": [],
+                "txt": "",
+                "stepConditional": true,
                 "appendRequestToOutput": false,
                 "appendResponseToOutput": false,
                 "appendToOutputFilterOperator": "start",
                 "appendToOutputFilterValue": "",
                 "restName": "ControlMEmApi",
-                "restURL": "https://{{ctm_em_api_base}}",
-                "restURLPath": "/automation-api/run/event/{{ctm_server}}/{{global_prefix}}%2F{{event_name}}/{{event_date}}",
-                "URLParams": "",
-                "headers": "Authorization=Bearer {{api_token}}&x-api-key={{api_token}}",
-                "setCookie": false,
-                "cookies": "",
-                "overrideConnection": true,
-                "timeout": "{{timeout}}",
-                "overrideContentType": false,
-                "contentType": "",
                 "restEndpoint": "https://{{ctm_em_api_base}}",
+                "restURL": "",
                 "httpMethods": [
                   "GET",
                   "POST",
@@ -680,17 +577,47 @@
                   "TRACE",
                   "HEAD",
                   "OPTIONS",
-                  "PATCH",
-                  "AiParameter"
+                  "PATCH"
                 ],
                 "httpMethod": "DELETE",
                 "restAuthentication": {
-                  "authStatus": "disabled",
-                  "authenticationTypeName": "none",
-                  "isPreemptive": false
+                  "restEndpoint": "https://{{RESTHost}}",
+                  "authStatus": "enabled",
+                  "isPreemptive": false,
+                  "authenticationTypeName": "basic",
+                  "gcpServiceAccountKey": "",
+                  "restUserName": "RESTUserName",
+                  "restPassword": "RESTPassword",
+                  "awsAuth": "role",
+                  "awsaccesskey": "",
+                  "awssecretkey": "",
+                  "awsservicename": "",
+                  "awsregion": "",
+                  "awsiamrolename": "",
+                  "gcpAuthMethod": "access",
+                  "oauthAuthentication": {
+                    "basicAuth": false,
+                    "restUserName": "",
+                    "restPassword": "",
+                    "oauth2APIAuthorizationEndpoint": "",
+                    "oauth2tokenParamName": "",
+                    "grantType": "clientCred",
+                    "oauth2UserName": "",
+                    "oauth2UserPass": "",
+                    "oauth2ClientIdCheck": false,
+                    "oauth2ClientId": "",
+                    "oauth2ClientSecretCheck": false,
+                    "oauth2ClientSecret": "",
+                    "oauthContentTypeCheck": false,
+                    "oauthContentType": "",
+                    "oauthHeadersCheck": false,
+                    "oauthHeadersPairs": [],
+                    "oauthHeaders": "",
+                    "oauthBodyCheck": false,
+                    "oauthBody": ""
+                  }
                 },
-                "stepConditional": true,
-                "desc": "DELETE /automation-api/run/event/{server}/{name}/{date}",
+                "restURLPath": "/automation-api/run/event/{{ctm_server}}/{{global_prefix}}%2F{{event_name}}/{{event_date}}",
                 "headersPairs": [
                   {
                     "key": "Authorization",
@@ -701,9 +628,17 @@
                     "value": "{{api_token}}"
                   }
                 ],
+                "headers": "Authorization=Bearer {{api_token}}&x-api-key={{api_token}}",
+                "body": "",
+                "URLParams": "",
+                "bodyBase64": "e3twYXJhbWV0ZXJzfX0=",
                 "rcRules": [],
-                "bodyType": "Text",
-                "bodyMultiPart": [],
+                "setCookie": false,
+                "cookies": "",
+                "overrideConnection": true,
+                "timeout": "{{timeout}}",
+                "overrideContentType": false,
+                "contentType": "",
                 "WStimeout": "",
                 "WScontentType": "",
                 "wsdlOptions": {
@@ -712,77 +647,8 @@
                   "endPointPass": ""
                 },
                 "WSheaders": "",
-                "outputAppendWSResponseParameter": "",
-                "outputAppendWSRequestParameter": "",
-                "useOutputAppendWSResponseParameter": false,
-                "useOutputAppendWSRequestParameter": false,
-                "httpMethodParam": "",
-                "WsURLParameter": "",
-                "wsHeaderTableParameter": "",
-                "restBodyParam": "",
-                "useHttpMethodParam": false,
-                "useWsAuthenticationParameter": false,
-                "useWsURLParameter": false,
-                "useWsHeaderTableParameter": false,
-                "useRestBodyParam": false,
-                "outputHandlingParameter": "",
-                "useOutputHandlingParameter": false,
-                "bodyBase64": "",
-                "appendToExecLogFilterValue": "",
-                "rerunInterval": "{{rerun_interval}}",
-                "nrOfRetries": "{{attempt_reruns}}",
-                "RerunStepPairs": [
-                  {
-                    "type": "httpCode",
-                    "operator": "eq",
-                    "value": "{{http_codes}}",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Read timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Remote host terminated the handshake",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Unexpected end of file from server",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Connection timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "connect timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Connection reset",
-                    "secValue": ""
-                  }
-                ],
-                "appendRequestToExecLogWSParameter": "",
-                "appendResponseToExecLogWSParameter": "",
-                "useAppendRequestToExecLogWSParameter": false,
-                "useAppendResponseToExecLogWSParameter": false,
-                "rerunChecked": true,
-                "stepId": "0.5979207399309803",
-                "WsAuthenticationParameter": "",
-                "body": ""
+                "WSheadersPairs": [],
+                "desc": "DELETE /automation-api/run/event/{server}/{name}/{date}"
               }
             ]
           },
@@ -791,14 +657,6 @@
             "isEnabled": true,
             "cmds": [
               {
-                "name": "Control-M session logout",
-                "type": "REST",
-                "cmdType": "Exec",
-                "handleRc": false,
-                "rules": [],
-                "defaultJobStatus": "0",
-                "extractInfo": [],
-                "txt": "",
                 "ConditionSteps": [
                   {
                     "stepConditionOption": "valueOfParam",
@@ -807,22 +665,22 @@
                     "stepConditionValue": "session"
                   }
                 ],
+                "type": "REST",
+                "cmdType": "Exec",
+                "handleRc": false,
+                "rules": [],
+                "name": "Control-M session logout",
+                "defaultJobStatus": "0",
+                "extractInfo": [],
+                "txt": "",
+                "stepConditional": true,
                 "appendRequestToOutput": false,
                 "appendResponseToOutput": false,
                 "appendToOutputFilterOperator": "start",
                 "appendToOutputFilterValue": "",
                 "restName": "ControlMEmApi",
-                "restURL": "https://{{ctm_em_api_base}}",
-                "restURLPath": "/automation-api/session/logout",
-                "URLParams": "",
-                "headers": "Authorization=Bearer {{api_token}}&x-api-key={{api_token}}",
-                "setCookie": false,
-                "cookies": "",
-                "overrideConnection": true,
-                "timeout": "{{timeout}}",
-                "overrideContentType": false,
-                "contentType": "",
                 "restEndpoint": "https://{{ctm_em_api_base}}",
+                "restURL": "",
                 "httpMethods": [
                   "GET",
                   "POST",
@@ -831,17 +689,47 @@
                   "TRACE",
                   "HEAD",
                   "OPTIONS",
-                  "PATCH",
-                  "AiParameter"
+                  "PATCH"
                 ],
                 "httpMethod": "POST",
                 "restAuthentication": {
-                  "authStatus": "disabled",
-                  "authenticationTypeName": "none",
-                  "isPreemptive": false
+                  "restEndpoint": "https://{{RESTHost}}",
+                  "authStatus": "enabled",
+                  "isPreemptive": false,
+                  "authenticationTypeName": "basic",
+                  "gcpServiceAccountKey": "",
+                  "restUserName": "RESTUserName",
+                  "restPassword": "RESTPassword",
+                  "awsAuth": "role",
+                  "awsaccesskey": "",
+                  "awssecretkey": "",
+                  "awsservicename": "",
+                  "awsregion": "",
+                  "awsiamrolename": "",
+                  "gcpAuthMethod": "access",
+                  "oauthAuthentication": {
+                    "basicAuth": false,
+                    "restUserName": "",
+                    "restPassword": "",
+                    "oauth2APIAuthorizationEndpoint": "",
+                    "oauth2tokenParamName": "",
+                    "grantType": "clientCred",
+                    "oauth2UserName": "",
+                    "oauth2UserPass": "",
+                    "oauth2ClientIdCheck": false,
+                    "oauth2ClientId": "",
+                    "oauth2ClientSecretCheck": false,
+                    "oauth2ClientSecret": "",
+                    "oauthContentTypeCheck": false,
+                    "oauthContentType": "",
+                    "oauthHeadersCheck": false,
+                    "oauthHeadersPairs": [],
+                    "oauthHeaders": "",
+                    "oauthBodyCheck": false,
+                    "oauthBody": ""
+                  }
                 },
-                "stepConditional": true,
-                "desc": "POST /automation-api/session/logout when session auth was used",
+                "restURLPath": "/automation-api/session/logout",
                 "headersPairs": [
                   {
                     "key": "Authorization",
@@ -852,9 +740,17 @@
                     "value": "{{api_token}}"
                   }
                 ],
+                "headers": "Authorization=Bearer {{api_token}}&x-api-key={{api_token}}",
+                "body": "",
+                "URLParams": "",
+                "bodyBase64": "e3twYXJhbWV0ZXJzfX0=",
                 "rcRules": [],
-                "bodyType": "Text",
-                "bodyMultiPart": [],
+                "setCookie": false,
+                "cookies": "",
+                "overrideConnection": true,
+                "timeout": "{{timeout}}",
+                "overrideContentType": false,
+                "contentType": "",
                 "WStimeout": "",
                 "WScontentType": "",
                 "wsdlOptions": {
@@ -863,77 +759,8 @@
                   "endPointPass": ""
                 },
                 "WSheaders": "",
-                "outputAppendWSResponseParameter": "",
-                "outputAppendWSRequestParameter": "",
-                "useOutputAppendWSResponseParameter": false,
-                "useOutputAppendWSRequestParameter": false,
-                "httpMethodParam": "",
-                "WsURLParameter": "",
-                "wsHeaderTableParameter": "",
-                "restBodyParam": "",
-                "useHttpMethodParam": false,
-                "useWsAuthenticationParameter": false,
-                "useWsURLParameter": false,
-                "useWsHeaderTableParameter": false,
-                "useRestBodyParam": false,
-                "outputHandlingParameter": "",
-                "useOutputHandlingParameter": false,
-                "bodyBase64": "",
-                "appendToExecLogFilterValue": "",
-                "rerunInterval": "{{rerun_interval}}",
-                "nrOfRetries": "{{attempt_reruns}}",
-                "RerunStepPairs": [
-                  {
-                    "type": "httpCode",
-                    "operator": "eq",
-                    "value": "{{http_codes}}",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Read timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Remote host terminated the handshake",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Unexpected end of file from server",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Connection timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "connect timed out",
-                    "secValue": ""
-                  },
-                  {
-                    "type": "message",
-                    "operator": "contains",
-                    "value": "Connection reset",
-                    "secValue": ""
-                  }
-                ],
-                "appendRequestToExecLogWSParameter": "",
-                "appendResponseToExecLogWSParameter": "",
-                "useAppendRequestToExecLogWSParameter": false,
-                "useAppendResponseToExecLogWSParameter": false,
-                "rerunChecked": true,
-                "stepId": "0.5979207399309803",
-                "WsAuthenticationParameter": "",
-                "body": ""
+                "WSheadersPairs": [],
+                "desc": "POST /automation-api/session/logout"
               }
             ]
           }
@@ -941,5 +768,5 @@
       }
     ]
   },
-  "WSDLS": {}
+  "WSDLS": []
 }
