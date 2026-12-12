@@ -6,7 +6,7 @@ No build step. Edit and deploy JSON under `control-m/examples/` and `jobtype/pub
 
 ## Option B (Application Integrator)
 
-Minimal plugin under `application-integrator/` — **only** EM Automation API `session/login` (optional), `run/event` add, `run/event` delete, and `session/logout` (optional). Same REST contract as [`postman/`](postman/README.md).
+Plugin under `application-integrator/` — **IFA factory layout (24 ops)** so Application Integrator import succeeds, with **only** Automation API login / `run/event` add / `run/event` delete / logout executed. Factory placeholder ops and form fields are neutralized (no Airflow DAG steps or parameters). Same REST contract as [`postman/`](postman/README.md).
 
 ### Prerequisites
 
@@ -22,7 +22,7 @@ python3 regenerate-template-from-ifa.py
 python3 build_ctmevent_template_from_ifa.py && ./build-ctmai.sh
 ```
 
-The builder **refuses** to emit templates that still contain Airflow/DAG strings.
+The builder **refuses** to emit templates that still contain Airflow API paths or DAG step names.
 
 ### Distribution zip
 
@@ -49,11 +49,11 @@ for op in ops:
     for c in op.get("cmds", []):
         print(" ", c.get("httpMethod"), c.get("restURLPath"))
 blob = json.dumps(d)
-assert "AirFlow" not in blob and "DAG_" not in blob
+assert "AirFlow" not in blob and "DAG_ID" not in blob
 PY
 ```
 
-Expected: **3** ops — `pre-execute` (session login when `auth_mode=session`), `execute` (add + delete), `post-execute` (logout when session).
+Expected: **24** ops (IFA factory import layout); only op **0**, **1** (add + delete + unused poll slot), and **23** run CTMEVENT logic. Designer form fields under `executionTypes[0].params` list EM API / event fields only.
 
 ### API smoke test (Postman)
 
