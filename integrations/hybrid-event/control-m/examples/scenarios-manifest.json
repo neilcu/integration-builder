@@ -1,6 +1,14 @@
 {
   "decision": "Option A only (Neil, Dec 2026) — Dummy/marker + eventsToAdd/eventsToWaitFor",
+  "jobtype": "integrations/hybrid-event/jobtype/publish-global-event/JOBTYPE.md",
+  "global_prefix_default": "HYBRID",
   "import_first": "hybrid-wave1-chain.json",
+  "migrator_alignment": {
+    "repo": "https://github.com/neilcu/ctm-saas-migrator",
+    "slack_doc": "slack_agent/README.md",
+    "bridge_config": "bridge.integration.example.yaml",
+    "sample_events": "samples/unmet-event-demo.json"
+  },
   "scenarios": [
     {
       "id": "saas-to-onprem",
@@ -8,7 +16,15 @@
       "publisher": "HYBRID_Wave1_SaaS.PUBLISH_SAAS_DONE",
       "event": "HYBRID/SaaS_Wave1_Complete",
       "waiter": "HYBRID_Wave1_OnPrem.DOWNSTREAM_WORK",
-      "notes": "Primary POC — configure global prefix SaaS From → on-prem To"
+      "notes": "Lab POC — configure global prefix HYBRID SaaS From → on-prem To"
+    },
+    {
+      "id": "slack-migrator-bridges",
+      "file": "slack-migration-handoff-chain.json",
+      "publisher_onprem": "_MigrationBridges_OnPrem.Bridge_Warehouse_TO_Orders_Publisher",
+      "receiver_saas": "_MigrationBridges_SaaS.Bridge_Warehouse_TO_Orders_Receiver",
+      "event": "HYBRID/Warehouse-TO-Orders",
+      "notes": "Deploy on-prem and SaaS folders separately; names match ctm-saas-migrator bridge.py"
     },
     {
       "id": "onprem-to-saas",
@@ -21,7 +37,8 @@
     {
       "id": "single-job-template",
       "file": "dummy-publish-global-event.json",
-      "notes": "Copy into any folder as a publisher stub"
+      "jobtype_snippets": "../jobtype/publish-global-event/",
+      "notes": "Copy into any folder; prefer JOBTYPE.md snippets for migrator bridges"
     }
   ]
 }
