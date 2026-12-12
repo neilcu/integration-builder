@@ -1,6 +1,8 @@
 # Hybrid event publisher (SaaS ↔ self-hosted)
 
-**Build style (Neil): Option A** — planning/marker jobs (`Job:Dummy`) with **out-conditions** (`eventsToAdd`) and **in-conditions** (`eventsToWaitFor`). No Application Integrator, no agent code.
+**Neil's default: Option A** — planning/marker jobs (`Job:Dummy`) with **out-conditions** (`eventsToAdd`) and **in-conditions** (`eventsToWaitFor`).
+
+**Option B (alongside):** importable Application Integrator plugin (`application-integrator/CTMEVENT.ctmai`) for Automation API `run/event` add/delete when planners need a packaged AI job type.
 
 Cross-server signaling uses Control-M **global events**: EM replicates `PREFIX/Suffix` when a **Global Event Prefix** is configured (Tools → Global Events Prefixes). This integration only names the event in folder JSON; it does not configure the prefix.
 
@@ -28,7 +30,10 @@ Other examples: `dummy-publish-global-event.json` (single marker job), `reverse-
 | `docs/` | Checklist, Option A vs future Option B |
 | `IMPORT.md` | Step-by-step deploy |
 | `BUILD.md` | Placeholders and validation |
-| `optional/` | **Not required** — archived Option B `.ctmai` stub for future use |
+| `application-integrator/` | **Option B** — `CTMEVENT.ctmai`, build scripts, connection profile notes |
+| `dist/` | `IFCTMEVENT.0.1.00.zip` install bundle |
+| `postman/` | Postman v3 collection to test `run/event` before or alongside AI import |
+| `optional/` | Archived early stub (superseded by `application-integrator/`) |
 
 ## Mechanism (Option A)
 

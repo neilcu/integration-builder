@@ -1,0 +1,36 @@
+$kind: http-request
+name: Control-M session login
+method: POST
+url: '{{automation_api_base}}/session/login'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "{{api_user}}",
+      "password": "{{api_password}}"
+    }
+settings:
+  strictSSL: false
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('session login returns 2xx', () => {
+        pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);
+      });
+      if (pm.response.code >= 200 && pm.response.code < 300) {
+        try {
+          const json = pm.response.json();
+          const token = json.token || json.access_token || json.apiToken;
+          if (token) {
+            pm.environment.set('api_token', token);
+            pm.test('saved token to api_token', () => true);
+          }
+        } catch (e) {
+          // non-JSON body
+        }
+      }

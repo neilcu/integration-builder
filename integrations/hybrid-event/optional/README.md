@@ -1,7 +1,9 @@
-# Optional — not part of Neil's deliverable
+# Option B archive (stub superseded)
 
-**Decision (Neil, Dec 2026):** ship **Option A only** — Dummy/marker jobs with `eventsToAdd` / `eventsToWaitFor`. No Application Integrator import required.
+The **production** Application Integrator package lives at:
 
-This folder keeps a **future** Option B stub (`CTMEVENT.ctmai`) so the repo does not lose API-driven experiments. **Do not import** unless requirements change (dynamic API add/delete, dedicated AI job type form).
+`integrations/hybrid-event/application-integrator/`
 
-See `option-b-application-integrator/README.md` for build steps.
+This `optional/option-b-application-integrator/` tree is the early **~1 KB stub** kept for history. Do not import the stub for new work — use `dist/IFCTMEVENT.0.1.00.zip` from the parent folder.
+
+Option A (Dummy + `eventsToAdd`) remains the recommended default unless API publish is required (`docs/OPTION-A-VS-B.md`).

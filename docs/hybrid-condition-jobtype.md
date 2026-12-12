@@ -5,7 +5,7 @@
 
 ## Decision: Option A
 
-Neil chose **planning/marker job style** only: `Job:Dummy` (or any job) with **`eventsToAdd`** / **`eventsToWaitFor`**, plus EM **global event prefix** for SaaS ↔ self-hosted. **Application Integrator is not the primary path**; a stub remains under `integrations/hybrid-event/optional/`.
+Neil's **default** is **planning/marker job style**: `Job:Dummy` with **`eventsToAdd`** / **`eventsToWaitFor`**, plus EM **global event prefix** for SaaS ↔ self-hosted. **Application Integrator (Option B)** is available under `integrations/hybrid-event/application-integrator/` for Automation API publish when needed.
 
 ## Deliverable in this repo
 
@@ -14,6 +14,8 @@ Neil chose **planning/marker job style** only: `Job:Dummy` (or any job) with **`
 - `integrations/hybrid-event/control-m/examples/hybrid-wave1-chain.json`
 - `integrations/hybrid-event/control-m/examples/slack-migration-handoff-chain.json`
 - `integrations/hybrid-event/docs/GLOBAL-EVENT-PREFIX-CHECKLIST.md`
+- `integrations/hybrid-event/application-integrator/` (Option B `.ctmai`)
+- `integrations/hybrid-event/dist/IFCTMEVENT.0.1.00.zip`
 
 ## Hybrid chain (summary)
 

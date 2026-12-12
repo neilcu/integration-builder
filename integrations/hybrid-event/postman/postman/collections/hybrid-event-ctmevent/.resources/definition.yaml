@@ -1,0 +1,24 @@
+$kind: collection
+name: Hybrid Event — CTMEVENT (Automation API)
+description: |-
+  Mirrors Application Integrator job type CTMEVENT12122026: session login (optional),
+  run/event add, and run/event delete against the EM Automation API.
+variables:
+  - key: global_prefix
+    value: 'HYBRID'
+    description: EM global event prefix; wire name is {prefix}/{event_name}
+  - key: event_name
+    value: 'SaaS_Wave1_Complete'
+    description: Bare event suffix (align with Option A planning JSON)
+  - key: event_date
+    value: 'ODAT'
+    description: Automation API date token (ODAT, STAT, or MMDD)
+  - key: ctm_server
+    value: ''
+    description: Control-M/Server hosting the event (publisher server)
+  - key: api_user
+    value: ''
+    description: Username for POST /session/login when not using x-api-key only
+  - key: api_password
+    value: ''
+    description: Password for session login (empty default; set in environment if used)

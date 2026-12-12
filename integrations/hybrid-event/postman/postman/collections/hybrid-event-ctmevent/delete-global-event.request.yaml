@@ -1,0 +1,30 @@
+$kind: http-request
+name: Delete global event (Automation API)
+method: DELETE
+url: '{{automation_api_base}}/run/event/{{ctm_server}}/{{global_prefix}}%2F{{event_name}}/{{event_date}}'
+order: 3000
+headers:
+  - key: Authorization
+    value: 'Bearer {{api_token}}'
+  - key: x-api-key
+    value: '{{api_token}}'
+body:
+  type: none
+settings:
+  strictSSL: false
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      if (!pm.environment.get('api_token')) {
+        const alt = pm.environment.get('ctm_api_token');
+        if (alt) {
+          pm.environment.set('api_token', alt);
+        }
+      }
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('delete event returns 2xx', () => {
+        pm.expect(pm.response.code).to.be.oneOf([200, 201, 202, 204]);
+      });

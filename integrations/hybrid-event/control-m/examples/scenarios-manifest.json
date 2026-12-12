@@ -1,5 +1,9 @@
 {
-  "decision": "Option A only (Neil, Dec 2026) — Dummy/marker + eventsToAdd/eventsToWaitFor",
+  "decision": "Option A default; Option B Application Integrator available (Dec 2026)",
+  "option_b": {
+    "bundle": "integrations/hybrid-event/dist/IFCTMEVENT.0.1.00.zip",
+    "example": "application-integrator-publish-global-event.json"
+  },
   "jobtype": "integrations/hybrid-event/jobtype/publish-global-event/JOBTYPE.md",
   "global_prefix_default": "HYBRID",
   "import_first": "hybrid-wave1-chain.json",
@@ -39,6 +43,13 @@
       "file": "dummy-publish-global-event.json",
       "jobtype_snippets": "../jobtype/publish-global-event/",
       "notes": "Copy into any folder; prefer JOBTYPE.md snippets for migrator bridges"
+    },
+    {
+      "id": "ai-api-publisher",
+      "file": "application-integrator-publish-global-event.json",
+      "job_type": "Job:ApplicationIntegrator:CTMEVENT12122026",
+      "event": "HYBRID/SaaS_Wave1_Complete",
+      "notes": "Option B — Automation API add + optional eventsToAdd; import IFCTMEVENT.0.1.00.zip first"
     }
   ]
 }
