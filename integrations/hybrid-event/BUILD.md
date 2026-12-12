@@ -6,7 +6,7 @@ No build step. Edit and deploy JSON under `control-m/examples/` and `jobtype/pub
 
 ## Option B (Application Integrator)
 
-Production package under `application-integrator/` (IFAAF REST shell + EM Automation API `run/event`).
+Production package under `application-integrator/` (IFAAF **transplant** — full 24-op factory layout — plus EM Automation API `run/event` on the primary execute step).
 
 ### Prerequisites
 
@@ -17,9 +17,9 @@ Production package under `application-integrator/` (IFAAF REST shell + EM Automa
 
 ```bash
 cd integrations/hybrid-event/application-integrator
-python3 build_ctmevent_template_from_ifa.py    # optional: --media /path/to/media
+python3 build_ctmevent_transplant_aaf.py       # optional: --media /path/to/media
 ./build-ctmai.sh
-# or
+# or (recommended)
 python3 regenerate-template-from-ifa.py
 ```
 
@@ -32,7 +32,7 @@ cd integrations/hybrid-event
 
 Outputs:
 
-- `application-integrator/CTMEVENT.ctmai` (base64+gzip JSON, ~3 KB encoded)
+- `application-integrator/CTMEVENT.ctmai` (base64+gzip JSON, ~15 KB encoded)
 - `dist/IFCTMEVENT.0.1.00/` and `dist/IFCTMEVENT.0.1.00.zip`
 
 ### Sanity check (decode once)
@@ -47,7 +47,7 @@ print([(o["type"], len(o["cmds"])) for o in ops])
 PY
 ```
 
-Expected: `pre-execute` (1 cmd), `execute` (2 cmds: add + delete), `post-execute` (1 cmd).
+Expected: **24** ops (IFAAF factory layout); op[0] pre login, op[1] execute (add + delete + noop poll), op[23] post logout; other execute ops retain IFAAF stubs (import metadata).
 
 ## Placeholders (both options)
 
