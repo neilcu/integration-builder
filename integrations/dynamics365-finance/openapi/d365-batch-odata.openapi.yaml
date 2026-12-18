@@ -1,0 +1,97 @@
+openapi: 3.0.3
+info:
+  title: D365 F&O Batch OData API (subset)
+  description: |
+    OData endpoints for Control-M Application Integrator job type D365BATCH.
+    https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/sysadmin/batch-odata-api
+  version: 0.1.0
+servers:
+  - url: https://{environment}.operations.dynamics.com
+    variables:
+      environment:
+        default: yourenv
+paths:
+  /data/BatchJobs/Microsoft.Dynamics.DataEntities.SetBatchJobToWaiting:
+    post:
+      operationId: setBatchJobToWaiting
+      summary: Requeue a batch job to Waiting
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchJobIdRequest'
+      responses:
+        '200':
+          description: Queue result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SetBatchJobResponse'
+  /data/BatchJobs({batchJobId}):
+    get:
+      operationId: getBatchJob
+      summary: Read batch job status for polling
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: batchJobId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Batch job entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchJob'
+  /data/BatchJobs/Microsoft.Dynamics.DataEntities.SetBatchJobToCancelling:
+    post:
+      operationId: setBatchJobToCancelling
+      summary: Request batch job cancellation (manual abort)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchJobIdRequest'
+      responses:
+        '200':
+          description: Cancel request accepted
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    BatchJobIdRequest:
+      type: object
+      required:
+        - batchJobId
+      properties:
+        batchJobId:
+          type: integer
+          format: int64
+    SetBatchJobResponse:
+      type: object
+      properties:
+        ResponseStatusCode:
+          type: integer
+        IsSuccess:
+          type: boolean
+        reponseMessage:
+          type: string
+    BatchJob:
+      type: object
+      properties:
+        Status:
+          type: string
+          description: Waiting, Executing, Ended, Error, Canceled, Cancelling

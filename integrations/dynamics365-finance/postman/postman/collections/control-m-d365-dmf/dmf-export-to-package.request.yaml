@@ -1,0 +1,33 @@
+name: DMF ExportToPackage
+method: POST
+url: '{{d365_environment_url}}/data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ExportToPackage'
+headers:
+  - key: Authorization
+    value: Bearer {{d365_access_token}}
+  - key: Content-Type
+    value: application/json
+body:
+  mode: raw
+  raw: |-
+    {
+      "definitionGroupId": "{{definition_group_id}}",
+      "packageName": "{{package_name}}",
+      "executionId": "{{execution_id}}",
+      "reExecute": true,
+      "legalEntityId": "{{legal_entity_id}}"
+    }
+  options:
+    raw:
+      language: json
+event:
+  - listen: test
+    script:
+      exec:
+        - |
+          pm.test('HTTP 200', () => pm.response.to.have.status(200));
+          const json = pm.response.json();
+          const id = json.value && (json.value.value || json.value);
+          if (id) {
+            pm.environment.set('execution_id', String(id));
+          }
+      type: text/javascript

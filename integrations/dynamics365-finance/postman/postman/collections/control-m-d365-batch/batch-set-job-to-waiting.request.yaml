@@ -1,0 +1,26 @@
+name: Batch SetBatchJobToWaiting
+method: POST
+url: '{{d365_environment_url}}/data/BatchJobs/Microsoft.Dynamics.DataEntities.SetBatchJobToWaiting'
+headers:
+  - key: Authorization
+    value: Bearer {{d365_access_token}}
+  - key: Content-Type
+    value: application/json
+body:
+  mode: raw
+  raw: |-
+    {
+      "batchJobId": {{batch_job_id}}
+    }
+  options:
+    raw:
+      language: json
+event:
+  - listen: test
+    script:
+      exec:
+        - |
+          pm.test('HTTP 200', () => pm.response.to.have.status(200));
+          const json = pm.response.json();
+          pm.test('IsSuccess present', () => pm.expect(json).to.have.property('IsSuccess'));
+      type: text/javascript

@@ -1,0 +1,17 @@
+name: DMF GetExportedPackageUrl
+method: POST
+url: '{{d365_environment_url}}/data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.GetExportedPackageUrl'
+headers:
+  - key: Authorization
+    value: Bearer {{d365_access_token}}
+  - key: Content-Type
+    value: application/json
+body:
+  mode: raw
+  raw: |-
+    {
+      "executionId": "{{execution_id}}"
+    }
+  options:
+    raw:
+      language: json

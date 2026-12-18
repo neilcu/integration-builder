@@ -1,0 +1,19 @@
+{
+  "Type": "Job:ApplicationIntegrator:D365BATCH12182026",
+  "Description": "D365 batch — post journals (SetBatchJobToWaiting + poll BatchJobs)",
+  "Application": "D365 Finance Batch Job",
+  "ConnectionProfile": "D365FO_SERVPRINC",
+  "Variables": [
+    { "batch_job_id": "5637144576" },
+    { "status_polling_frequency": "30" },
+    { "failure_tolerance": "120" },
+    { "enable_manual_abort": "0" },
+    { "oauth_token_url": "https://login.microsoftonline.com/<tenant-guid>/oauth2/v2.0/token" },
+    { "oauth_token_path": "/<tenant-guid>/oauth2/v2.0/token" },
+    { "d365_environment_url": "https://<env>.operations.dynamics.com" },
+    { "application_id": "<application-client-id>" },
+    { "attempt_reruns": "3" },
+    { "rerun_interval": "10" },
+    { "http_codes": "503" }
+  ]
+}

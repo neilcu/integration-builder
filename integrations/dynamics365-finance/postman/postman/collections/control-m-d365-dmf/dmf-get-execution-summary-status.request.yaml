@@ -1,0 +1,28 @@
+name: DMF GetExecutionSummaryStatus
+method: POST
+url: '{{d365_environment_url}}/data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.GetExecutionSummaryStatus'
+headers:
+  - key: Authorization
+    value: Bearer {{d365_access_token}}
+  - key: Content-Type
+    value: application/json
+body:
+  mode: raw
+  raw: |-
+    {
+      "executionId": "{{execution_id}}"
+    }
+  options:
+    raw:
+      language: json
+event:
+  - listen: test
+    script:
+      exec:
+        - |
+          pm.test('HTTP 200', () => pm.response.to.have.status(200));
+          const json = pm.response.json();
+          pm.test('execution status present', () => {
+            pm.expect(json.value).to.be.a('string');
+          });
+      type: text/javascript

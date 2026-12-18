@@ -1,0 +1,16 @@
+{
+  "D365DMF_SERVPRINC": {
+    "Type": "ConnectionProfile:ApplicationIntegrator:D365DMF12172026",
+    "Description": "D365 F&O DMF package integration — service principal",
+    "Tenant ID": "<tenant-guid>",
+    "Application ID": "<application-client-id>",
+    "Client Secret": "<from-vault>",
+    "Environment URL": "https://<env>.operations.dynamics.com",
+    "OAuth Token URL": "https://login.microsoftonline.com/<tenant-guid>/oauth2/v2.0/token",
+    "Connection Timeout": "120",
+    "HTTP Codes": "503",
+    "Rerun Interval": "10",
+    "Attempt Reruns": "3",
+    "Centralized": true
+  }
+}

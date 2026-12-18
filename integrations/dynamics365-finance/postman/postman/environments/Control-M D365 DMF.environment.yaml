@@ -1,0 +1,52 @@
+name: Control-M D365 DMF
+values:
+  - key: tenant_id
+    value: ''
+    enabled: true
+    type: default
+    description: Microsoft Entra directory (tenant) ID
+  - key: client_id
+    value: ''
+    enabled: true
+    type: default
+    description: App registration application (client) ID
+  - key: client_secret
+    value: ''
+    enabled: true
+    type: secret
+    description: Client secret Value — set in Postman only, not in git
+  - key: d365_environment_url
+    value: ''
+    enabled: true
+    type: default
+    description: F&O environment URL (no trailing slash)
+  - key: definition_group_id
+    value: ''
+    enabled: true
+    type: default
+    description: DMF data project (definition group) name
+  - key: legal_entity_id
+    value: ''
+    enabled: true
+    type: default
+    description: Legal entity ID for import/export
+  - key: package_url
+    value: ''
+    enabled: true
+    type: default
+    description: Import package URL in DMF blob storage
+  - key: package_name
+    value: ''
+    enabled: true
+    type: default
+    description: Export package file name
+  - key: execution_id
+    value: ''
+    enabled: true
+    type: default
+    description: DMF execution / job ID
+  - key: d365_access_token
+    value: ''
+    enabled: true
+    type: secret
+    description: Filled by Get D365 access token request

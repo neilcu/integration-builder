@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "d365dmf-ctm-client"
+version = "0.1.0"
+description = "Control-M oriented mock client for D365 F&O DMF package integration"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+d365dmf-ctm = "d365dmf_ctm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["d365dmf_ctm*"]

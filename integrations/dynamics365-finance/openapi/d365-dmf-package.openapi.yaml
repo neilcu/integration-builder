@@ -1,0 +1,151 @@
+openapi: 3.0.3
+info:
+  title: D365 F&O Data Management package API (subset)
+  description: |
+    OData actions used by Control-M Application Integrator job type D365DMF.
+    Full reference: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api
+  version: 0.1.0
+servers:
+  - url: https://{environment}.operations.dynamics.com
+    variables:
+      environment:
+        default: yourenv
+paths:
+  /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackageAsync:
+    post:
+      operationId: importFromPackageAsync
+      summary: Start asynchronous DMF package import
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImportFromPackageRequest'
+      responses:
+        '200':
+          description: Execution ID returned
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringODataValue'
+  /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ExportToPackage:
+    post:
+      operationId: exportToPackage
+      summary: Start DMF package export
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportToPackageRequest'
+      responses:
+        '200':
+          description: Execution ID returned
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringODataValue'
+  /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.GetExecutionSummaryStatus:
+    post:
+      operationId: getExecutionSummaryStatus
+      summary: Poll DMF job execution status
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExecutionIdRequest'
+      responses:
+        '200':
+          description: DMF execution status enum string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringODataValue'
+  /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.GetExportedPackageUrl:
+    post:
+      operationId: getExportedPackageUrl
+      summary: Retrieve blob URL after successful export (optional follow-up job)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExecutionIdRequest'
+      responses:
+        '200':
+          description: SAS blob URL for downloaded package
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StringODataValue'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Entra client-credentials token scoped to {environment}/.default
+  schemas:
+    ImportFromPackageRequest:
+      type: object
+      required:
+        - packageUrl
+        - definitionGroupId
+        - execute
+        - overwrite
+        - legalEntityId
+      properties:
+        packageUrl:
+          type: string
+        definitionGroupId:
+          type: string
+        executionId:
+          type: string
+          description: Empty string assigns new job ID
+        execute:
+          type: boolean
+        overwrite:
+          type: boolean
+        legalEntityId:
+          type: string
+    ExportToPackageRequest:
+      type: object
+      required:
+        - definitionGroupId
+        - packageName
+        - reExecute
+        - legalEntityId
+      properties:
+        definitionGroupId:
+          type: string
+        packageName:
+          type: string
+        executionId:
+          type: string
+        reExecute:
+          type: boolean
+        legalEntityId:
+          type: string
+    ExecutionIdRequest:
+      type: object
+      required:
+        - executionId
+      properties:
+        executionId:
+          type: string
+    StringODataValue:
+      type: object
+      properties:
+        value:
+          type: string
+        '@odata.context':
+          type: string

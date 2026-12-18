@@ -1,0 +1,27 @@
+name: Control-M D365 Batch
+values:
+  - key: tenant_id
+    value: ''
+    enabled: true
+    type: default
+  - key: client_id
+    value: ''
+    enabled: true
+    type: default
+  - key: client_secret
+    value: ''
+    enabled: true
+    type: secret
+  - key: d365_environment_url
+    value: ''
+    enabled: true
+    type: default
+  - key: batch_job_id
+    value: ''
+    enabled: true
+    type: default
+    description: Numeric D365 batch job ID
+  - key: d365_access_token
+    value: ''
+    enabled: true
+    type: secret

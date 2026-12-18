@@ -1,0 +1,16 @@
+# Copy to .env or export in shell — do not commit secrets.
+
+TENANT_ID=
+CLIENT_ID=
+CLIENT_SECRET=
+D365_ENVIRONMENT_URL=https://yourenv.operations.dynamics.com
+
+# Mock CLI (default on)
+D365DMF_USE_MOCK=1
+
+# Optional validate-service-principal.sh smoke
+DMF_DEFINITION_GROUP_ID=
+LEGAL_ENTITY_ID=
+DMF_PACKAGE_URL=
+DMF_PACKAGE_NAME=
+DMF_EXECUTION_ID=

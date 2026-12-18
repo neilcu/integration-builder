@@ -1,0 +1,11 @@
+{
+  "description": "Mock CLI scenarios for d365dmf_ctm (Control-M exit code parity)",
+  "scenarios": [
+    { "name": "import-ok", "expectedRc": 0, "jobType": "D365DMF" },
+    { "name": "export-ok", "expectedRc": 0, "jobType": "D365DMF" },
+    { "name": "import-fail", "expectedRc": 3, "jobType": "D365DMF" },
+    { "name": "export-fail", "expectedRc": 3, "jobType": "D365DMF" },
+    { "name": "batch-ok", "expectedRc": 0, "jobType": "D365BATCH" },
+    { "name": "batch-fail", "expectedRc": 3, "jobType": "D365BATCH" }
+  ]
+}

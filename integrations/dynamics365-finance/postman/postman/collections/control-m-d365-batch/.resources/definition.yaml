@@ -1,0 +1,5 @@
+$kind: collection
+name: Control-M D365 Batch — Entra auth and Batch OData
+description: |-
+  Entra client-credentials token and BatchJobs OData (SetBatchJobToWaiting + poll).
+  Used by Application Integrator job type D365BATCH.

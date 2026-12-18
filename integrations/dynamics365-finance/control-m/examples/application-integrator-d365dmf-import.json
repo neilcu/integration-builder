@@ -1,0 +1,24 @@
+{
+  "Type": "Job:ApplicationIntegrator:D365DMF12172026",
+  "Description": "DMF package import — finance data project",
+  "Application": "D365 Finance DMF Package",
+  "ConnectionProfile": "D365DMF_SERVPRINC",
+  "Variables": [
+    { "Operation": "Import" },
+    { "definition_group_id": "<dmf-import-project>" },
+    { "legal_entity_id": "<legal-entity>" },
+    { "package_url": "<package-blob-url>" },
+    { "execution_id": "" },
+    { "execute_import": "true" },
+    { "overwrite": "false" },
+    { "status_polling_frequency": "45" },
+    { "failure_tolerance": "3" },
+    { "oauth_token_url": "https://login.microsoftonline.com/<tenant-guid>/oauth2/v2.0/token" },
+    { "oauth_token_path": "/<tenant-guid>/oauth2/v2.0/token" },
+    { "d365_environment_url": "https://<env>.operations.dynamics.com" },
+    { "application_id": "<application-client-id>" },
+    { "attempt_reruns": "3" },
+    { "rerun_interval": "10" },
+    { "http_codes": "503" }
+  ]
+}

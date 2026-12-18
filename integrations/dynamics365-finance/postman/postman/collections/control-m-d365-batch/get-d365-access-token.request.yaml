@@ -1,0 +1,28 @@
+name: Get D365 access token
+method: POST
+url: https://login.microsoftonline.com/{{tenant_id}}/oauth2/v2.0/token
+headers:
+  - key: Content-Type
+    value: application/x-www-form-urlencoded
+body:
+  mode: urlencoded
+  urlencoded:
+    - key: client_id
+      value: '{{client_id}}'
+    - key: client_secret
+      value: '{{client_secret}}'
+    - key: grant_type
+      value: client_credentials
+    - key: scope
+      value: '{{d365_environment_url}}/.default'
+event:
+  - listen: test
+    script:
+      exec:
+        - |
+          const json = pm.response.json();
+          pm.test('HTTP 200', () => pm.response.to.have.status(200));
+          if (json.access_token) {
+            pm.environment.set('d365_access_token', json.access_token);
+          }
+      type: text/javascript

@@ -1,0 +1,5 @@
+$kind: collection
+name: Control-M D365 DMF — Entra auth and package APIs
+description: |-
+  Entra client-credentials token for D365 F&O and DMF package OData actions.
+  Mirrors the service principal path used by custom Application Integrator D365DMF (IFADF-style OAuth).
