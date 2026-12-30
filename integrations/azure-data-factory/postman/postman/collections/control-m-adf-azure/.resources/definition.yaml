@@ -1,0 +1,9 @@
+$kind: collection
+name: Control-M ADF — Azure auth and createRun
+description: |-
+  Entra client-credentials token for management.azure.com and ADF pipeline createRun.
+  Mirrors the service principal path used by BMC ConnectionProfile:ADF (IFADF).
+variables:
+  - key: api_version
+    value: '2018-06-01'
+    description: Azure Data Factory REST API version for createRun

@@ -13,6 +13,7 @@ Origin (`neil-cullum/integration-builder`) is an optional mirror, not required f
 ```
 integrations/sapiens/       # Sapiens ACE batch (scaffold + mock client)
 integrations/hybrid-event/  # Hybrid SaaS ↔ on-prem events (Option A: Dummy + out-conditions)
+integrations/azure-data-factory/  # Entra service principal + validate scripts for BMC ADF plugin
 integrations/dynamics365-finance/  # D365 F&O batch + DMF Application Integrator job types
 toolkit/                # IFA decode, ctmai encode, dist helpers
 docs/                   # Reusable integration patterns
@@ -31,6 +32,8 @@ pip install -e .
 Build Application Integrator artifacts: [integrations/sapiens/BUILD.md](integrations/sapiens/BUILD.md).
 
 Architecture: [docs/CONTROL-M-INTEGRATION-ARCHITECTURE.md](docs/CONTROL-M-INTEGRATION-ARCHITECTURE.md).
+
+Azure Data Factory (Entra / service principal): [docs/control-m-azure-adf-entra-service-principal.md](docs/control-m-azure-adf-entra-service-principal.md).
 
 Dynamics 365 Finance (Entra / service principal): DMF [docs/control-m-d365-finance-dmf-entra-service-principal.md](docs/control-m-d365-finance-dmf-entra-service-principal.md), batch jobs [docs/control-m-d365-finance-batch-odata.md](docs/control-m-d365-finance-batch-odata.md).
 

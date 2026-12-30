@@ -1,0 +1,23 @@
+name: Pipeline createRun
+method: POST
+url: >-
+  https://management.azure.com/subscriptions/{{subscription_id}}/resourceGroups/{{resource_group}}/providers/Microsoft.DataFactory/factories/{{factory_name}}/pipelines/{{pipeline_name}}/createRun?api-version={{api_version}}
+headers:
+  - key: Authorization
+    value: Bearer {{arm_access_token}}
+  - key: Content-Type
+    value: application/json
+body:
+  mode: raw
+  raw: '{}'
+event:
+  - listen: test
+    script:
+      exec:
+        - |
+          pm.test('HTTP 200', () => pm.response.to.have.status(200));
+          const json = pm.response.json();
+          pm.test('runId present', () => {
+            pm.expect(json.runId).to.be.a('string').and.not.empty;
+          });
+      type: text/javascript

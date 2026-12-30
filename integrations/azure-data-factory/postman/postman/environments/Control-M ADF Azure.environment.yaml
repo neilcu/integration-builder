@@ -1,0 +1,42 @@
+name: Control-M ADF Azure
+values:
+  - key: tenant_id
+    value: ''
+    enabled: true
+    type: default
+    description: Microsoft Entra directory (tenant) ID
+  - key: client_id
+    value: ''
+    enabled: true
+    type: default
+    description: App registration application (client) ID
+  - key: client_secret
+    value: ''
+    enabled: true
+    type: secret
+    description: Client secret Value — set in Postman only, not in git
+  - key: subscription_id
+    value: ''
+    enabled: true
+    type: default
+    description: Azure subscription ID
+  - key: resource_group
+    value: ''
+    enabled: true
+    type: default
+    description: Resource group containing the Data Factory
+  - key: factory_name
+    value: ''
+    enabled: true
+    type: default
+    description: Azure Data Factory name
+  - key: pipeline_name
+    value: ''
+    enabled: true
+    type: default
+    description: Pipeline name for createRun smoke test
+  - key: arm_access_token
+    value: ''
+    enabled: true
+    type: secret
+    description: Filled by Get ARM access token request
